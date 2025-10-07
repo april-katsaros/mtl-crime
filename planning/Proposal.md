@@ -26,6 +26,11 @@
 
 ## Views
 
+1. Map View
+2. Charts View
+
+The user will learn how crime rate evolves through time in Montreal
+
 ## Functionality
 
 ## Features and Priorities
