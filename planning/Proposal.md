@@ -21,6 +21,9 @@
 
 ## Visualisation
 
+- Shaded map / points map
+- Charts
+
 ## Views
 
 ## Functionality
