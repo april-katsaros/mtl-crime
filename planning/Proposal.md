@@ -33,6 +33,21 @@ The user will learn how crime rate evolves through time in Montreal
 
 ## Functionality
 
+- Clicking
+- Scrolling
+- Filtering
+- Sorting
+- Modal Interactions
+
 ## Features and Priorities
 
+- Core: 
+  - Displaying maps
+  - Displaying charts
+- Extra:
+  - Sorting/Filtering map + animations
+  - Customizable charts
+    - Specify range, data to show, etc
+
 ## Dependencies
+- Chart.js
