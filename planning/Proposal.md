@@ -16,8 +16,23 @@
 
 ## API
 
-1. Where endpoint => City, Neighbourhood, Coords
-2. What + When endpoint => Category, Date, Year
+1. Where endpoint (no params) =>
+   - Id 
+   - City
+   - Neighbourhood
+   - Coords
+Similar to select all, but not getting all the info at once
+
+2. What + When endpoint (id) => 
+   - Id
+   - City
+   - Neighbourhood
+   - Coords
+   - Category
+   - Date
+   - Year
+More in-depth view of a specific entry. 
+Includes data from the previous endpoint
 
 ## Visualisation
 
