@@ -37,6 +37,9 @@ If someone is unreachable, try to do all that is possible until they respond, av
 	- Avoid large commits and merge requests
 	- Keep each other up to date on progress
 	- Avoid working at the last minute
+    	- Work should be completed a day before submission, so testing can be done with combined code and fixes/tweaks could be applied where necessary
+    	- Day before Submission: Personal Code is complete and tested
+    	- Day of Submission: Code is combined and adjusted. Code is finalized
 	- If there are concerns, voice them to one another
 	- Ask for help sooner rather than later
 	- Don't provide criticism if it is not constructive 
