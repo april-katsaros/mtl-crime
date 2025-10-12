@@ -26,7 +26,9 @@ Although, don't expect an answer by the end of the day if you message later at n
 
 
 ## Communication
-Discord, MIO, and in person when possible.
+Not urgent communication should be assigned through GitLab Issues.
+Merge requests should be commented on with acknowledgement and/or possible revisions => Comments, Threads
+More urgent communication can be done on Discord, MIO, and in person
 Keep each other aware of possible upcoming events to mitigate last minute stress.
 If someone is unreachable, try to do all that is possible until they respond, avoid it stopping the workflow.
 
