@@ -66,3 +66,5 @@ The user will learn how crime rate evolves through time in Montreal
 
 ## Dependencies
 - Chart.js
+- React Leaflet
+- <sub><em>Note: Deps will be updated, once clear challenges will rise.</em></sub>
