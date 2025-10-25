@@ -6,7 +6,7 @@ import { db } from '../db/db.js';
 const importSeed = async () => await import('../utils/seed.js');
 
 describe('Seed Script', () => {
-  let connectStub, setCollectionStub, countStub, dropStub, insertStub, closeStub;
+  let connectStub; let setCollectionStub; let countStub; let dropStub; let insertStub; let closeStub;
 
   beforeEach(() => {
     connectStub = sinon.stub(db, 'connect').resolves();
