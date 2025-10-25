@@ -21,7 +21,9 @@
   },
   "dependencies": {
     "csv": "^6.4.1",
+    "csv-parse": "^6.1.0",
     "express": "^5.1.0",
     "mongodb": "^6.20.0"
-  }
+  },
+  "type": "module"
 }
