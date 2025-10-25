@@ -7,5 +7,13 @@ const dbUrl = process.env.ATLAS_URI;
 let instance = null;
 
 class DB {
-    
+    constructor() {
+        if (!instance) {
+            instance = this;
+            this.mongOClient = null;
+            this.db = null;
+            this.collection = null;
+        }
+        return instance;
+    }
 }
