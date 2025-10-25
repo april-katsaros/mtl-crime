@@ -50,12 +50,17 @@ class DB {
 
     // TODO
     async createCollection(collectionName) {
-
+        await db.createCollection(collectionName);
     }
 
     // TODO
     async getCollection(collectionName) {
-
+        return await db.collection(collectionName);
+    }
+    
+    // TODO
+    async dropCollection(collectionName) {
+        await db.dropCollection(collectionName);
     }
 
     // TODO
