@@ -40,4 +40,63 @@ class DB {
         await instance.mongoClient.db(dbName).command({ ping: 1 });
         console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
     }
+
+    async close() {
+        if (instance.co)
+        await instance.mongoClient.close();
+        this.db = null;
+        this.collection = null;
+    }
+
+    // TODO
+    async createCollection(collectionName) {
+
+    }
+
+    // TODO
+    async getCollection(collectionName) {
+
+    }
+
+    // TODO
+    async insertOne() {
+
+    }
+
+    // TODO
+    async insertMany() {
+
+    }
+
+    // TODO
+    async updateOne() {
+        
+    }
+
+    // TODO
+    async updateMany() {
+
+    }
+
+    // TODO
+    async deleteOne() {
+
+    }
+    
+    // TODO
+    async deleteMany() {
+
+    }
+    
+    // TODO
+    async findOne() {
+
+    }
+    
+    // TODO
+    async findMany() {
+
+    }
 }
+
+export const db = new DB();
