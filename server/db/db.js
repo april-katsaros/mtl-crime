@@ -54,8 +54,8 @@ class DB {
     }
 
     // TODO
-    async getCollection(collectionName) {
-        return await db.collection(collectionName);
+    async setCollection(collectionName) {
+        instance.collection = await db.collection(collectionName);
     }
     
     // TODO
