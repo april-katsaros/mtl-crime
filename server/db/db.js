@@ -64,13 +64,13 @@ class DB {
     }
 
     // TODO
-    async insertOne() {
-
+    async insertOne(record) {
+        return await instance.collection.insertOne(record)
     }
 
     // TODO
-    async insertMany() {
-
+    async insertMany(records) {
+        return await instance.collection.insertMany(records);
     }
 
     // TODO
