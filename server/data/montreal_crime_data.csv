@@ -1,3 +1,4 @@
+0,category,date,postal_code,city,neighbourhood,year,count,longitude,latitude
 1,Motor vehicle theft,2020-10-08,H1Z 2S1,MONTREAL,Saint-Michel,2020,1,-73.612,45.56
 2,Motor vehicle theft,2020-10-08,H1Z 2T9,MONTREAL,Saint-Michel,2020,1,-73.632,45.57
 3,Theft in / from a motor vehicle,2020-10-08,H4L 4J4,SAINT-LAURENT,Saint-Laurent,2020,1,-73.682,45.521
