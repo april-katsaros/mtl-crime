@@ -11,6 +11,7 @@
   "author": "April Katsaros, Nikita Sheptukhin",
   "license": "ISC",
   "dependencies": {
+    "csv": "^6.4.1",
     "mongodb": "^6.20.0"
   }
 }
