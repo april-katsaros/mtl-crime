@@ -64,12 +64,12 @@ class DB {
         await db.dropCollection(collectionName);
     }
 
-    // inserts one record into the current collection
+    // inserts specified record into the current collection
     async insertOne(record) {
         return await instance.collection.insertOne(record);
     }
 
-    // inserts multiple records into the current collection
+    // inserts specified records into the current collection
     async insertMany(records) {
         return await instance.collection.insertMany(records);
     }
@@ -83,14 +83,14 @@ class DB {
     async updateMany() {
     }
 
-    // TODO
+    // deletes specified record from the db
     async deleteOne(record) {
         return await instance.collection.deleteOne(record);
     }
     
-    // TODO
-    async deleteMany(record) {
-        return await instance.collection.deleteMany(record);
+    // deletes specified records from the db
+    async deleteMany(records) {
+        return await instance.collection.deleteMany(records);
     }
     
     // TODO
