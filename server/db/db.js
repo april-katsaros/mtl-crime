@@ -56,7 +56,7 @@ class DB {
 
     // sets current collection in the db
     async setCollection(collectionName) {
-        instance.collection = await db.collection(collectionName);
+        instance.collection = await instance.db.collection(collectionName);
     }
     
     // removes collection from the db
