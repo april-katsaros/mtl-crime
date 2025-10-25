@@ -1,4 +1,5 @@
 import { db } from '../db/db.js';
+import csvtojson from 'convert-csv-to-json';
 
 try {
 // assuming script is being run with absolute path to seed from server e.g. node utils/seed.js
