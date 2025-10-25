@@ -10,7 +10,7 @@ class DB {
     constructor() {
         if (!instance) {
             instance = this;
-            this.mongOClient = null;
+            this.mongoClient = null;
             this.db = null;
             this.collection = null;
         }
