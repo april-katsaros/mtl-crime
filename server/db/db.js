@@ -19,7 +19,7 @@ class DB {
     }
 
     // early returns if DB instance connection already exists, creates a new connection if it doesn't
-    async connect(dbName, collectionName) {
+    async connect(dbName) {
         if (instance.db) {
             return;
         }
@@ -41,34 +41,35 @@ class DB {
         console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
     }
 
+    // close current db connection
     async close() {
-        if (instance.co)
         await instance.mongoClient.close();
         this.db = null;
         this.collection = null;
+        console.log(`Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`);
     }
 
-    // TODO
+    // create new collection
     async createCollection(collectionName) {
         await db.createCollection(collectionName);
     }
 
-    // TODO
+    // sets current collection in the db
     async setCollection(collectionName) {
         instance.collection = await db.collection(collectionName);
     }
     
-    // TODO
+    // removes collection from the db
     async dropCollection(collectionName) {
         await db.dropCollection(collectionName);
     }
 
-    // TODO
+    // inserts one record into the current collection
     async insertOne(record) {
-        return await instance.collection.insertOne(record)
+        return await instance.collection.insertOne(record);
     }
 
-    // TODO
+    // inserts multiple records into the current collection
     async insertMany(records) {
         return await instance.collection.insertMany(records);
     }
@@ -80,17 +81,16 @@ class DB {
 
     // TODO
     async updateMany() {
-
     }
 
     // TODO
-    async deleteOne() {
-
+    async deleteOne(record) {
+        return await instance.collection.deleteOne(record);
     }
     
     // TODO
-    async deleteMany() {
-
+    async deleteMany(record) {
+        return await instance.collection.deleteMany(record);
     }
     
     // TODO
