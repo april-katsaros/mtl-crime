@@ -84,14 +84,34 @@ class DB {
         return await instance.collection.deleteMany(records);
     }
     
-    // TODO
-    async findOne() {
-
+    // returns single record that matches condition
+    async findOne(field, value) {
+        const condition = {};
+        condition[field] = value;
+        return await instance.collection.findOne(condition);
     }
     
-    // TODO
-    async findMany() {
+    // returns array of all records that match the condition
+    async findMany(field, value) {
+        const condition = {};
+        condition[field] = value;
+        return await instance.collection.find(condition);
+    }
 
+    // returns array of all data with only requested fields
+    async selectMany(fields, isIncluded) {
+        const projection = this.getProjection(fields, isIncluded);
+        return await instance.collection.find().project(projection).toArray();
+    }
+    
+    // helper method to build projection from array of fields
+    getProjection(fields, isIncluded) {
+        const projection = {};
+        fields.map((field) => {
+            // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+            projection[field] = isIncluded ? 1 : 0;
+        });
+        return projection;
     }
 }
 
