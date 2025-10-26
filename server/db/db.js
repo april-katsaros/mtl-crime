@@ -59,9 +59,9 @@ class DB {
         instance.collection = await instance.db.collection(collectionName);
     }
     
-    // removes collection from the db
-    async dropCollection(collectionName) {
-        await db.dropCollection(collectionName);
+    // removes current collection from the db
+    async dropCollection() {
+        await db.collection.drop();
     }
 
     // inserts specified record into the current collection
