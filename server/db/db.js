@@ -74,15 +74,6 @@ class DB {
         return await instance.collection.insertMany(records);
     }
 
-    // TODO
-    async updateOne() {
-        
-    }
-
-    // TODO
-    async updateMany() {
-    }
-
     // deletes specified record from the db
     async deleteOne(record) {
         return await instance.collection.deleteOne(record);
