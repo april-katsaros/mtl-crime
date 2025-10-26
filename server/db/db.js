@@ -84,7 +84,7 @@ class DB {
         return await instance.collection.deleteMany(records);
     }
     
-    // returns single record that matches condition
+    // returns single record that matches the condition
     async findOne(field, value) {
         const condition = {};
         condition[field] = value;
@@ -98,12 +98,12 @@ class DB {
         return await instance.collection.find(condition);
     }
 
-    // returns array of all data with only requested fields
+    // returns array of all records with only requested fields
     async selectMany(fields, isIncluded) {
         const projection = this.getProjection(fields, isIncluded);
         return await instance.collection.find().project(projection).toArray();
     }
-    
+
     // helper method to build projection from array of fields
     getProjection(fields, isIncluded) {
         const projection = {};
