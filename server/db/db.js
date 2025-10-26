@@ -63,10 +63,17 @@ class DB {
     return await instance.collection.insertMany(records);
   }
 
+<<<<<<< HEAD
   // deletes specified record from the db
   async deleteOne(record) {
     return await instance.collection.deleteOne(record);
   }
+=======
+    // deletes specified record from the db
+    async deleteOne(record) {
+        return await instance.collection.deleteOne(record);
+    }
+>>>>>>> c95df24 (remove unneeded methods)
     
   // deletes specified records from the db
   async deleteMany(records) {
