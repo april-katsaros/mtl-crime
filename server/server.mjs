@@ -8,6 +8,8 @@ await db.setCollection('crimes');
 
 const app = express();
 
+app.use(express.static('public'));
+
 app.use(`${API_VERSION}/crimes`, crimeInfoRouter);
 
 app.use((req, res) => {
@@ -20,6 +22,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({code: 500, message: err.message});
 });
 
+// TODO: DELETE THIS
 app.listen(3000, () => console.log(`Server listening on port 3000`));
 
 export default app;
