@@ -7,8 +7,7 @@ const dbUrl = process.env.ATLAS_URI;
 let instance = null;
 
 class DB {
-  // returns new DB instance with null instance fields if not already created,
-  // returns old instance if it has been
+  // returns new DB instance with null instance fields if not already created, returns old instance if it has been
   constructor() {
     if (!instance) {
       instance = this;
@@ -39,7 +38,7 @@ class DB {
 
     // ping to confirm successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
-    console.log(`Successfully connected client to database!`);
+    console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
   }
 
   // close current db connection
@@ -47,7 +46,7 @@ class DB {
     await instance.mongoClient.close();
     this.db = null;
     this.collection = null;
-    console.log(`Successfully disconnected from MongoDB database!`);
+    console.log(`Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`);
   }
 
   // create new collection
@@ -59,7 +58,7 @@ class DB {
   async setCollection(collectionName) {
     instance.collection = await instance.db.collection(collectionName);
   }
-  
+    
   // removes current collection from the db
   async dropCollection() {
     await db.collection.drop();
@@ -79,19 +78,19 @@ class DB {
   async deleteOne(record) {
     return await instance.collection.deleteOne(record);
   }
-  
+    
   // deletes specified records from the db
   async deleteMany(records) {
     return await instance.collection.deleteMany(records);
   }
-  
+    
   // returns single record that matches the condition
   async findOne(field, value) {
     const condition = {};
     condition[field] = value;
     return await instance.collection.findOne(condition);
   }
-  
+    
   // returns array of all records that match the condition
   async findMany(field, value) {
     const condition = {};
@@ -109,7 +108,7 @@ class DB {
   getProjection(fields, isIncluded) {
     const projection = {};
     fields.map((field) => {
-      // eslint-disable-next-line max-len
+      /* eslint-disable-next-line max-len */
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
       projection[field] = isIncluded ? 1 : 0;
     });
