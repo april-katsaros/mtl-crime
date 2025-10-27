@@ -7,8 +7,7 @@ const dbUrl = process.env.ATLAS_URI;
 let instance = null;
 
 class DB {
-  // returns new DB instance with null instance fields if not already created, 
-  // returns old instance if it has been
+  // returns new DB instance with null instance fields if not already created, returns old instance if it has been
   constructor() {
     if (!instance) {
       instance = this;
@@ -39,8 +38,20 @@ class DB {
 
     // ping to confirm successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
-    /* eslint-disable-next-line no-console, max-len */
     console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
+  }
+
+  // close current db connection
+  async close() {
+    await instance.mongoClient.close();
+    this.db = null;
+    this.collection = null;
+    console.log(`Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`);
+  }
+
+  // create new collection
+  async createCollection(collectionName) {
+    await db.createCollection(collectionName);
   }
 
   // sets current collection in the db

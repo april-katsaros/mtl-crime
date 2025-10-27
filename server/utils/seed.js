@@ -14,12 +14,9 @@ try {
   }
   // re-set collection
   // await db.setCollection(collectionName);
-  // assuming script is being run with relative
-  //  path to seed.js from within server directory 
-  // e.g. node utils/seed.js
+  // assuming script is being run with relative path to seed.js from within server directory e.g. node utils/seed.js
   const crimes = csvtojson.fieldDelimiter(',').getJsonFromCsv('data/montreal_crime_data.csv');
   const num = await db.insertMany(crimes);
-  /* eslint-disable-next-line no-console */
   console.log(`Inserted ${num} crime record(s)`);
 } catch (e) {
   console.error(`Could not seed ${e}`);
