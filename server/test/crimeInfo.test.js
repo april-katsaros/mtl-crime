@@ -58,3 +58,46 @@ describe('Crime Info', () => {
     expect(res.body).to.have.property('message');
   });
 });
+
+describe('GET /:id', () => {
+  let findOneStub;
+
+  before(() => {
+    findOneStub = sinon.stub(db, 'findOne').resolves({
+      '_id': '68fe9a5a594dd521fa0e5030',
+      'category': 'Motor vehicle theft',
+      'date': '2020-10-08',
+      'postal_code': 'H1Z 2S1',
+      'city': 'MONTREAL',
+      'neighbourhood': 'Saint-Michel',
+      'year': '2020',
+      'longitude': '-73.612',
+      'latitude': '45.56'
+    });
+  });
+  after(() => {
+    findOneStub.restore();
+  });
+
+  it('should return object with id 68fe9a5a594dd521fa0e5030', async () => {
+    const URI = '/v1/crimes/68fe9a5a594dd521fa0e5030';
+    const res = await request(app).get(URI);
+    expect(res.status).to.equal(200);
+    expect(res.body).to.have.property('crime');
+    expect(res.body.crime).to.be.an('object');
+    expect(res.body.crime).to.deep.equal(
+      {
+        '_id': '68fe9a5a594dd521fa0e5030',
+        'category': 'Motor vehicle theft',
+        'date': '2020-10-08',
+        'postal_code': 'H1Z 2S1',
+        'city': 'MONTREAL',
+        'neighbourhood': 'Saint-Michel',
+        'year': '2020',
+        'longitude': '-73.612',
+        'latitude': '45.56'
+      },
+    );
+    sinon.assert.calledOnce(findOneStub);
+  });
+});
