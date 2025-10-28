@@ -7,7 +7,8 @@ const dbUrl = process.env.ATLAS_URI;
 let instance = null;
 
 class DB {
-  // returns new DB instance with null instance fields if not already created, returns old instance if it has been
+  // returns new DB instance with null instance fields if not already created, 
+  // returns old instance if it has been
   constructor() {
     if (!instance) {
       instance = this;
@@ -38,6 +39,7 @@ class DB {
 
     // ping to confirm successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
+    /* eslint-disable-next-line no-console, max-len */
     console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
   }
 
@@ -46,6 +48,7 @@ class DB {
     await instance.mongoClient.close();
     this.db = null;
     this.collection = null;
+    /* eslint-disable-next-line no-console, max-len */
     console.log(`Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`);
   }
 
@@ -108,6 +111,7 @@ class DB {
   getProjection(fields, isIncluded) {
     const projection = {};
     fields.map((field) => {
+      /* eslint-disable-next-line max-len */
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
       projection[field] = isIncluded ? 1 : 0;
     });
