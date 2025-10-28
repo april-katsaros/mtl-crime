@@ -62,7 +62,7 @@ describe('Crime Info', () => {
 describe('GET /:id', () => {
   let findOneStub;
 
-  before(() => {
+  beforeEach(() => {
     findOneStub = sinon.stub(db, 'findOne').resolves({
       '_id': '68fe9a5a594dd521fa0e5030',
       'category': 'Motor vehicle theft',
@@ -75,7 +75,7 @@ describe('GET /:id', () => {
       'latitude': '45.56'
     });
   });
-  after(() => {
+  afterEach(() => {
     findOneStub.restore();
   });
 
@@ -99,5 +99,15 @@ describe('GET /:id', () => {
       },
     );
     sinon.assert.calledOnce(findOneStub);
+  });
+
+  it('should not be found', async () => {
+    findOneStub.returns(null);
+
+    const res = await request(app).get('/v1/crimes/61fe9a5a594dd521fa0e5030');
+    expect(res.status).to.equal(404);
+    expect(res.body).to.have.property('code', 404);
+    expect(res.body).to.have.property('message',
+      'Crime with id 61fe9a5a594dd521fa0e5030 not found');
   });
 });
