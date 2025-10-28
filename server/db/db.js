@@ -7,12 +7,8 @@ const dbUrl = process.env.ATLAS_URI;
 let instance = null;
 
 class DB {
-<<<<<<< HEAD
   // returns new DB instance with null instance fields if not already created, 
   // returns old instance if it has been
-=======
-  // returns new DB instance with null instance fields if not already created, returns old instance if it has been
->>>>>>> 27324c741bf5780538d019e8bc1e55bd0a19709a
   constructor() {
     if (!instance) {
       instance = this;
@@ -43,10 +39,7 @@ class DB {
 
     // ping to confirm successful connection
     await instance.mongoClient.db(dbName).command({ ping: 1 });
-<<<<<<< HEAD
     /* eslint-disable-next-line no-console, max-len */
-=======
->>>>>>> 27324c741bf5780538d019e8bc1e55bd0a19709a
     console.log(`Successfully connected client ${instance.mongoClient} to MongoDB database ${dbName}!`);
   }
 
@@ -55,10 +48,7 @@ class DB {
     await instance.mongoClient.close();
     this.db = null;
     this.collection = null;
-<<<<<<< HEAD
     /* eslint-disable-next-line no-console, max-len */
-=======
->>>>>>> 27324c741bf5780538d019e8bc1e55bd0a19709a
     console.log(`Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`);
   }
 
