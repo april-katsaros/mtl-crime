@@ -18,6 +18,7 @@ try {
   // from within server directory e.g. node utils/seed.js
   const crimes = csvtojson.fieldDelimiter(',').getJsonFromCsv('data/montreal_crime_data.csv');
   const num = await db.insertMany(crimes);
+  /* eslint-disable-next-line no-console */
   console.log(`Inserted ${num} crime record(s)`);
 } catch (e) {
   console.error(`Could not seed ${e}`);
