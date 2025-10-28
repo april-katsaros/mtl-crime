@@ -1,7 +1,10 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
+import path from 'path';
 
-process.loadEnvFile('../.env');
+// https://www.sonarsource.com/blog/dirname-node-js-es-modules/
+const envPath = path.resolve(import.meta.dirname, '../../.env');
+process.loadEnvFile(envPath);
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
