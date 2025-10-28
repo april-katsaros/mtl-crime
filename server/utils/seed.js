@@ -26,8 +26,4 @@ try {
     db.close();
   }
   process.exit();
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 27324c741bf5780538d019e8bc1e55bd0a19709a
