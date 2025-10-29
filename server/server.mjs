@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import crimeInfoRouter from './routers/crimeInfo.mjs';
 import { db } from './db/db.js';
 
@@ -8,7 +9,9 @@ await db.setCollection('crimes');
 
 const app = express();
 
-app.use(express.static('public'));
+app.use(compression());
+
+app.use(express.static('../client/dist'));
 
 app.use(`${API_VERSION}/crimes`, crimeInfoRouter);
 
