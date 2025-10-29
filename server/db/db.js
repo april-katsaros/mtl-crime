@@ -4,7 +4,9 @@ import path from 'path';
 
 // https://www.sonarsource.com/blog/dirname-node-js-es-modules/
 const envPath = path.resolve(import.meta.dirname, '../../.env');
-process.loadEnvFile(envPath);
+if (process.env.NODE_ENV !== 'test' ) {
+  process.loadEnvFile(envPath);
+}
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
