@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import './CrimeSelector.css';
 
 function CrimeSelector({ setCrime }) {
@@ -22,13 +22,13 @@ function CrimeSelector({ setCrime }) {
 
   return (
     <ul onClick={handleClick}>
-      {crimes.map(crime => (
+      {crimes.map(crime => 
         <li key={crime._id}>
           <p className="id">{crime._id}</p>
           <p>In {crime.neighbourhood}, {crime.city}</p>
           <p>On {crime.latitude}°, {crime.longitude}°</p>
         </li>
-      ))}
+      )}
     </ul>
   );
 }
