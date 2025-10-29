@@ -1,13 +1,8 @@
 import express from 'express';
 import compression from 'compression';
 import crimeInfoRouter from './routers/crimeInfo.mjs';
-import { db } from './db/db.js';
 
 const API_VERSION = '/api/v1';
-if (process.env.NODE_ENV !== 'test' ) {
-  await db.connect('cluster520web2025');
-  await db.setCollection('crimes');
-}
 
 const app = express();
 
