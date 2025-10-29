@@ -1,4 +1,4 @@
-/* global describe, it, before, after */
+/* global describe, it, before, after, beforeEach, afterEach */
 import request from 'supertest';
 import * as chai from 'chai';
 const expect = chai.expect;
@@ -34,7 +34,7 @@ describe('Crime Info', () => {
   });
 
   it('should return 200 and array of crimes', async () => {
-    const res = await request(app).get('/v1/crimes');
+    const res = await request(app).get('/api/v1/crimes');
     expect(res.status).to.equal(200);
 
     expect(res.body).to.have.property('crimes');
@@ -51,7 +51,7 @@ describe('Crime Info', () => {
   it('should handle DB errors gracefully', async () => {
     selectManyStub.rejects(new Error('DB failure'));
 
-    const res = await request(app).get('/v1/crimes');
+    const res = await request(app).get('/api/v1/crimes');
     expect(res.status).to.equal(500);
 
     expect(res.body).to.have.property('code', 500);
@@ -80,7 +80,7 @@ describe('GET /:id', () => {
   });
 
   it('should return object with id 68fe9a5a594dd521fa0e5030', async () => {
-    const URI = '/v1/crimes/68fe9a5a594dd521fa0e5030';
+    const URI = '/api/v1/crimes/68fe9a5a594dd521fa0e5030';
     const res = await request(app).get(URI);
     expect(res.status).to.equal(200);
     expect(res.body).to.have.property('crime');
@@ -104,7 +104,7 @@ describe('GET /:id', () => {
   it('should not be found', async () => {
     findOneStub.returns(null);
 
-    const res = await request(app).get('/v1/crimes/61fe9a5a594dd521fa0e5030');
+    const res = await request(app).get('/api/v1/crimes/61fe9a5a594dd521fa0e5030');
     expect(res.status).to.equal(404);
     expect(res.body).to.have.property('code', 404);
     expect(res.body).to.have.property('message',

@@ -2,7 +2,7 @@ import express from 'express';
 import crimeInfoRouter from './routers/crimeInfo.mjs';
 import { db } from './db/db.js';
 
-const API_VERSION = '/v1';
+const API_VERSION = '/api/v1';
 await db.connect('cluster520web2025');
 await db.setCollection('crimes');
 
