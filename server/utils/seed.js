@@ -7,12 +7,9 @@ const collectionName = 'crimes';
 
 try {
   await db.connect('crimesdb');
-  // set collection once to be able to drop if if it's already populated
+  // drops collection if it exists and doesn't throw an error if it doesn't
+  await db.dropCollection(collectionName);
   await db.setCollection(collectionName);
-  if (db.collection.countDocuments() !== 0) {
-    // must drop it if it's populated to avoiding appending the same data multiple times
-    await db.dropCollection();
-  }
   // assuming script is being run with relative path to seed.js
   // from within server directory e.g. node utils/seed.js
   const csvPath = path.resolve(import.meta.dirname, '../data/montreal_crime_data.csv');
