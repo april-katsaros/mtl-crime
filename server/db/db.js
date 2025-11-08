@@ -66,10 +66,11 @@ class DB {
   async setCollection(collectionName) {
     instance.collection = await instance.db.collection(collectionName);
   }
-    
-  // removes current collection from the db
-  async dropCollection() {
-    await db.collection.drop();
+  
+  // https://stackoverflow.com/questions/52759516/typeerror-cannot-read-property-drop-of-undefined
+  // drops current collection from the db
+  async dropCollection(collectionName) {
+    await instance.db.dropCollection(collectionName);
   }
 
   // inserts specified record into the current collection
