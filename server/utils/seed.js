@@ -6,7 +6,7 @@ import path from 'path';
 const collectionName = 'crimes';
 
 try {
-  await db.connect('cluster520web2025');
+  await db.connect('crimesdb');
   // set collection once to be able to drop if if it's already populated
   await db.setCollection(collectionName);
   if (db.collection.countDocuments() !== 0) {
