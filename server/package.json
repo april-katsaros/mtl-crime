@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 10000",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "dev": "node --watch bin/www"
   },
   "keywords": [],
   "author": "",
