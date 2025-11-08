@@ -8,7 +8,6 @@ const collectionName = 'crimes';
 try {
   await db.connect('crimesdb');
   // drops collection if it exists and doesn't throw an error if it doesn't
-  await db.dropCollection(collectionName);
   await db.setCollection(collectionName);
   // assuming script is being run with relative path to seed.js
   // from within server directory e.g. node utils/seed.js
