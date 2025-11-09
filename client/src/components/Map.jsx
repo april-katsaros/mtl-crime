@@ -20,7 +20,7 @@ function Map() {
 function RenderMap({attribution, tileUrl}) {
   return <div className="map-container">
       <MapContainer
-        center={[45.5, -73.6]}
+        center={[45.5, -73.5]}
         zoom={12}
         zoomControl={true}
         updateWhenZooming={false}
@@ -28,6 +28,9 @@ function RenderMap({attribution, tileUrl}) {
         preferCanvas={true}
         minZoom={10}
         maxZoom={16}
+        // TODO: fix map bounds
+        maxBounds={[[45.2, -74.2], [45.9, -73.0]]}
+        maxBoundsViscosity={1}
       >
         <TileLayer
           attribution={attribution}
