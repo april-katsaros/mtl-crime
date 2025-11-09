@@ -5,6 +5,10 @@
     align-items: center;
 }
 
+#content {
+    display: flex;
+}
+
 footer {
     position: fixed;
     text-align: center;

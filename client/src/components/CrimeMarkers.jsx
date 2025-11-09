@@ -5,7 +5,7 @@ import markerImage from '../assets/marker-icon.png'
 
 const customIcon = new Icon({
   iconUrl: markerImage,
-  iconSize: [38, 38],
+  iconSize: [20, 20],
   iconAnchor: [22, 30]
 })
 
