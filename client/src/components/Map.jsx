@@ -1,13 +1,40 @@
 import { MapContainer, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import './Map.css'
-import CrimeMarkers from './CrimeMarkers';
+import './Map.css';
 
 
 function Map() {
+  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+
   return (
-    <></>
-  )
+    <>
+      <RenderMap
+        attribution={attribution}
+        tileUrl={tileUrl}
+      />
+    </>
+  );
+}
+
+function RenderMap({attribution, tileUrl}) {
+  return <div className="ui-container">
+      <MapContainer
+        center={[45.5, -73.6]}
+        zoom={12}
+        zoomControl={true}
+        updateWhenZooming={false}
+        updateWhenIdle={true}
+        preferCanvas={true}
+        minZoom={10}
+        maxZoom={16}
+      >
+        <TileLayer
+          attribution={attribution}
+          url={tileUrl}
+        />
+      </MapContainer>
+  </div>;
 }
 
 export default Map;
