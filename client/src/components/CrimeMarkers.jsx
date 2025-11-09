@@ -9,9 +9,20 @@ const customIcon = new Icon({
   iconAnchor: [22, 30]
 })
 
-function CrimeMarkers({}) {
+function CrimeMarkers({points}) {
+  const markers = points.map(point => {
+    return <Marker
+      key={point.index}
+      position={[point.latitude, point.longitude]}
+      icon={customIcon}
+      >
+        <Popup>
+            <div className="popup"></div>
+        </Popup>
+      </Marker>
+  })
   return (
-    <></>
+    {markers}
   )
 }
 
