@@ -7,17 +7,20 @@ import Map from './components/Map.jsx'
 
 function App() {
   const [crime, setCrime] = useState(null);
+  const [display, setDisplay] = useState("");
   return (
     <>
       {/* <h1>Crime Data</h1>
       <CrimeSelector setCrime={setCrime} />
       {crime && <DisplayCrime {...crime} />} */}
-      <main>
-        <Map />
-      </main>
-      <aside>
-        <DisplaySelector />
-      </aside>
+      <div id="content">
+        <main>
+          <Map display={display} />
+        </main>
+        <aside>
+          <DisplaySelector setDisplay={setDisplay} />
+        </aside>
+      </div>
       <footer>
         Developed by: April Katsaros and Nikita Sheptukhin
       </footer>

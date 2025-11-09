@@ -22,7 +22,7 @@ function CrimeMarkers({points}) {
       </Marker>
   })
   return (
-    {markers}
+    <>{markers}</>
   )
 }
 
