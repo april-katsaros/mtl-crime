@@ -104,7 +104,7 @@ class DB {
   async findMany(field, value) {
     const condition = {};
     condition[field] = value;
-    return await instance.collection.find(condition);
+    return await instance.collection.find(condition).toArray();
   }
 
   // returns array of all records with only requested fields
