@@ -5,9 +5,9 @@ import CrimeMarkers from './CrimeMarkers';
 
 
 function Map() {
-    return (
-        <></>
-    )
+  return (
+    <></>
+  )
 }
 
 export default Map;
