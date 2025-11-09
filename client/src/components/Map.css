@@ -1,0 +1,23 @@
+.leaflet-container {
+  height: 80%;
+  flex: 2;
+}
+
+.ui-container {
+  height: 100em;
+  width: 100em;
+  display: flex;
+}
+
+@media (orientation: portrait) {
+  .ui-container {
+    flex-direction: column;
+  }
+  .leaflet-container {
+    width: 100%;
+  }
+}
+
+.ui-controls {
+  flex: 1;
+}
