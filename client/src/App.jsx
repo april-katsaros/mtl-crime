@@ -9,9 +9,18 @@ function App() {
   const [crime, setCrime] = useState(null);
   return (
     <>
-      <h1>Crime Data</h1>
+      {/* <h1>Crime Data</h1>
       <CrimeSelector setCrime={setCrime} />
-      {crime && <DisplayCrime {...crime} />}
+      {crime && <DisplayCrime {...crime} />} */}
+      <main>
+        <Map />
+      </main>
+      <aside>
+        <DisplaySelector />
+      </aside>
+      <footer>
+        Developed by: April Katsaros and Nikita Sheptukhin
+      </footer>
     </>
   );
 }
