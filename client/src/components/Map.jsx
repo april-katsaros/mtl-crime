@@ -17,7 +17,7 @@ function Map() {
   );
 }
 
-function RenderMap({attribution, tileUrl}) {
+function RenderMap({attribution, tileUrl, points}) {
   return <div className="map-container">
       <MapContainer
         center={[45.5, -73.5]}
@@ -36,6 +36,7 @@ function RenderMap({attribution, tileUrl}) {
           attribution={attribution}
           url={tileUrl}
         />
+        <CrimeMarkers />
       </MapContainer>
   </div>;
 }
