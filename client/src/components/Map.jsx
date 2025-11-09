@@ -18,7 +18,7 @@ function Map() {
 }
 
 function RenderMap({attribution, tileUrl}) {
-  return <div className="ui-container">
+  return <div className="map-container">
       <MapContainer
         center={[45.5, -73.6]}
         zoom={12}
