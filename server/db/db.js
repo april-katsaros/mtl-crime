@@ -101,7 +101,7 @@ class DB {
   async findOne(field, value) {
     const condition = {};
     condition[field] = value;
-    return await instance.collection.findOne(condition).toArray();
+    return await instance.collection.findOne(condition);
   }
 
   /**
@@ -116,6 +116,7 @@ class DB {
    * that match the condition, 
    * sorted by specified fields
    */
+  // https://www.mongodb.com/docs/manual/reference/collation/
   async findMany(fields, projectionFields, areFieldsIncluded, fieldsToSort = []) {
     const condition = this.buildCondition(fields);
     const projection = this.getProjection(projectionFields, areFieldsIncluded);
@@ -124,19 +125,28 @@ class DB {
     return await instance.collection.
       find(condition).
       sort(sort).
+      collation({ locale: 'en', strength: 2 }).
       project(projection).
       toArray();
   }
 
-  // returns array of all records with only requested fields
-  // fields is an array of field names
-  // is included is a boolean
+  /**
+   * returns array of all records with only requested fields
+   * @param {Array[string]} fields - array of field names to be included or excluded
+   * @param {Array[boolean] | boolean} isIncluded - array of booleans or single boolean 
+   * to specify whether field is included or not
+   * @param {Array[Object<string, boolean>]} fieldsToSort - array of objects 
+   * with field name and sort order
+   * @returns {Array[Object]}
+   */
+  // https://www.mongodb.com/docs/manual/reference/collation/
   async selectMany(fields, isIncluded, fieldsToSort = []) {
     const projection = this.getProjection(fields, isIncluded);
     const sort = this.buildSort(fieldsToSort);
     return await instance.collection.
       find().
       sort(sort).
+      collation({ locale: 'en', strength: 2 }).
       project(projection).
       toArray();
   }
@@ -192,6 +202,7 @@ class DB {
    * { field: <field name>, asc: <true = ascending, false = descending> }
    * @returns {Array}
    */
+  //https://www.mongodb.com/docs/manual/reference/collation/
   async sortMany(fields, areFieldsIncluded, fieldsToSort) {
     const projection = this.getProjection(fields, areFieldsIncluded);
     const mongoSafeSortFields = this.buildSort(fieldsToSort);
@@ -199,6 +210,7 @@ class DB {
     return await instance.collection.
       find().
       sort(mongoSafeSortFields).
+      collation({ locale: 'en', strength: 2 }).
       project(projection).
       toArray();
   }
@@ -220,7 +232,7 @@ class DB {
       return curr.field !== '_id';
     })
     ;
-    uniqueSortFields.unshift({ field: '_id', asc: true });
+    uniqueSortFields.push({ field: '_id', asc: true });
 
     /* Truncates arr to 32 elements */
     if (uniqueSortFields.length > 32) {
