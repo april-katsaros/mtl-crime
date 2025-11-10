@@ -256,6 +256,8 @@ class DB {
       sort(mongoSafeSortFields).
       collation({ locale: 'en', strength: 2 }).
       project(projection).
+      skip(offset).
+      limit(limit).
       toArray();
 
     return {
@@ -323,13 +325,15 @@ class DB {
    * min, max, avg, sum, count
    * @returns {Array[Object]} 
    */
-  // TODO: Test
-  //Will be tested in a different branch with endpoint
-  async aggregate(groupByField, operation) {
+  async aggregate(groupByField, operation, limit = 250, offset = 0) {
     operation = parseQueryParams(operation.toLowerCase().trim());
     groupByField = parseQueryParams(groupByField.toLowerCase().trim());
+    limit = Math.max(1, Math.min(Math.abs(limit), 250));
+    offset = Math.max(Math.abs(offset), 0);
 
-    const acceptedOperations = ['min', 'max', 'sum', 'avg', 'count'];
+    const acceptedOperations = ['count'];
+    // I'll keep this structure just in case
+    // What if our dataset supports these changes later?
 
     if (!acceptedOperations.includes(operation)) {
       throw new Error('Invalid operation');
@@ -342,7 +346,7 @@ class DB {
         $group: {
           _id: `$${groupByField}`,
           [`${operation}${toTitleCase(groupByField)}`]: {
-            [`$${operation}`]: `$${groupByField}`
+            [`$${operation}`]: '$incidents'
           }
         }
       };
@@ -358,9 +362,16 @@ class DB {
     }
     
     aggregateParam.push(aggregateQuery);
-    const result = await instance.collection.aggregate(aggregateParam).toArray();
+    const result = await instance.collection.
+      aggregate(aggregateParam).
+      skip(offset).
+      limit(limit).
+      toArray();
 
     return {
+      total: result.length,
+      offset: offset,
+      limit: limit,
       data: result
     };
   }
