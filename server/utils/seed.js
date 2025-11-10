@@ -13,7 +13,16 @@ try {
   // from within server directory e.g. node utils/seed.js
   const csvPath = path.resolve(import.meta.dirname, '../data/montreal_crime_data.csv');
   const crimes = csvtojson.fieldDelimiter(',').getJsonFromCsv(csvPath);
-  const num = await db.insertMany(crimes);
+
+  const parsedCrimes = crimes.map(crime => ({
+    ...crime,
+    year: crime.year ? parseInt(crime.year, 10) : null,
+    latitude: crime.latitude ? parseFloat(crime.latitude) : null,
+    longitude: crime.longitude ? parseFloat(crime.longitude) : null,
+    incidents: 1
+  })).filter(crime => !isNaN(crime.year));
+
+  const num = await db.insertMany(parsedCrimes);
   /* eslint-disable-next-line no-console */
   console.log(`Inserted ${num} crime record(s)`);
 } catch (e) {
