@@ -5,6 +5,6 @@ const port = process.env.PORT || 3000;
 
 const server = app.listen(port, async () => {
   console.log(`Server listening on port ${port}!`);
-  await db.connect('cluster520web2025');
+  await db.connect('crimesdb');
   await db.setCollection('crimes');
 });
