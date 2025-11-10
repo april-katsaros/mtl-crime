@@ -1,6 +1,8 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 import path from 'path';
+import parseQueryParams from '../utils/validator.js';
+import toTitleCase  from '../utils/validator.js';
 
 // https://www.sonarsource.com/blog/dirname-node-js-es-modules/
 const envPath = path.resolve(import.meta.dirname, '../../.env');
@@ -313,6 +315,55 @@ class DB {
     }, {});
 
     return condition;
+  }
+
+  /**
+   * Performs an aggregate operation
+   * @param {string} groupByField - field to group by 
+   * @param {string} operation - operation to perform
+   * min, max, avg, sum, count
+   * @returns {Array[Object]} 
+   */
+  // TODO: Test
+  //Will be tested in a different branch with endpoint
+  async aggregate(groupByField, operation) {
+    operation = parseQueryParams(operation.toLowerCase().trim());
+    groupByField = parseQueryParams(groupByField.toLowerCase().trim());
+
+    const acceptedOperations = ['min', 'max', 'sum', 'avg', 'count'];
+
+    if (!acceptedOperations.includes(operation)) {
+      throw new Error('Invalid operation');
+    }
+    const aggregateParam = [];
+    let aggregateQuery;
+
+    if (operation !== 'count') {
+      aggregateQuery = {
+        $group: {
+          _id: `$${groupByField}`,
+          [`${operation}${toTitleCase(groupByField)}`]: {
+            [`$${operation}`]: `$${groupByField}`
+          }
+        }
+      };
+    } else {
+      aggregateQuery = {
+        $group: {
+          _id: `$${groupByField}`,
+          [`${operation}${toTitleCase(groupByField)}`]: {
+            $sum: 1
+          }
+        }
+      };
+    }
+    
+    aggregateParam.push(aggregateQuery);
+    const result = await instance.collection.aggregate(aggregateParam).toArray();
+
+    return {
+      data: result
+    };
   }
 }
 
