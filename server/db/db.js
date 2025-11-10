@@ -104,29 +104,80 @@ class DB {
     return await instance.collection.findOne(condition).toArray();
   }
 
-  // returns array of all records that match the condition
-  async findMany(field, value) {
-    const condition = {};
-    condition[field] = value;
-    return await instance.collection.find(condition).toArray();
+  /**
+   * returns array of all records that match the condition
+   * @param {Array[Object]} fields - array of objects with field name and value to match
+   * @param {Array[string]} projectionFields - array of field names
+   * @param {Array[Boolean] | Boolean} areFieldsIncluded - array of booleans or single boolean
+   * specifying whether field is included in the response
+   * @param {Array[Object]} fieldsToSort - array of objects with field name and sort order
+   * { field: <field name>, asc: <true = ascending, false = descending> }
+   * @returns  {Array[Object]} - array of all records 
+   * that match the condition, 
+   * sorted by specified fields
+   */
+  async findMany(fields, projectionFields, areFieldsIncluded, fieldsToSort = []) {
+    const condition = this.buildCondition(fields);
+    const projection = this.getProjection(projectionFields, areFieldsIncluded);
+    const sort = this.buildSort(fieldsToSort);
+
+    return await instance.collection.
+      find(condition).
+      sort(sort).
+      project(projection).
+      toArray();
   }
 
   // returns array of all records with only requested fields
   // fields is an array of field names
   // is included is a boolean
-  async selectMany(fields, isIncluded) {
+  async selectMany(fields, isIncluded, fieldsToSort = []) {
     const projection = this.getProjection(fields, isIncluded);
-    return await instance.collection.find().project(projection).toArray();
+    const sort = this.buildSort(fieldsToSort);
+    return await instance.collection.
+      find().
+      sort(sort).
+      project(projection).
+      toArray();
   }
 
-  // helper method to build projection from array of fields
+  /**
+   * helper method to build projection from array of fields
+   * @param {Array[string]} fields - array of field names 
+   * @param {Array[boolean] | boolean} isIncluded - array of booleans or single boolean 
+   * to specify whether field is included or not 
+   * @returns {Object} - projection 
+   * 
+   * @example
+   * // Use Case 1: Global Inclusion
+   * // fields: ['name', 'age'], isIncluded: true
+   * // returns: { name: 1, age: 1 }
+   *
+   * @example
+   * // Use Case 2: Per-Field Inclusion/Exclusion
+   * // fields: ['name', 'age', 'status'], isIncluded: [true, false, true]
+   * // returns: { name: 1, age: 0, status: 1 }
+   * 
+   * @example
+   * // Use Case 3: Partial Inclusion/Exclusion
+   * // fields: ['name', 'age', 'status'], isIncluded: [true]
+   * // returns: { name: 1, age: 0, status: 0 }
+   */
   getProjection(fields, isIncluded) {
     const projection = {};
-    fields.map((field) => {
-      /* eslint-disable-next-line max-len */
-      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
-      projection[field] = isIncluded ? 1 : 0;
+
+    fields.forEach((field, index) => {
+    // If isIncluded is an array, pick the corresponding value for this index
+    // Otherwise, treat it as a single boolean for all fields
+    /* eslint-disable-next-line max-len */
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+      const includeFlag = Array.isArray(isIncluded)
+        ? isIncluded[index]
+        : isIncluded;
+
+      projection[field] = includeFlag ? 1 : 0;
     });
+
     return projection;
   }
 
@@ -142,6 +193,23 @@ class DB {
    * @returns {Array}
    */
   async sortMany(fields, areFieldsIncluded, fieldsToSort) {
+    const projection = this.getProjection(fields, areFieldsIncluded);
+    const mongoSafeSortFields = this.buildSort(fieldsToSort);
+
+    return await instance.collection.
+      find().
+      sort(mongoSafeSortFields).
+      project(projection).
+      toArray();
+  }
+  
+  /**
+   * Converts an array of objects to a mongo safe sort object
+   * @param {Array[Object]} fieldsToSort - object of fields to sort by
+   * { field: <field name>, asc: <true = ascending, false = descending> }
+   * @returns {Object} - { <field>: <sort order> }
+   */
+  buildSort(fieldsToSort = []) {
     const uniqueSortFields = fieldsToSort.filter((curr, index, arr) => {
       /* Keeps the first occurrence of each field */
       /* Filters out duplicates */
@@ -175,13 +243,14 @@ class DB {
       return Object.assign(fullObj, curr);
     }, {});
 
-    const projection = this.getProjection(fields, areFieldsIncluded);
+    return mongoSafeSortFields;
+  }
+  buildCondition(fields) {
+    const condition = fields.reduce((fullObj, curr) => {
+      return Object.assign(fullObj, { [curr.field]: curr.value });
+    }, {});
 
-    return await instance.collection.
-      find().
-      sort(mongoSafeSortFields).
-      project(projection).
-      toArray();
+    return condition;
   }
 }
 
