@@ -1,3 +1,12 @@
 export function parseQueryParams(query) {
   return query.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
+
+// function taken from
+// https://www.geeksforgeeks.org/javascript/convert-string-to-title-case-in-javascript/
+export function toTitleCase(s) {
+  return s.toLowerCase().
+    split(' ').
+    map(word => word.charAt(0).toUpperCase() + word.slice(1)).
+    join(' ');
+}
