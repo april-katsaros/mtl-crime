@@ -37,6 +37,10 @@ describe('Crime Info', () => {
     const res = await request(app).get('/api/v1/crimes');
     expect(res.status).to.equal(200);
 
+    expect(res.body).to.have.property('total').that.is.a('number');
+    expect(res.body).to.have.property('offset').that.is.a('number');
+    expect(res.body).to.have.property('limit').that.is.a('number');
+
     expect(res.body).to.have.property('crimes');
     expect(res.body.crimes).to.be.an('array');
     expect(res.body.crimes[0]).to.include.keys(
