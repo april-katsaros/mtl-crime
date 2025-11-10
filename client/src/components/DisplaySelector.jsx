@@ -1,10 +1,10 @@
-function DisplaySelector({setDisplay}) {
+function DisplaySelector({setDisplay, setDisplayLocation}) {
     function handleDisplayChange(e) {
-        if (e.target.checked) {
-            setDisplay(e.target.value);
-        }
+      if (e.target.checked) {
+          setDisplay(e.target.value);
+      }
     }
-    
+
   return (
     <div>
       <fieldset>
@@ -16,6 +16,11 @@ function DisplaySelector({setDisplay}) {
       <div>
         <input onChange={e => handleDisplayChange(e)} type="radio" name="display" id="heat-map" value="heat-map" />
         <label htmlFor="heat-map">Heat Map</label>
+      </div>
+      <br />
+      <div>
+        <input onChange={e => setDisplayLocation(e.target.checked)} type="checkbox" name="location-toggle" id="location-toggle" />
+        <label htmlFor="location-toggle">Location information</label>
       </div>
       </fieldset>
     </div>

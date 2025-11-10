@@ -5,7 +5,7 @@ import './Map.css';
 import CrimeMarkers from './CrimeMarkers';
 
 
-function Map({display}) {
+function Map({display, displayLocation}) {
   // const [points, setPoints] = useState([]);
   const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -31,8 +31,28 @@ function Map({display}) {
   // }
 
   const points = [
-    {'latitude':45.5, 'longitude':-73.5},
-    {'latitude':45.4, 'longitude':-73.4}
+    {
+      "_id":"690fb4bd84f6b29e74cc413f",
+      "category":"Motor vehicle theft",
+      "date":"2020-10-08",
+      "postal_code":"H1Z 2S1",
+      "city":"MONTREAL",
+      "neighbourhood":"Saint-Michel",
+      "year":"2020",
+      "longitude":"-73.612",
+      "latitude":"45.56"
+    },
+    {
+      "_id":"690fb4bd84f6b29e74cc415b",
+      "category":"Theft in / from a motor vehicle",
+      "date":"2021-10-08",
+      "postal_code":"H4J 1K7",
+      "city":"MONTREAL",
+      "neighbourhood":"Cartierville",
+      "year":"2021",
+      "longitude":"-73.701",
+      "latitude":"45.532"
+    }
   ];
   return (
     <>
@@ -41,12 +61,13 @@ function Map({display}) {
         tileUrl={tileUrl}
         points={points}
         display={display}
+        displayLocation={displayLocation}
       />
     </>
   );
 }
 
-function RenderMap({attribution, tileUrl, points, display}) {
+function RenderMap({attribution, tileUrl, points, display, displayLocation}) {
   return <div className="map-container">
     {points.length > 0 ?
       <MapContainer
@@ -69,6 +90,7 @@ function RenderMap({attribution, tileUrl, points, display}) {
         {display == 'markers' ?
           <CrimeMarkers 
           points={points}
+          displayLocation={displayLocation}
           />
         : null}
       </MapContainer>

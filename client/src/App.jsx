@@ -8,6 +8,7 @@ import Map from './components/Map.jsx'
 function App() {
   const [crime, setCrime] = useState(null);
   const [display, setDisplay] = useState("");
+  const [displayLocation, setDisplayLocation] = useState(false);
   return (
     <>
       {/* <h1>Crime Data</h1>
@@ -15,10 +16,10 @@ function App() {
       {crime && <DisplayCrime {...crime} />} */}
       <div id="content">
         <main>
-          <Map display={display} />
+          <Map display={display} displayLocation={displayLocation} />
         </main>
         <aside>
-          <DisplaySelector setDisplay={setDisplay} />
+          <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
         </aside>
       </div>
       <footer>
