@@ -1,8 +1,7 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 import path from 'path';
-import parseQueryParams from '../utils/validator.js';
-import toTitleCase  from '../utils/validator.js';
+import { parseQueryParams, toTitleCase } from '../utils/validator.js';
 
 // https://www.sonarsource.com/blog/dirname-node-js-es-modules/
 const envPath = path.resolve(import.meta.dirname, '../../.env');
