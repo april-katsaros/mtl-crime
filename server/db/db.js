@@ -101,17 +101,19 @@ class DB {
   async findOne(field, value) {
     const condition = {};
     condition[field] = value;
-    return await instance.collection.findOne(condition);
+    return await instance.collection.findOne(condition).toArray();
   }
 
   // returns array of all records that match the condition
   async findMany(field, value) {
     const condition = {};
     condition[field] = value;
-    return await instance.collection.find(condition);
+    return await instance.collection.find(condition).toArray();
   }
 
   // returns array of all records with only requested fields
+  // fields is an array of field names
+  // is included is a boolean
   async selectMany(fields, isIncluded) {
     const projection = this.getProjection(fields, isIncluded);
     return await instance.collection.find().project(projection).toArray();
@@ -127,16 +129,60 @@ class DB {
     });
     return projection;
   }
-  /* MongoDB sorting rules*/
-  // { $sort: { <field1>: <sort order>, <field2>: <sort order> ... } }
-  // 1 = ascending, -1 = descending
-  // sort on maximum of 32 keys
-  // sorting on the same keys will cause errors
-  // sort by id ascending by default
 
-  //TODO: Ensure id is not specified as param
-  //TODO: Remove duplicate params, keep the first one
-  //TODO: Ensure that there are no more than 32 params
+  /**
+   * Selects fields and sorts by specified fields
+   * Sorted by id in ascending order by default
+   * Duplicate fields are removed, first fields take precedence
+   * Truncates arr to 32 elements
+   * @param {Array} fields - array of field names to be included or excluded
+   * @param {Boolean} areFieldsIncluded  - true = include, false = exclude
+   * @param {Array[Object]} fieldsToSort - object of fields to sort by
+   * { field: <field name>, asc: <true = ascending, false = descending> }
+   * @returns {Array}
+   */
+  async sortMany(fields, areFieldsIncluded, fieldsToSort) {
+    const uniqueSortFields = fieldsToSort.filter((curr, index, arr) => {
+      /* Keeps the first occurrence of each field */
+      /* Filters out duplicates */
+      /* Find index, because it compares by condition on complex types */
+      return index === arr.findIndex((item) => item.field === curr.field);
+    }).filter((curr) => {
+      /* Filters out _id field */
+      return curr.field !== '_id';
+    })
+    ;
+    uniqueSortFields.unshift({ field: '_id', asc: true });
+
+    /* Truncates arr to 32 elements */
+    if (uniqueSortFields.length > 32) {
+      /* eslint-disable-next-line no-console */
+      console.log('Truncating sort fields to 32');
+      uniqueSortFields.length = 32;
+    }
+
+    /* Maps arr to arr of { <field>: <sort order> } */
+    /* e.g. { name: 1 }  or { name: -1 } */
+    const mongoFormatFields = uniqueSortFields.map((field) => {
+      return { [field.field]: field.asc ? 1 : -1 };
+    });
+
+    /* eslint-disable-next-line max-len */
+    /* Converts arr of { <field>: <sort order> } to { <field1>: <sort order>, <field2>: <sort order> ... } */
+    /* eslint-disable-next-line max-len */
+    /* Taken from : https://stackoverflow.com/questions/19874555/how-do-i-convert-array-of-objects-into-one-object-in-javascript */
+    const mongoSafeSortFields = mongoFormatFields.reduce((fullObj, curr) => {
+      return Object.assign(fullObj, curr);
+    }, {});
+
+    const projection = this.getProjection(fields, areFieldsIncluded);
+
+    return await instance.collection.
+      find().
+      sort(mongoSafeSortFields).
+      project(projection).
+      toArray();
+  }
 }
 
 export const db = new DB();
