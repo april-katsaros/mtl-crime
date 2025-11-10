@@ -5,8 +5,6 @@ import { parseQueryParams } from '../utils/validator.js';
 
 const crimeInfoRouter = Router();
 
-// TODO: Implement pagination, 
-// cuz no way we're sending 15k records to the client
 crimeInfoRouter.get('/', async (req, res, next) => {
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
@@ -21,11 +19,20 @@ crimeInfoRouter.get('/', async (req, res, next) => {
     }
     fieldsToSort = fieldsToSort.filter(param => ALLOWED_FIELDS.includes(param.field));
 
+    const limit = req.query.limit ? parseInt(req.query.limit, 10) : 250;
+    const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
+
     const crimes = await db.selectMany(
-      ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'],
-      true, fieldsToSort
+      ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'], true, 
+      fieldsToSort, 
+      limit, offset
     );
-    res.json({'crimes': crimes});
+    res.json({
+      total: crimes.total,
+      offset: crimes.offset,
+      limit: crimes.limit,
+      crimes: crimes.data
+    });
   } catch (e) {
     next(e);
   }

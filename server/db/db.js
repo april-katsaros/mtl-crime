@@ -112,22 +112,41 @@ class DB {
    * specifying whether field is included in the response
    * @param {Array[Object]} fieldsToSort - array of objects with field name and sort order
    * { field: <field name>, asc: <true = ascending, false = descending> }
+   * @param {Number} limit - maximum number of records to return
+   * @param {Number} offset - number of records to skip
    * @returns  {Array[Object]} - array of all records 
    * that match the condition, 
    * sorted by specified fields
    */
   // https://www.mongodb.com/docs/manual/reference/collation/
-  async findMany(fields, projectionFields, areFieldsIncluded, fieldsToSort = []) {
+  async findMany(
+    fields, 
+    projectionFields, areFieldsIncluded, 
+    fieldsToSort = [], 
+    limit = 250, offset = 0) {
+    limit = Math.max(1, Math.min(Math.abs(limit), 250));
+    offset = Math.max(Math.abs(offset), 0);
+
     const condition = this.buildCondition(fields);
     const projection = this.getProjection(projectionFields, areFieldsIncluded);
     const sort = this.buildSort(fieldsToSort);
 
-    return await instance.collection.
+    const totalCount = await instance.collection.countDocuments(condition);
+    const result = await instance.collection.
       find(condition).
       sort(sort).
       collation({ locale: 'en', strength: 2 }).
       project(projection).
+      skip(offset).
+      limit(limit).
       toArray();
+
+    return {
+      total: totalCount,
+      offset: offset,
+      limit: limit,
+      data: result
+    };
   }
 
   /**
@@ -137,18 +156,34 @@ class DB {
    * to specify whether field is included or not
    * @param {Array[Object<string, boolean>]} fieldsToSort - array of objects 
    * with field name and sort order
+   * @param {Number} limit - maximum number of records to return
+   * @param {Number} offset - number of records to skip
    * @returns {Array[Object]}
    */
   // https://www.mongodb.com/docs/manual/reference/collation/
-  async selectMany(fields, isIncluded, fieldsToSort = []) {
+  async selectMany(fields, isIncluded, fieldsToSort = [], limit = 250, offset = 0) {
+    limit = Math.max(1, Math.min(Math.abs(limit), 250));
+    offset = Math.max(Math.abs(offset), 0);
+
     const projection = this.getProjection(fields, isIncluded);
     const sort = this.buildSort(fieldsToSort);
-    return await instance.collection.
+
+    const totalCount = await instance.collection.countDocuments();
+    const result = await instance.collection.
       find().
       sort(sort).
       collation({ locale: 'en', strength: 2 }).
       project(projection).
+      skip(offset).
+      limit(limit).
       toArray();
+
+    return {
+      total: totalCount,
+      offset: offset,
+      limit: limit,
+      data: result
+    };
   }
 
   /**
@@ -156,6 +191,8 @@ class DB {
    * @param {Array[string]} fields - array of field names 
    * @param {Array[boolean] | boolean} isIncluded - array of booleans or single boolean 
    * to specify whether field is included or not 
+   * @param {Number} limit - maximum number of records to return
+   * @param {Number} offset - number of records to skip
    * @returns {Object} - projection 
    * 
    * @example
@@ -200,19 +237,32 @@ class DB {
    * @param {Boolean} areFieldsIncluded  - true = include, false = exclude
    * @param {Array[Object]} fieldsToSort - object of fields to sort by
    * { field: <field name>, asc: <true = ascending, false = descending> }
+   * @param {Number} limit - maximum number of records to return
+   * @param {Number} offset - number of records to skip
    * @returns {Array}
    */
   //https://www.mongodb.com/docs/manual/reference/collation/
-  async sortMany(fields, areFieldsIncluded, fieldsToSort) {
+  async sortMany(fields, areFieldsIncluded, fieldsToSort, limit = 250, offset = 0) {
+    limit = Math.max(1, Math.min(Math.abs(limit), 250));
+    offset = Math.max(Math.abs(offset), 0);
+
     const projection = this.getProjection(fields, areFieldsIncluded);
     const mongoSafeSortFields = this.buildSort(fieldsToSort);
 
-    return await instance.collection.
+    const totalCount = await instance.collection.countDocuments();
+    const result = await instance.collection.
       find().
       sort(mongoSafeSortFields).
       collation({ locale: 'en', strength: 2 }).
       project(projection).
       toArray();
+
+    return {
+      total: totalCount,
+      offset: offset,
+      limit: limit,
+      data: result
+    };
   }
   
   /**
