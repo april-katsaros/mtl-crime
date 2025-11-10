@@ -3,6 +3,7 @@ import CrimeSelector from './components/CrimeSelector.jsx';
 import DisplayCrime from './components/DisplayCrime.jsx';
 import './App.css';
 import DisplaySelector from './components/DisplaySelector.jsx';
+import FilterSelector from './components/FilterSelector.jsx';
 import Map from './components/Map.jsx'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         </main>
         <aside>
           <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
+          <FilterSelector />
         </aside>
       </div>
       <footer>
