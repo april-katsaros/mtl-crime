@@ -5,10 +5,56 @@ import { parseQueryParams } from '../utils/validator.js';
 
 const crimeInfoRouter = Router();
 
+crimeInfoRouter.get('/stats', async (req, res, next) => {
+  const ALLOWED_OPERATIONS = ['count'];
+  const ALLOWED_FIELDS = ['category', 'year', 'neighbourhood', 'city', 'postal_code'];
+  try {
+    const operation = parseQueryParams(req.query.operation);
+    const groupByField = parseQueryParams(req.query.groupByField);
+
+    if (!ALLOWED_OPERATIONS.includes(operation)) {
+      return res.status(400).json({ code: 400, message: 'Invalid operation' });
+    }
+
+    if (!ALLOWED_FIELDS.includes(groupByField)) {
+      return res.status(400).json({ code: 400, message: 'Invalid field' });
+    }
+
+    const stats = await db.aggregate(groupByField, operation);
+
+    res.json({'stats': stats.data});
+
+  } catch (e) {
+    next(e);
+  }
+});
+
+
+crimeInfoRouter.get('/:id', async (req, res, next) => {
+  try {
+    const id = parseQueryParams(req.params.id);
+
+    if (!ObjectId.isValid(id)) {
+      return res.status(400).json({ code: 400, message: 'Invalid ID format' });
+    }
+
+    const queryId = new ObjectId(id);
+    const crime = await db.findOne('_id', queryId);
+
+    if (!crime) {
+      return res.status(404).json({ code: 404, message: `Crime with id ${id} not found` });
+    }
+
+    res.json({'crime': crime});
+  } catch (e) {
+    next(e);
+  }
+});
+
 crimeInfoRouter.get('/', async (req, res, next) => {
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
-    const sortParams = req.query.sort;
+    const sortParams = parseQueryParams(req.query.sort);
     let fieldsToSort = [];
 
     if (sortParams) {
@@ -33,27 +79,6 @@ crimeInfoRouter.get('/', async (req, res, next) => {
       limit: crimes.limit,
       crimes: crimes.data
     });
-  } catch (e) {
-    next(e);
-  }
-});
-
-crimeInfoRouter.get('/:id', async (req, res, next) => {
-  try {
-    const id = parseQueryParams(req.params.id);
-
-    if (!ObjectId.isValid(id)) {
-      return res.status(400).json({ code: 400, message: 'Invalid ID format' });
-    }
-
-    const queryId = new ObjectId(id);
-    const crime = await db.findOne('_id', queryId);
-
-    if (!crime) {
-      return res.status(404).json({ code: 404, message: `Crime with id ${id} not found` });
-    }
-
-    res.json({'crime': crime});
   } catch (e) {
     next(e);
   }
