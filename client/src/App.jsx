@@ -2,10 +2,10 @@ import { useState } from 'react';
 import CrimeSelector from './components/CrimeSelector.jsx';
 import DisplayCrime from './components/DisplayCrime.jsx';
 import './App.css';
-import DisplaySelector from './components/DisplaySelector.jsx';
-import FilterSelector from './components/FilterSelector.jsx';
-import Map from './components/Map.jsx'
-import MapView from './components/MapView.jsx'
+import DisplaySelector from './components/map_view/DisplaySelector.jsx';
+import FilterSelector from './components/map_view/FilterSelector.jsx';
+import Map from './components/map_view/Map.jsx'
+import MapView from './components/map_view/MapView.jsx'
 
 function App() {
   const [crime, setCrime] = useState(null);

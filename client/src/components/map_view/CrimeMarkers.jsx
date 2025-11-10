@@ -1,6 +1,6 @@
 import { Icon } from 'leaflet';
 import { Marker, Popup } from 'react-leaflet';
-import markerImage from '../assets/marker-icon.png'
+import markerImage from '../../assets/marker-icon.png'
 
 
 const customIcon = new Icon({
