@@ -8,10 +8,22 @@ const crimeInfoRouter = Router();
 // TODO: Implement pagination, 
 // cuz no way we're sending 15k records to the client
 crimeInfoRouter.get('/', async (req, res, next) => {
+  const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
+    const sortParams = req.query.sort;
+    let fieldsToSort = [];
+
+    if (sortParams) {
+      fieldsToSort = sortParams.split(',').map((param) => {
+        const [field, order] = param.split(':').map((str) => str.trim());
+        return { field, asc: order !== 'desc' };
+      });
+    }
+    fieldsToSort = fieldsToSort.filter(param => ALLOWED_FIELDS.includes(param.field));
+
     const crimes = await db.selectMany(
       ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'],
-      true
+      true, fieldsToSort
     );
     res.json({'crimes': crimes});
   } catch (e) {
