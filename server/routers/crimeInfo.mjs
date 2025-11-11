@@ -12,6 +12,9 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
     const operation = parseQueryParams(req.query.operation);
     const groupByField = parseQueryParams(req.query.groupByField);
 
+    const limit = req.query.limit ? parseInt(req.query.limit, 10) : 250;
+    const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
+
     if (!ALLOWED_OPERATIONS.includes(operation)) {
       return res.status(400).json({ code: 400, message: 'Invalid operation' });
     }
@@ -20,9 +23,14 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
       return res.status(400).json({ code: 400, message: 'Invalid field' });
     }
 
-    const stats = await db.aggregate(groupByField, operation);
+    const stats = await db.aggregate(groupByField, operation, limit, offset);
 
-    res.json({'stats': stats.data});
+    res.json({
+      total: stats.total,
+      offset: stats.offset,
+      limit: stats.limit,
+      stats: stats.data
+    });
 
   } catch (e) {
     next(e);

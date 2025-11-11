@@ -362,6 +362,14 @@ class DB {
     }
     
     aggregateParam.push(aggregateQuery);
+    
+    const totalResult = await instance.collection.
+      aggregate([
+        aggregateQuery, 
+        { $count: 'total' }
+      ]).toArray();
+    const total = totalResult[0] ? totalResult[0].total : 0;
+    
     const result = await instance.collection.
       aggregate(aggregateParam).
       skip(offset).
@@ -369,7 +377,7 @@ class DB {
       toArray();
 
     return {
-      total: result.length,
+      total: total,
       offset: offset,
       limit: limit,
       data: result
