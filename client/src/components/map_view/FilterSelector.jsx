@@ -6,8 +6,7 @@ function FilterSelector() {
   const [years, setYears] = useState([]);
   const [cities, setCities] = useState([]);
   const [neighbourhoods, setNeighbourhoods] = useState([]);
-  
-  let endpoint = '/api/v1/crimes/stats?operation=count&groupByField='
+  let endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
 
   useEffect(() => {
     setOptions();
