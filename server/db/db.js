@@ -331,6 +331,8 @@ class DB {
     limit = Math.max(1, Math.min(Math.abs(limit), 250));
     offset = Math.max(Math.abs(offset), 0);
 
+    const sort = this.buildSort([{ field: groupByField, asc: true }]);
+
     const acceptedOperations = ['count'];
     // I'll keep this structure just in case
     // What if our dataset supports these changes later?
@@ -372,6 +374,7 @@ class DB {
     
     const result = await instance.collection.
       aggregate(aggregateParam).
+      sort(sort).
       skip(offset).
       limit(limit).
       toArray();
