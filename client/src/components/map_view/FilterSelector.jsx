@@ -1,7 +1,7 @@
 import { useEffect, useState} from 'react';
 import './FilterSelector.css';
 
-function FilterSelector() {
+function FilterSelector({handleFilterChange}) {
   const [categories, setCategories] = useState([]);
   const [years, setYears] = useState([]);
   const [cities, setCities] = useState([]);
@@ -40,27 +40,20 @@ function FilterSelector() {
     return optionsList;
   }
 
-  function handleFilterChange() {
-    
-  }
-
   return (
     <div>
       <fieldset>
         <legend>Filter</legend>
-        <form onSubmit={e => e.preventDefault}>
-          <FilterOptions optionsType="Crime" optionsList={categories}/>
-          <FilterOptions optionsType="Year" optionsList={years}/>
-          <FilterOptions optionsType="City" optionsList={cities}/>
-          <FilterOptions optionsType="Neighbourhood" optionsList={neighbourhoods}/>
-          <button type="submit">Apply</button>
-        </form>
+          <FilterOptions optionsType="Crime" optionsList={categories} handleFilterChange={handleFilterChange}/>
+          <FilterOptions optionsType="Year" optionsList={years} handleFilterChange={handleFilterChange}/>
+          <FilterOptions optionsType="City" optionsList={cities} handleFilterChange={handleFilterChange}/>
+          <FilterOptions optionsType="Neighbourhood" optionsList={neighbourhoods} handleFilterChange={handleFilterChange}/>
       </fieldset>
     </div>
   );
 }
 
-function FilterOptions({optionsType, optionsList}) {
+function FilterOptions({optionsType, optionsList, handleFilterChange}) {
   function formatAttribute(attribute) {
     return toString(attribute).toLowerCase().replace(' ', '-');
   }
@@ -72,6 +65,7 @@ function FilterOptions({optionsType, optionsList}) {
       id={formatAttribute(option)}
       value={option}
       label={option}
+      handleFilterChange={handleFilterChange}
     />;
   });
 
@@ -83,14 +77,15 @@ function FilterOptions({optionsType, optionsList}) {
   );
 }
 
-function FilterOption({name, id, value, label}) {
+function FilterOption({name, id, value, label, handleFilterChange}) {
   return (
     <div style={{display: 'flex', flexDirection: 'row'}}>
-      <input 
+      <input
         type="checkbox"
         name={name}
         id={id}
         value={value}
+        onChange={handleFilterChange}
       />
       <label htmlFor={id}>{label}</label>
     </div>

@@ -5,7 +5,7 @@ import './Map.css';
 import CrimeMarkers from './CrimeMarkers';
 
 
-function Map({display, displayLocation}) {
+function Map({display, displayLocation, filters}) {
   const [points, setPoints] = useState([]);
   const attribution = '&copy; ' +
   '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -52,7 +52,8 @@ function Map({display, displayLocation}) {
     }
   }
 
-  
+  // TODO: filter points using filters prop
+
   return (
     <>
       <RenderMap
