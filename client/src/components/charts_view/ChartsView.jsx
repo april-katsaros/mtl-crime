@@ -1,5 +1,5 @@
 import { useState, useEffect} from 'react';
-import BarChart from './Chart.jsx';
+import BarChart from './BarChart.jsx';
 export default function ChartsView({operation, groupByField}) {
   const showPerBatch = 5;
   /*eslint-disable no-unused-vars*/
