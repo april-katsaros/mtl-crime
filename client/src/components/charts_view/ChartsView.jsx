@@ -1,7 +1,7 @@
 import ChartHandler from './ChartHandler.jsx';
 export default function ChartsView() {
   const operation = 'count';
-  const fields = ['city', 'neighborhood', 'postal_code', 'category', 'year'];
+  const fields = ['city', 'neighbourhood', 'postal_code', 'category', 'year'];
   return (
     <>
       <h2>Charts</h2>
