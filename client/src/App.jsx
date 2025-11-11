@@ -20,10 +20,7 @@ function App() {
       {crime && <DisplayCrime {...crime} />} */}
       <div id="content">
         {/* <MapView /> */}
-        <ChartsView 
-          operation="count"
-          groupByField="city"
-        />
+        <ChartsView/>
       </div>
       {/* <footer>
         Developed by: April Katsaros and Nikita Sheptukhin
