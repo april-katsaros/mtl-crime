@@ -14,10 +14,10 @@ function FilterSelector() {
   }, []);
 
   async function setOptions() {
-    setCategories(await fetchOptions(endpoint + 'category'))
-    setYears(await fetchOptions(endpoint + 'year'))
-    setCities(await fetchOptions(endpoint + 'city'))
-    setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhood'))
+    setCategories(await fetchOptions(endpoint + 'category'));
+    setYears(await fetchOptions(endpoint + 'year'));
+    setCities(await fetchOptions(endpoint + 'city'));
+    setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhood'));
   }
 
   async function fetchOptions(url) {
