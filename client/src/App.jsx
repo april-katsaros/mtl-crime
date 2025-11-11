@@ -7,6 +7,7 @@ import { useState } from 'react';
 // import Map from './components/map_view/Map.jsx';
 // import MapView from './components/map_view/MapView.jsx';
 import ChartsView from './components/charts_view/ChartsView.jsx';
+import MapView from './components/map_view/MapView.jsx';
 
 function App() {
   /*eslint-disable no-unused-vars*/

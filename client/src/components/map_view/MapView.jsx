@@ -20,11 +20,19 @@ function MapView() {
   return (
     <>
       <main>
+<<<<<<< HEAD
         <Map display={display} displayLocation={displayLocation} filters={filters} />
       </main>
       <aside>
         <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
         <FilterSelector handleFilterChange={handleFilterChange} />
+=======
+        <Map display={display} displayLocation={displayLocation} />
+      </main>
+      <aside>
+        <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
+        <FilterSelector />
+>>>>>>> 576a0e5 (format code to please eslint)
       </aside>
     </>
   );
