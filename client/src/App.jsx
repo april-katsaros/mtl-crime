@@ -5,7 +5,8 @@ import { useState } from 'react';
 // import DisplaySelector from './components/map_view/DisplaySelector.jsx';
 // import FilterSelector from './components/map_view/FilterSelector.jsx';
 // import Map from './components/map_view/Map.jsx';
-import MapView from './components/map_view/MapView.jsx';
+// import MapView from './components/map_view/MapView.jsx';
+import ChartsView from './components/charts_view/ChartsView.jsx';
 
 function App() {
   /*eslint-disable no-unused-vars*/
@@ -17,7 +18,11 @@ function App() {
       <CrimeSelector setCrime={setCrime} />
       {crime && <DisplayCrime {...crime} />} */}
       <div id="content">
-        <MapView />
+        {/* <MapView /> */}
+        <ChartsView 
+          operation="count"
+          groupByField="city"
+        />
       </div>
       {/* <footer>
         Developed by: April Katsaros and Nikita Sheptukhin
