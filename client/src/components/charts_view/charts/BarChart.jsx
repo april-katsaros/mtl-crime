@@ -15,8 +15,7 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
 export default function BarChart({ operation, groupByField }) {
   const showPerBatch = 5;
-  /*eslint-disable no-unused-vars*/
-  const [limit, setLimit] = useState(showPerBatch + 1);
+  const [limit] = useState(showPerBatch + 1);
   const [offset, setOffset] = useState(0);
   const [max, setMax] = useState(0);
   const [data, setData] = useState([]);
