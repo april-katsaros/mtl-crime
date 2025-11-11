@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import BarChart from './charts/BarChart.jsx';
 import LineChart from './charts/LineChart.jsx';
+import PolarAreaChart from './charts/PolarAreaChart.jsx';
 
 export default function ChartHandler({operation, groupByField}) {
   const [data, setData] = useState([]);
@@ -34,6 +35,11 @@ export default function ChartHandler({operation, groupByField}) {
       operation={operation} 
       groupByField={groupByField} 
       data={data.stats}
+    />;
+  } else {
+    return <PolarAreaChart 
+      operation={operation} 
+      groupByField={groupByField} 
     />;
   }
 }
