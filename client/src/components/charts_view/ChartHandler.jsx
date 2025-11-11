@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import BarChart from './charts/BarChart.jsx';
+import LineChart from './charts/LineChart.jsx';
 
 export default function ChartHandler({operation, groupByField}) {
   const [data, setData] = useState([]);
@@ -16,15 +17,23 @@ export default function ChartHandler({operation, groupByField}) {
         
   }, [operation, groupByField]);
 
-  if (!data) return null;
+  if (!data || !data.stats) return null;
 
   if (groupByField === 'year') {
-    return;
+    return <LineChart 
+      operation={operation} 
+      groupByField={groupByField} 
+      data={data.stats} 
+    />;
   }
 
   if (data.total === 0) {
     return <h3>There are no crimes in the database to display</h3>;
-  } else if (data.total <= 75) {
-    <BarChart operation={operation} groupByField={groupByField} data={data.stats} />;
+  } else if (data.total <= 100) {
+    return <BarChart 
+      operation={operation} 
+      groupByField={groupByField} 
+      data={data.stats}
+    />;
   }
 }
