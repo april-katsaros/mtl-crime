@@ -5,7 +5,7 @@ import './App.css';
 import DisplaySelector from './components/map_view/DisplaySelector.jsx';
 import FilterSelector from './components/map_view/FilterSelector.jsx';
 import Map from './components/map_view/Map.jsx'
-import MapView from './components/map_view/MapView.jsx'
+import MapView from './components/map_view/MapView.jsx';
 
 function App() {
   const [crime, setCrime] = useState(null);
