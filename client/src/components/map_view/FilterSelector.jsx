@@ -1,27 +1,59 @@
+import { useEffect, useState} from 'react';
 import './FilterSelector.css';
 
 function FilterSelector() {
-  // function handleFilterChange() {
+  const [categories, setCategories] = useState([]);
+  const [years, setYears] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [neighbourhoods, setNeighbourhoods] = useState([]);
+  
+  let endpoint = '/api/v1/crimes/stats?operation=count&groupByField='
+
+  useEffect(() => {
+    setOptions();
+  }, []);
+
+  async function setOptions() {
+    setCategories(await fetchOptions(endpoint + 'category'))
+    setYears(await fetchOptions(endpoint + 'year'))
+    setCities(await fetchOptions(endpoint + 'city'))
+    // setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhoods'))
+  }
+
+  async function fetchOptions(url) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Error: ', response.status);
+      }
+      const json = await response.json();
+      return getFormattedOptions(json);
+    } catch (error) {
+      console.error(error.message);
+    }
+  }
+
+  async function getFormattedOptions(json) {
+    let optionsList = [];
+    for (const option of json.stats) {
+      optionsList.push(option._id);
+    }
+    return optionsList;
+  }
+
+  function handleFilterChange() {
     
-  // }
+  }
+
   return (
     <div>
       <fieldset>
         <legend>Filter</legend>
         {/* TODO: unhardcode values, create list from unique values in db */}
-        <FilterOptions optionsType="Crime" optionsList={
-          [
-            'Motor vehicle theft',
-            'Theft in / from a motor vehicle'
-          ]
-        }/>
-        <FilterOptions optionsType="Year" optionsList={[2020, 2021]}/>
-        <FilterOptions optionsType="City" optionsList={
-          [
-            'MONTREAL',
-            'SAINT-LAURENT'
-          ]
-        }/>
+        <FilterOptions optionsType="Crime" optionsList={categories}/>
+        <FilterOptions optionsType="Year" optionsList={years}/>
+        <FilterOptions optionsType="City" optionsList={cities}/>
+        {/* <FilterOptions optionsType="City" optionsList={neighbourhoods}/> */}
       </fieldset>
     </div>
   );
