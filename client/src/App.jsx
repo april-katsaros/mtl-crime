@@ -18,9 +18,9 @@ function App() {
       <div id="content">
         <MapView />
       </div>
-      <footer>
+      {/* <footer>
         Developed by: April Katsaros and Nikita Sheptukhin
-      </footer>
+      </footer> */}
     </>
   );
 }
