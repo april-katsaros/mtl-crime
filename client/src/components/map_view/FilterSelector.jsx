@@ -17,7 +17,7 @@ function FilterSelector() {
     setCategories(await fetchOptions(endpoint + 'category'))
     setYears(await fetchOptions(endpoint + 'year'))
     setCities(await fetchOptions(endpoint + 'city'))
-    // setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhoods'))
+    setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhood'))
   }
 
   async function fetchOptions(url) {
@@ -49,11 +49,13 @@ function FilterSelector() {
     <div>
       <fieldset>
         <legend>Filter</legend>
-        {/* TODO: unhardcode values, create list from unique values in db */}
-        <FilterOptions optionsType="Crime" optionsList={categories}/>
-        <FilterOptions optionsType="Year" optionsList={years}/>
-        <FilterOptions optionsType="City" optionsList={cities}/>
-        {/* <FilterOptions optionsType="City" optionsList={neighbourhoods}/> */}
+        <form onSubmit={e => e.preventDefault}>
+          <FilterOptions optionsType="Crime" optionsList={categories}/>
+          <FilterOptions optionsType="Year" optionsList={years}/>
+          <FilterOptions optionsType="City" optionsList={cities}/>
+          <FilterOptions optionsType="Neighbourhood" optionsList={neighbourhoods}/>
+          <button type="submit">Apply</button>
+        </form>
       </fieldset>
     </div>
   );
