@@ -53,6 +53,7 @@ build-frontend:
   stage: build
   script:
     - cd client && npm run build
+    - cd ../ && npx bundlesize2
   only:
     refs:
       - main
@@ -62,7 +63,7 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/build
+      - client/dist
 
 test:
   stage: test
