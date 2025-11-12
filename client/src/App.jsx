@@ -16,11 +16,11 @@ function App() {
 
   return (
     <>
-      {/* <h1>Crime Data</h1>
-      <CrimeSelector setCrime={setCrime} />
-      {crime && <DisplayCrime {...crime} />} */}
+      <header>
+        <h1>Crime Data</h1>
+      </header>
       <div id="content">
-        {/* <MapView /> */}
+        <MapView />
         <ChartsView/>
       </div>
       {/* <footer>

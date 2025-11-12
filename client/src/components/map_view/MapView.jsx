@@ -2,6 +2,7 @@ import { useState } from 'react';
 import DisplaySelector from './DisplaySelector.jsx';
 import FilterSelector from './FilterSelector.jsx';
 import Map from './Map.jsx';
+import './MapView.css';
 
 function MapView() {
   const [display, setDisplay] = useState('');
@@ -18,7 +19,7 @@ function MapView() {
   }
   
   return (
-    <>
+    <div className="mapView">
       <main>
         <Map display={display} displayLocation={displayLocation} filters={filters} />
       </main>
@@ -26,7 +27,7 @@ function MapView() {
         <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
         <FilterSelector handleFilterChange={handleFilterChange} />
       </aside>
-    </>
+    </div>
   );
 }
 
