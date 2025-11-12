@@ -1,6 +1,29 @@
 import express from 'express';
 import compression from 'compression';
 import crimeInfoRouter from './routers/crimeInfo.mjs';
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
+
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: 'Crime Data in Montreal Area from 2020 to 2021 API',
+    version: '1.0.0',
+  },
+  servers: [
+    {
+      url: 'http://localhost:3000',
+      description: 'Local Development Server'
+    }
+  ]
+};
+
+const options = {
+  swaggerDefinition,
+  apis: ['./routers/*.mjs'],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
 
 const API_VERSION = '/api/v1';
 
@@ -11,6 +34,8 @@ app.use(compression());
 app.use(express.static('../client/dist'));
 
 app.use(`${API_VERSION}/crimes`, crimeInfoRouter);
+
+app.use(`${API_VERSION}/docs`, swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use((req, res) => {
   res.status(404).json({code: 404, message: 'Not Found'});
