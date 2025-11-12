@@ -117,6 +117,24 @@ describe('GET /:id', () => {
 });
 
 describe('GET /stats', () => {
+  let aggregateStub;
+
+  beforeEach(() => {
+    aggregateStub = sinon.stub(db, 'aggregate').resolves({
+      total: 100,
+      offset: 0,
+      limit: 250,
+      data: [
+        { _id: 'MONTREAL', count: 50 },
+        { _id: 'LASSALLE', count: 50 }
+      ]
+    });
+  });
+
+  afterEach(() => {
+    sinon.restore();
+  });
+
   it('should return code 400 and message Invalid operation', async () => {
     const res = await request(app).get('/api/v1/crimes/stats?operation=sum&groupByField=city');
     expect(res.status).to.equal(400);
@@ -129,5 +147,53 @@ describe('GET /stats', () => {
     expect(res.status).to.equal(400);
     expect(res.body).to.have.property('code', 400);
     expect(res.body).to.have.property('message', 'Invalid field');
+  });
+
+  it('should return stats grouped by city with operation count', async () => {
+    const res = await request(app).get('/api/v1/crimes/stats?operation=count&groupByField=city');
+
+    expect(res.status).to.equal(200);
+    expect(res.body).to.have.property('total', 100);
+    expect(res.body).to.have.property('offset', 0);
+    expect(res.body).to.have.property('limit', 250);
+    expect(res.body).to.have.property('stats').that.is.an('array');
+
+    expect(res.body.stats[0]).to.deep.equal({ _id: 'MONTREAL', count: 50 });
+    expect(res.body.stats[1]).to.deep.equal({ _id: 'LASSALLE', count: 50 });
+
+    sinon.assert.calledOnceWithExactly(aggregateStub, 'city', 'count', 250, 0);
+  });
+
+  it('should handle custom limit and offset', async () => {
+    aggregateStub.resolves({
+      total: 100,
+      offset: 20,
+      limit: 10,
+      data: [] 
+    });
+
+    /* eslint-disable max-len */
+    const res = await request(app).get('/api/v1/crimes/stats?operation=count&groupByField=category&limit=10&offset=20');
+
+    expect(res.status).to.equal(200);
+    expect(res.body).to.include.keys(['total', 'offset', 'limit', 'stats']);
+    expect(res.body.limit).to.equal(10);
+    expect(res.body.offset).to.equal(20);
+
+    sinon.assert.calledOnceWithExactly(aggregateStub, 'category', 'count', 10, 20);
+  });
+  it('should return an empty data array if db returns none', async () => {
+    aggregateStub.resolves({
+      total: 0,
+      offset: 0,
+      limit: 250,
+      data: []
+    });
+
+    const res = await request(app).get('/api/v1/crimes/stats?operation=count&groupByField=neighbourhood');
+
+    expect(res.status).to.equal(200);
+    expect(res.body).to.have.property('total', 0);
+    expect(res.body.stats).to.be.an('array').that.is.empty;
   });
 });
