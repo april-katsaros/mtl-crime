@@ -115,3 +115,19 @@ describe('GET /:id', () => {
       'Crime with id 61fe9a5a594dd521fa0e5030 not found');
   });
 });
+
+describe('GET /stats', () => {
+  it('should return code 400 and message Invalid operation', async () => {
+    const res = await request(app).get('/api/v1/crimes/stats?operation=sum&groupByField=city');
+    expect(res.status).to.equal(400);
+    expect(res.body).to.have.property('code', 400);
+    expect(res.body).to.have.property('message', 'Invalid operation');
+  });
+
+  it('should return code 400 and message Invalid field', async () => {
+    const res = await request(app).get('/api/v1/crimes/stats?operation=count&groupByField=date');
+    expect(res.status).to.equal(400);
+    expect(res.body).to.have.property('code', 400);
+    expect(res.body).to.have.property('message', 'Invalid field');
+  });
+});

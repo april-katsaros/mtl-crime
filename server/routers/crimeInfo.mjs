@@ -37,7 +37,6 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
   }
 });
 
-
 crimeInfoRouter.get('/:id', async (req, res, next) => {
   try {
     const id = parseQueryParams(req.params.id);
