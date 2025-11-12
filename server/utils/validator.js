@@ -2,7 +2,7 @@ export function parseQueryParams(query) {
   if (!query) {
     return '';
   }
-  return query.toLowerCase().replace(/[^a-z0-9_]/g, '');
+  return query.toLowerCase().replace(/[^a-z0-9_:]/g, '');
 }
 
 // function taken from
