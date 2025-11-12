@@ -16,8 +16,6 @@ function MapView() {
       setFilters(filters);
     }
   }
-  console.log(filters);
-
   
   return (
     <>

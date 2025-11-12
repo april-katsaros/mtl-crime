@@ -6,7 +6,7 @@ function FilterSelector({handleFilterChange}) {
   const [years, setYears] = useState([]);
   const [cities, setCities] = useState([]);
   const [neighbourhoods, setNeighbourhoods] = useState([]);
-  let endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
+  const endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
 
   useEffect(() => {
     setOptions();
@@ -33,7 +33,7 @@ function FilterSelector({handleFilterChange}) {
   }
 
   async function getFormattedOptions(json) {
-    let optionsList = [];
+    const optionsList = [];
     for (const option of json.stats) {
       optionsList.push(option._id);
     }
@@ -44,10 +44,22 @@ function FilterSelector({handleFilterChange}) {
     <div>
       <fieldset>
         <legend>Filter</legend>
-          <FilterOptions optionsType="Crime" optionsList={categories} handleFilterChange={handleFilterChange}/>
-          <FilterOptions optionsType="Year" optionsList={years} handleFilterChange={handleFilterChange}/>
-          <FilterOptions optionsType="City" optionsList={cities} handleFilterChange={handleFilterChange}/>
-          <FilterOptions optionsType="Neighbourhood" optionsList={neighbourhoods} handleFilterChange={handleFilterChange}/>
+        <FilterOptions
+          optionsType="Crime"
+          optionsList={categories}
+          handleFilterChange={handleFilterChange}/>
+        <FilterOptions
+          optionsType="Year"
+          optionsList={years}
+          handleFilterChange={handleFilterChange}/>
+        <FilterOptions
+          optionsType="City"
+          optionsList={cities}
+          handleFilterChange={handleFilterChange}/>
+        <FilterOptions
+          optionsType="Neighbourhood"
+          optionsList={neighbourhoods}
+          handleFilterChange={handleFilterChange}/>
       </fieldset>
     </div>
   );

@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import './Map.css';
 import CrimeMarkers from './CrimeMarkers';
 
-
+/* eslint-disable-next-line no-unused-vars */
 function Map({display, displayLocation, filters}) {
   const [points, setPoints] = useState([]);
   const attribution = '&copy; ' +
@@ -39,18 +39,18 @@ function Map({display, displayLocation, filters}) {
     ]);
   }, []);
 
-  async function fetchPoints(url) {
-    try {
-      const pointsResponse = await fetch(url);
-      if (!pointsResponse.ok) {
-        throw new Error('Error: ', pointsResponse.status);
-      }
-      const pointsJson = await pointsResponse.json();
-      setPoints(pointsJson.crimes);
-    } catch (error) {
-      console.error(error.message);
-    }
-  }
+  // async function fetchPoints(url) {
+  //   try {
+  //     const pointsResponse = await fetch(url);
+  //     if (!pointsResponse.ok) {
+  //       throw new Error('Error: ', pointsResponse.status);
+  //     }
+  //     const pointsJson = await pointsResponse.json();
+  //     setPoints(pointsJson.crimes);
+  //   } catch (error) {
+  //     console.error(error.message);
+  //   }
+  // }
 
   // TODO: filter points using filters prop
 
