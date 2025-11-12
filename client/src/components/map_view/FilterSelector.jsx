@@ -10,6 +10,7 @@ function FilterSelector({handleFilterChange}) {
 
   useEffect(() => {
     setOptions();
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, []);
 
   async function setOptions() {
