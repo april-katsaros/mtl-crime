@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
+import { getChartOptions } from './utils/utils.mjs';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
@@ -30,17 +31,7 @@ export default function LineChart({ operation, groupByField, data }) {
     ]
   };
 
-  const options = {
-    plugins: {
-      title: {
-        display: true,
-        text: `Crime ${operation} by ${groupByField}`
-      },
-      font: {
-        size: 16
-      }
-    }
-  };
+  const options = getChartOptions(operation, groupByField);
 
   return(
     <section>

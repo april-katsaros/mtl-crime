@@ -10,6 +10,8 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
+import { getChartOptions } from './utils/utils.mjs';
+import ChartControls from './utils/ChartControls.jsx';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -65,54 +67,19 @@ export default function BarChart({ operation, groupByField }) {
     ]
   };
 
-  const options = {
-    plugins: {
-      title: {
-        display: true,
-        text: `Crime ${operation} by ${groupByField}`
-      },
-      font: {
-        size: 32
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    }
-  };
+  const options = getChartOptions(operation, groupByField);
 
   if (!data.length) return <p>Loading chart...</p>;
-
-  const offsetAt0 = offset === 0;
-  const offsetAtMax = offset + limit >= max;
-
-  let controls;
-  if (offsetAt0 && offsetAtMax) {
-    controls = <p>Showing all results</p>;
-  } else {
-    controls = 
-      <div>
-        <button
-          onClick={() => setOffset(Math.max(0, offset - showPerBatch))}
-          disabled={offsetAt0}
-        >
-          Previous Batch
-        </button>
-        <button
-          onClick={() => setOffset(Math.min(max - limit, offset + showPerBatch))}
-          disabled={offsetAtMax}
-        >
-          Next Batch
-        </button>
-      </div>
-    ;
-  }
 
   return (
     <section>
       <h3>Crime {operation} by {groupByField}</h3>
-      {controls}
+      <ChartControls 
+        showPerBatch={showPerBatch} 
+        offset={offset} 
+        setOffset={setOffset} 
+        limit={limit} 
+        max={max} />
       <Bar data={chartData} options={options} />
     </section>
   );
