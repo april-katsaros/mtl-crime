@@ -1,5 +1,10 @@
 export function getChartOptions(operation, groupByField) {
+    const isSmallScreen = window.innerWidth < 768;
+
     return {
+        responsive: true,
+        maintainAspectRatio: !isSmallScreen,
+        aspectRatio: isSmallScreen ? 1 : 2,
         plugins: {
             title: {
                 display: true,

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './App.css';
 // import CrimeSelector from './components/CrimeSelector.jsx';
 // import DisplayCrime from './components/DisplayCrime.jsx';
 // import './App.css';
