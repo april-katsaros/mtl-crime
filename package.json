@@ -6,7 +6,8 @@
   "scripts": {
     "test": "npx cross-env NODE_ENV=test npx mocha server/test/**/*.test.js",
     "start": "cd server && node bin/www",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install"
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "bundlesize": "bundlesize"
   },
   "author": "April Katsaros, Nikita Sheptukhin",
   "license": "ISC",
@@ -16,6 +17,7 @@
     "mongodb": "^6.20.0"
   },
   "devDependencies": {
+    "bundlesize2": "^0.0.35",
     "cross-env": "^10.1.0"
   }
 }
