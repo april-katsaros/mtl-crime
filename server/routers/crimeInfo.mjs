@@ -1,3 +1,4 @@
+/* eslint max-len: "off" */
 import { Router } from 'express';
 import { ObjectId } from 'mongodb';
 import { db } from '../db/db.js';
