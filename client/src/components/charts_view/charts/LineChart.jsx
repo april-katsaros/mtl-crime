@@ -10,22 +10,22 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { getChartOptions } from './utils/utils.mjs';
+import { color, darkerColors, getChartOptions } from './utils/utils.mjs';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 export default function LineChart({ operation, groupByField, data }) {
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-
+  const randColor = color();
   const chartData = {
     labels: labels,
     datasets: [
       {
         label: 'Crime Count',
         data: values,
-        backgroundColor: 'rgba(0, 191, 255, 0.75)',
-        borderColor: 'rgba(0, 64, 127, 1)',
+        backgroundColor: [randColor],
+        borderColor: darkerColors([randColor]),
         borderWidth: 1
       }
     ]

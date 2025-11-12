@@ -9,7 +9,7 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
-import { getChartOptions } from './utils/utils.mjs';
+import { colors, darkerColors, getChartOptions } from './utils/utils.mjs';
 import ChartControls from './utils/ChartControls';
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
@@ -52,15 +52,15 @@ export default function PolarAreaChart({ operation, groupByField}) {
 
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-
+  const coloredLabels = colors(labels);
   const chartData = {
     labels: labels,
     datasets: [
       {
         label: 'Crime Count',
         data: values,
-        backgroundColor: 'rgba(0, 191, 255, 0.75)',
-        borderColor: 'rgba(0, 64, 127, 1)',
+        backgroundColor: coloredLabels,
+        borderColor: darkerColors(coloredLabels),
         borderWidth: 1
       }
     ]
