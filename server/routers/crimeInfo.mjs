@@ -5,24 +5,105 @@ import { parseQueryParams } from '../utils/validator.js';
 
 const crimeInfoRouter = Router();
 
-crimeInfoRouter.get('/map/year', async (req, res, next) => {
-  try {
-    const year = decodeURI(req.query.year);
-    const crimes = await db.findMany('year', year);
-
-    if (!crimes || !crimes.length > 0) {
-      return res.status(404).json({ code: 404, message: `Crimes in year ${year} not found` });
-    }
-
-    res.json({'crimes': crimes});
-  } catch (e) {
-    next(e);
-  }
-});
-
+/**
+ * @swagger
+ * /api/v1/crimes/stats:
+ *   get:
+ *     summary: Retrieve aggregated crime statistics
+ *     description: Returns a count of crime incidents grouped by a specified field (e.g., city, year, category). Supports pagination via limit and offset.
+ *     tags:
+ *       - Crimes
+ *     parameters:
+ *       - in: query
+ *         name: operation
+ *         schema:
+ *           type: string
+ *           enum: [count]
+ *         required: true
+ *         description: The aggregation operation to perform. Currently only 'count' is supported.
+ *         example: count
+ *       - in: query
+ *         name: groupByField
+ *         schema:
+ *           type: string
+ *           enum: [category, year, neighbourhood, city, postal_code]
+ *         required: true
+ *         description: The field to group the statistics by. Must be one of the allowed fields.
+ *         example: city
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         description: The maximum number of results to return (pagination limit). Defaults to 250.
+ *         example: 10
+ *       - in: query
+ *         name: offset
+ *         schema:
+ *           type: integer
+ *           minimum: 0
+ *         description: The number of results to skip (pagination offset). Defaults to 0.
+ *         example: 20
+ *     responses:
+ *       '200':
+ *         description: A successful response containing the total count, pagination details, and the grouped statistics.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 total:
+ *                   type: integer
+ *                   description: The total number of groups found, ignoring limit/offset.
+ *                   example: 12
+ *                 offset:
+ *                   type: integer
+ *                   description: The offset used for the query.
+ *                   example: 0
+ *                 limit:
+ *                   type: integer
+ *                   description: The limit used for the query.
+ *                   example: 250
+ *                 stats:
+ *                   type: array
+ *                   description: The array of grouped statistics.
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       _id:
+ *                         type: string
+ *                         description: The value of the field the data was grouped by.
+ *                         example: MONTREAL
+ *                       count:
+ *                         type: integer
+ *                         description: The count of crimes for this group.
+ *                         example: 50
+ *       '400':
+ *         description: Invalid input parameters provided.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 code:
+ *                   type: integer
+ *                   example: 400
+ *                 message:
+ *                   type: string
+ *                   enum: [Invalid operation, Invalid field]
+ *                   example: Invalid field
+ *       '500':
+ *         description: Internal Server Error.
+ */
 crimeInfoRouter.get('/stats', async (req, res, next) => {
   const ALLOWED_OPERATIONS = ['count'];
-  const ALLOWED_FIELDS = ['category', 'year', 'neighbourhood', 'city', 'postal_code'];
+  const ALLOWED_FIELDS = [
+    'category',
+    'year',
+    'neighbourhood',
+    'city',
+    'postal_code',
+  ];
   try {
     const operation = parseQueryParams(req.query.operation);
     const groupByField = parseQueryParams(req.query.groupByField);
@@ -44,14 +125,67 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
       total: stats.total,
       offset: stats.offset,
       limit: stats.limit,
-      stats: stats.data
+      stats: stats.data,
     });
-
   } catch (e) {
     next(e);
   }
 });
 
+/**
+ * @swagger
+ * /api/v1/crimes/{id}:
+ *   get:
+ *     summary: Retrieve a single crime by ID
+ *     description: Returns the crime document with the specified MongoDB ObjectId.
+ *     tags:
+ *       - Crimes
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The MongoDB ObjectId of the crime.
+ *         example: 69127438434eedc5f16e9fd0
+ *     responses:
+ *       '200':
+ *         description: Crime document found successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 crime:
+ *                   type: object
+ *                   description: The crime document.
+ *       '400':
+ *         description: Invalid ID format.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 code:
+ *                   type: integer
+ *                   example: 400
+ *                 message:
+ *                   type: string
+ *                   example: Invalid ID format
+ *       '404':
+ *         description: Crime not found.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 code:
+ *                   type: integer
+ *                   example: 404
+ *                 message:
+ *                   type: string
+ *                   example: Crime with id 650c5b2f3c4a2a1b6d5f8e3a not found
+ */
 crimeInfoRouter.get('/:id', async (req, res, next) => {
   try {
     const id = parseQueryParams(req.params.id);
@@ -64,15 +198,108 @@ crimeInfoRouter.get('/:id', async (req, res, next) => {
     const crime = await db.findOne('_id', queryId);
 
     if (!crime) {
-      return res.status(404).json({ code: 404, message: `Crime with id ${id} not found` });
+      return res.
+        status(404).
+        json({ code: 404, message: `Crime with id ${id} not found` });
     }
 
-    res.json({'crime': crime});
+    res.json({ crime: crime });
   } catch (e) {
     next(e);
   }
 });
 
+/**
+ * @swagger
+ * /api/v1/crimes:
+ *   get:
+ *     summary: Retrieve a list of crimes
+ *     description: Returns a paginated list of crimes with optional sorting.
+ *     tags:
+ *       - Crimes
+ *     parameters:
+ *       - in: query
+ *         name: sort
+ *         schema:
+ *           type: string
+ *         description: "Comma-separated list of fields to sort by with optional order. Format: field:asc|desc. Allowed fields: _id, city, neighbourhood, latitude, longitude."
+ *         example: "city:asc,neighbourhood:desc"
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         description: "Maximum number of results to return (pagination limit). Defaults to 250."
+ *         example: 50
+ *       - in: query
+ *         name: offset
+ *         schema:
+ *           type: integer
+ *           minimum: 0
+ *         description: "Number of results to skip (pagination offset). Defaults to 0."
+ *         example: 0
+ *     responses:
+ *       '200':
+ *         description: A successful response containing paginated crime data.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 total:
+ *                   type: integer
+ *                   description: "Total number of crime records."
+ *                   example: 500
+ *                 offset:
+ *                   type: integer
+ *                   description: "Offset used for pagination."
+ *                   example: 0
+ *                 limit:
+ *                   type: integer
+ *                   description: "Limit used for pagination."
+ *                   example: 50
+ *                 crimes:
+ *                   type: array
+ *                   description: "Array of crime documents."
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       _id:
+ *                         type: string
+ *                         description: "The MongoDB ObjectId of the crime."
+ *                         example: "650c5b2f3c4a2a1b6d5f8e3a"
+ *                       city:
+ *                         type: string
+ *                         description: "The city where the crime occurred."
+ *                         example: "MONTREAL"
+ *                       neighbourhood:
+ *                         type: string
+ *                         description: "The neighbourhood where the crime occurred."
+ *                         example: "LASSALLE"
+ *                       latitude:
+ *                         type: number
+ *                         format: float
+ *                         description: "Latitude of the crime location."
+ *                         example: 45.504
+ *                       longitude:
+ *                         type: number
+ *                         format: float
+ *                         description: "Longitude of the crime location."
+ *                         example: -73.585
+ *       '500':
+ *         description: Internal server error.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 code:
+ *                   type: integer
+ *                   example: 500
+ *                 message:
+ *                   type: string
+ *                   example: "Internal Server Error"
+ */
 crimeInfoRouter.get('/', async (req, res, next) => {
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
