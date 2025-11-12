@@ -10,7 +10,7 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions } from './utils/utils.mjs';
+import { color, darkerColors, getChartOptions, fetchMax, fetchStats } from './utils/utils.mjs';
 import ChartControls from './utils/ChartControls.jsx';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
@@ -23,32 +23,8 @@ export default function BarChart({ operation, groupByField }) {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: 1
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setMax(json.total))
-      .catch(console.error);
-  }, [operation, groupByField]);
-
-  useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: limit,
-      offset: offset
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setData(json.stats))
-      .catch(console.error);
+    fetchMax(operation, groupByField, setMax);
+    fetchStats(operation, groupByField, setData, limit, offset);
   }, [operation, groupByField, limit, offset]);
 
   const labels = data.map((entry) => entry._id);
