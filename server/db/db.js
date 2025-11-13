@@ -136,7 +136,7 @@ class DB {
     const result = await instance.collection.
       find(condition).
       sort(sort).
-      collation({ locale: 'en', strength: 2 }).
+      collation({ locale: 'en', strength: 1 }).
       project(projection).
       skip(offset).
       limit(limit).
@@ -173,7 +173,7 @@ class DB {
     const result = await instance.collection.
       find().
       sort(sort).
-      collation({ locale: 'en', strength: 2 }).
+      collation({ locale: 'en', strength: 1 }).
       project(projection).
       skip(offset).
       limit(limit).
@@ -254,7 +254,7 @@ class DB {
     const result = await instance.collection.
       find().
       sort(mongoSafeSortFields).
-      collation({ locale: 'en', strength: 2 }).
+      collation({ locale: 'en', strength: 1 }).
       project(projection).
       skip(offset).
       limit(limit).
@@ -310,12 +310,16 @@ class DB {
 
     return mongoSafeSortFields;
   }
-  buildCondition(fields) {
-    const condition = fields.reduce((fullObj, curr) => {
+  buildCondition(fields = []) {
+    const condition = fields.filter((curr, index, arr) => {
+      return index === arr.findIndex((item) => item.field === curr.field);
+    }).filter((curr) => {
+      return curr.field !== '_id';
+    });
+    const mongoSafeCondition = condition.reduce((fullObj, curr) => {
       return Object.assign(fullObj, { [curr.field]: curr.value });
     }, {});
-
-    return condition;
+    return mongoSafeCondition;
   }
 
   /**
@@ -325,13 +329,14 @@ class DB {
    * min, max, avg, sum, count
    * @returns {Array[Object]} 
    */
-  async aggregate(groupByField, operation, limit = 250, offset = 0) {
+  async aggregate(groupByField, operation, conditions = [], limit = 250, offset = 0) {
     operation = parseQueryParams(operation.toLowerCase().trim());
     groupByField = parseQueryParams(groupByField.toLowerCase().trim());
     limit = Math.max(1, Math.min(Math.abs(limit), 250));
     offset = Math.max(Math.abs(offset), 0);
 
     const sort = this.buildSort([{ field: groupByField, asc: true }]);
+    const rawCondition = conditions.length ? this.buildCondition(conditions) : null;
 
     const acceptedOperations = ['count'];
     // I'll keep this structure just in case
@@ -363,17 +368,21 @@ class DB {
       };
     }
     
+    const cleanCondtion = rawCondition ? { $match: rawCondition } : null;
+    if (cleanCondtion) aggregateParam.push(cleanCondtion);
     aggregateParam.push(aggregateQuery);
     
-    const totalResult = await instance.collection.
-      aggregate([
-        aggregateQuery, 
-        { $count: 'total' }
-      ]).toArray();
+    const totalPipeline = [];
+    if (cleanCondtion) totalPipeline.push(cleanCondtion);
+    totalPipeline.push(aggregateQuery);
+    totalPipeline.push({ $count: 'total' });
+    const collation = { collation: { locale: 'en', strength: 1 } };
+
+    const totalResult = await instance.collection.aggregate(totalPipeline, collation).toArray();
     const total = totalResult[0] ? totalResult[0].total : 0;
     
     const result = await instance.collection.
-      aggregate(aggregateParam).
+      aggregate(aggregateParam, collation).
       sort(sort).
       skip(offset).
       limit(limit).
