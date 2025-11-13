@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import './App.css';
 // import CrimeSelector from './components/CrimeSelector.jsx';
 // import DisplayCrime from './components/DisplayCrime.jsx';
@@ -14,6 +14,8 @@ function App() {
   /*eslint-disable no-unused-vars*/
   const [crime, setCrime] = useState(null);
 
+  const LazyChartsView = lazy(() => import('./components/charts_view/ChartsView.jsx'));
+
   return (
     <>
       <header>
@@ -21,7 +23,9 @@ function App() {
       </header>
       <div id="content">
         <MapView />
-        <ChartsView/>
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyChartsView/>
+        </Suspense>
       </div>
       {/* <footer>
         Developed by: April Katsaros and Nikita Sheptukhin
