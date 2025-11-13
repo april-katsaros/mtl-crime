@@ -1,8 +1,9 @@
 export function parseQueryParams(query) {
-  if (!query) {
-    return '';
-  }
-  return query.toLowerCase().replace(/[^a-z0-9_:]/g, '');
+  if (!query) return '';
+
+  return query.
+    toLowerCase().
+    replace(/[^a-z0-9_: \p{L}]/gu, ''); 
 }
 
 // function taken from
