@@ -4,14 +4,15 @@ import LineChart from './charts/LineChart.jsx';
 import PolarAreaChart from './charts/PolarAreaChart.jsx';
 import { fetchMax } from './charts/utils/utils.mjs';
 
-export default function ChartHandler({operation, groupByField}) {
+export default function ChartHandler({operation, groupByField, isVisible}) {
   const [total, setTotal] = useState(null);
   useEffect(() => {
+    if (!isVisible) return;
     fetchMax(operation, groupByField, setTotal);
-        
-  }, [operation, groupByField]);
+  }, [operation, groupByField, isVisible]);
 
-  if (!total) return null;
+  if (!isVisible) return <p>Chart for {groupByField} is loading soon...</p>;
+  if (!total) return <p>Loading chart...</p>;
 
   if (groupByField === 'year') {
     return <LineChart 
