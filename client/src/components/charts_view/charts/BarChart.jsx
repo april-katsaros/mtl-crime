@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -24,12 +24,15 @@ export default function BarChart({ operation, groupByField }) {
 
   useEffect(() => {
     fetchMax(operation, groupByField, setMax);
+  }, [operation, groupByField]);
+
+  useEffect(() => {
     fetchStats(operation, groupByField, setData, limit, offset);
   }, [operation, groupByField, limit, offset]);
 
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const randColor = color();
+  const randColor = useMemo(() => color(), []);
   const chartData = {
     labels: labels,
     datasets: [

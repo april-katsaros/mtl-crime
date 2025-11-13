@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -24,7 +24,7 @@ export default function LineChart({ operation, groupByField}) {
 
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const randColor = color();
+  const randColor = useMemo(() => color(), []);
   const chartData = {
     labels: labels,
     datasets: [

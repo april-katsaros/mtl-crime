@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { PolarArea } from 'react-chartjs-2';
 import { toTitleCase } from '../../../../../server/utils/validator';
 
@@ -23,12 +23,15 @@ export default function PolarAreaChart({ operation, groupByField}) {
 
   useEffect(() => {
     fetchMax(operation, groupByField, setMax);
+  }, [operation, groupByField]);
+
+  useEffect(() => {
     fetchStats(operation, groupByField, setData, limit, offset);
   }, [operation, groupByField, limit, offset]);
 
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const coloredLabels = colors(labels);
+  const coloredLabels = useMemo(() => colors(labels), [labels]);
   const chartData = {
     labels: labels,
     datasets: [
