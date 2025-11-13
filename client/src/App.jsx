@@ -7,7 +7,6 @@ import './App.css';
 // import FilterSelector from './components/map_view/FilterSelector.jsx';
 // import Map from './components/map_view/Map.jsx';
 // import MapView from './components/map_view/MapView.jsx';
-import ChartsView from './components/charts_view/ChartsView.jsx';
 import MapView from './components/map_view/MapView.jsx';
 
 function App() {
