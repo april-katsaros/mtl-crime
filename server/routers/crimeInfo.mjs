@@ -107,7 +107,16 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
   ];
   try {
     const operation = parseQueryParams(req.query.operation);
-    const groupByField = parseQueryParams(req.query.groupByField);
+    const groupByField = parseQueryParams(decodeURI(req.query.groupByField));
+    const conditionParams = parseQueryParams(decodeURI(req.query.condition));
+
+    const conditionToMatch = (conditionParams || '').
+      split(',').
+      map(param => {
+        const [field, value] = param.split(':').map(str => str.trim());
+        return { field, value: isNaN(value) ? value : Number(value) };
+      }).
+      filter(({ field, value }) => value && ALLOWED_FIELDS.includes(field));
 
     const limit = req.query.limit ? parseInt(req.query.limit, 10) : 250;
     const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
@@ -120,7 +129,7 @@ crimeInfoRouter.get('/stats', async (req, res, next) => {
       return res.status(400).json({ code: 400, message: 'Invalid field' });
     }
 
-    const stats = await db.aggregate(groupByField, operation, limit, offset);
+    const stats = await db.aggregate(groupByField, operation, conditionToMatch, limit, offset);
 
     res.json({
       total: stats.total,
