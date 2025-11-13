@@ -5,13 +5,13 @@ import PolarAreaChart from './charts/PolarAreaChart.jsx';
 import { fetchMax } from './charts/utils/utils.mjs';
 
 export default function ChartHandler({operation, groupByField}) {
-  const [data, setData] = useState([]);
+  const [total, setTotal] = useState(null);
   useEffect(() => {
-    fetchMax(operation, groupByField, setData);
+    fetchMax(operation, groupByField, setTotal);
         
   }, [operation, groupByField]);
 
-  if (!data || !data.stats) return null;
+  if (!total) return null;
 
   if (groupByField === 'year') {
     return <LineChart 
@@ -20,9 +20,9 @@ export default function ChartHandler({operation, groupByField}) {
     />;
   }
 
-  if (data.total === 0) {
+  if (total === 0) {
     return <h3>There are no crimes in the database to display</h3>;
-  } else if (data.total <= 100) {
+  } else if (total <= 100) {
     return <BarChart 
       operation={operation} 
       groupByField={groupByField}
