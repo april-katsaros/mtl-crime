@@ -50,6 +50,6 @@ export async function fetchStats(operation, groupByField, setData, limit = 250, 
       .then(json => setData(json.stats))
       .catch(console.error);
 }
-export const color = () => `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`;
-export const colors = (arr) => arr.map(() => `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`);
+export const color = () => `hsl(${Math.floor(Math.random() * (240 - 120) + 120)}, 70%, 60%)`;
+export const colors = (arr) => arr.map(() => `hsl(${Math.floor(Math.random() * (300 - 90) + 90)}, 70%, 60%)`);
 export const darkerColors = (arr) => arr.map((color) => color.replace('60%', '40%'));
