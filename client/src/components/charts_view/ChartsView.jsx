@@ -29,7 +29,7 @@ export default function ChartsView() {
           }
         }
       });
-    }, { root: null, rootMargin: '250px 0px', threshold: 0 });
+    }, { root: null, rootMargin: '250px 0px', threshold: 0.25 });
 
     chartRefs.current.forEach(chart => chart && observer.observe(chart));
 
