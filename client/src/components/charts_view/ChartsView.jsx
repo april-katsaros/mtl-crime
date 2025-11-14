@@ -31,9 +31,32 @@ export default function ChartsView() {
       });
     }, { root: null, rootMargin: '250px 0px', threshold: 0.25 });
 
-    chartRefs.current.forEach(chart => chart && observer.observe(chart));
+    // Resize Observer launches IntersectionObserver
+    // once body finishes resizing e.g.
+    // all components are rendered
+    // then IntersectionObserver can fire with more accuracy
+    // although sometimes all fetches may happen without
+    // being explicitly triggered
+    // it often depends on scroll position on reload
 
-    return () => observer.disconnect();
+    // I tested this on a Brave browser
+    // it works most of the time
+    // Chrome and Edge are more aggressive
+    // in firing IntersectionObserver
+    const resizeObserver = new ResizeObserver(() => {
+      requestAnimationFrame(() => {
+        chartRefs.current.forEach(ref => ref && observer.observe(ref));
+        resizeObserver.disconnect();
+      });
+    });
+
+    resizeObserver.observe(document.body);
+
+
+    return () => {
+      resizeObserver.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return (
