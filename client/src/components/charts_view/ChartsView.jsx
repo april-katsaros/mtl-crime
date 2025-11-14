@@ -41,8 +41,9 @@ export default function ChartsView() {
 
     // I tested this on a Brave browser
     // it works most of the time
-    // Chrome and Edge are more aggressive
-    // in firing IntersectionObserver
+    // Edge works a bit worse than Brave
+    // Chrome works the worst, it fetches all data at once
+    // TODO: test for firefox
     const resizeObserver = new ResizeObserver(() => {
       requestAnimationFrame(() => {
         chartRefs.current.forEach(ref => ref && observer.observe(ref));
