@@ -63,7 +63,7 @@ build-frontend:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/dist
+      - client/build
 
 test:
   stage: test
