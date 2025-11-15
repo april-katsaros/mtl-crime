@@ -68,13 +68,12 @@ function FilterSelector({handleFilterChange}) {
 
 function FilterOptions({optionsType, optionsList, handleFilterChange}) {
   function formatAttribute(attribute) {
-    return toString(attribute).toLowerCase().replace(' ', '-');
+    return attribute.toString().toLowerCase().replace(' ', '-');
   }
 
   const options = optionsList.map(option => {
     return <FilterOption
       key={option.index}
-      name={formatAttribute(optionsType)}
       id={formatAttribute(option)}
       value={option}
       label={option}
@@ -90,12 +89,11 @@ function FilterOptions({optionsType, optionsList, handleFilterChange}) {
   );
 }
 
-function FilterOption({name, id, value, label, handleFilterChange}) {
+function FilterOption({id, value, label, handleFilterChange}) {
   return (
     <div style={{display: 'flex', flexDirection: 'row'}}>
       <input
         type="checkbox"
-        name={name}
         id={id}
         value={value}
         onChange={handleFilterChange}
