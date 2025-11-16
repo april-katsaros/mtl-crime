@@ -232,8 +232,15 @@ crimeInfoRouter.get('/:id', async (req, res, next) => {
  *         name: sort
  *         schema:
  *           type: string
- *         description: "Comma-separated list of fields to sort by with optional order. Format: field:asc|desc. Allowed fields: _id, city, neighbourhood, latitude, longitude."
- *         example: "city:asc,neighbourhood:desc"
+ *         description: >
+ *           Semicolon-separated list of fields to sort by, with optional order.
+ *           
+ *           Format: `field:asc|desc`
+ *           
+ *           Multiple fields: `field1:asc;field2:desc`
+ *           
+ *           Allowed fields: `_id`, `city`, `neighbourhood`, `latitude`, `longitude`.
+ *         example: "city:asc;neighbourhood:desc"
  *       - in: query
  *         name: limit
  *         schema:
@@ -311,13 +318,14 @@ crimeInfoRouter.get('/:id', async (req, res, next) => {
  *                   example: "Internal Server Error"
  */
 crimeInfoRouter.get('/', async (req, res, next) => {
+  const SEPARATOR = ';';
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
     const sortParams = parseQueryParams(req.query.sort);
     let fieldsToSort = [];
 
     if (sortParams) {
-      fieldsToSort = sortParams.split(',').map((param) => {
+      fieldsToSort = sortParams.split(SEPARATOR).map((param) => {
         const [field, order] = param.split(':').map((str) => str.trim());
         return { field, asc: order !== 'desc' };
       });

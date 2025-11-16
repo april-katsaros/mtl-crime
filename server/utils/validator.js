@@ -3,7 +3,7 @@ export function parseQueryParams(query) {
 
   return query.
     toLowerCase().
-    replace(/[^a-z0-9_: \p{L}]/gu, ''); 
+    replace(/[^a-z0-9_:; \p{L}]/gu, ''); 
 }
 
 // function taken from
