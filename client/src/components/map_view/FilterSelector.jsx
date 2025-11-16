@@ -1,5 +1,4 @@
 import { useEffect, useState} from 'react';
-import './FilterSelector.css';
 
 function FilterSelector({handleFilterChange}) {
   const [categories, setCategories] = useState([]);

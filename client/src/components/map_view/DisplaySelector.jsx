@@ -1,5 +1,3 @@
-import './DisplaySelector.css';
-
 function DisplaySelector({setDisplay, setDisplayLocation}) {
   function handleDisplayChange(e) {
     if (e.target.checked) {
