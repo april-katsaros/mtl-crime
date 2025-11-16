@@ -354,7 +354,7 @@ crimeInfoRouter.get('/:id', checkCache, async (req, res, next) => {
  *                   type: string
  *                   example: "Internal Server Error"
  */
-crimeInfoRouter.get('/', async (req, res, next) => {
+crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
   const SEPARATOR = ';';
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
   try {
