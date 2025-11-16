@@ -328,7 +328,7 @@ crimeInfoRouter.get('/', async (req, res, next) => {
     const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
 
     const crimes = await db.selectMany(
-      ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'], true, 
+      ['_id', 'category', 'date', 'year', 'city', 'neighbourhood', 'postal_code', 'latitude', 'longitude'], true, 
       fieldsToSort, 
       limit, offset
     );
