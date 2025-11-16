@@ -103,7 +103,7 @@ function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
             {options}
           </datalist>
         </>
-        : <div>
+        : <div style={{overflow: 'scroll', height: '75px', padding: '0.5rem', margin: '0.5rem'}}>
           {options}
         </div>
       }
