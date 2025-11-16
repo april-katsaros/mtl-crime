@@ -40,32 +40,41 @@ function FilterSelector({handleFilterChange}) {
     return optionsList;
   }
 
+
   return (
     <div>
       <fieldset>
         <legend>Filter</legend>
-        <FilterOptions
-          optionsType="Crime"
-          optionsList={categories}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="Year"
-          optionsList={years}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="City"
-          optionsList={cities}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="Neighbourhood"
-          optionsList={neighbourhoods}
-          handleFilterChange={handleFilterChange}/>
+        <div style={{float: 'left'}}>
+          <FilterOptions
+            type="checkbox"
+            optionsType="Crime"
+            optionsList={categories}
+            handleFilterChange={handleFilterChange}/>
+          <FilterOptions
+            type="checkbox"
+            optionsType="City"
+            optionsList={cities}
+            handleFilterChange={handleFilterChange}/>
+        </div>
+        <div style={{float: 'right'}}>
+          <FilterOptions
+            type="checkbox"
+            optionsType="Year"
+            optionsList={years}
+            handleFilterChange={handleFilterChange}/>
+          <FilterOptions
+            type="checkbox"
+            optionsType="Neighbourhood"
+            optionsList={neighbourhoods}
+            handleFilterChange={handleFilterChange}/>
+        </div>
       </fieldset>
     </div>
   );
 }
 
-function FilterOptions({optionsType, optionsList, handleFilterChange}) {
+function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
   function formatAttribute(attribute) {
     return attribute.toString().toLowerCase().replace(' ', '-');
   }
@@ -73,6 +82,7 @@ function FilterOptions({optionsType, optionsList, handleFilterChange}) {
   const options = optionsList.map(option => {
     return <FilterOption
       key={option.index}
+      type={type}
       id={formatAttribute(option)}
       value={option}
       label={option}
@@ -83,22 +93,46 @@ function FilterOptions({optionsType, optionsList, handleFilterChange}) {
   return (
     <div style={{display: 'flex', flexDirection: 'column'}}>
       <h4>{optionsType}</h4>
-      {options}
+      {type === 'option' ?
+        <>
+          <input
+            list={formatAttribute(optionsType)}
+            placeholder={`Select a ${formatAttribute(optionsType)}`}
+          />
+          <datalist id={formatAttribute(optionsType)}>
+            {options}
+          </datalist>
+        </>
+        : <div>
+          {options}
+        </div>
+      }
     </div>
   );
 }
 
-function FilterOption({id, value, label, handleFilterChange}) {
+function FilterOption({type, id, value, label, handleFilterChange}) {
   return (
-    <div style={{display: 'flex', flexDirection: 'row'}}>
-      <input
-        type="checkbox"
-        id={id}
-        value={value}
-        onChange={handleFilterChange}
-      />
-      <label htmlFor={id}>{label}</label>
-    </div>
+    <>
+      {type === 'option' ?
+        <option
+          id={id}
+          value={value}
+        >
+          {label}
+        </option>
+        : <div style={{display: 'flex', flexDirection: 'row'}}>
+          <input
+            type={type}
+            id={id}
+            value={value}
+            onChange={handleFilterChange}
+          />
+          <label htmlFor={id}>{label}</label>
+        </div>
+      }
+    </>
+      
   );
 }
 

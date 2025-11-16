@@ -10,14 +10,13 @@ function MapView() {
   const [filters, setFilters] = useState([]);
 
   function handleFilterChange(event) {
-    if (event.target.checked) {
+    if (event.target.matches('option') || event.target.checked) {
       setFilters([...filters, event.target.value]);
     } else {
       filters.pop(event.target.value);
       setFilters(filters);
     }
   }
-  
   return (
     <div className="mapView">
       <main>
