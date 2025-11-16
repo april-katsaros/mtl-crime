@@ -32,7 +32,6 @@ function Map({display, displayLocation, filters}) {
       }
       const pointsJson = await pointsResponse.json();
       setPoints(pointsJson.crimes);
-      console.log(pointsJson.crimes);
     } catch (error) {
       console.error(error.message);
     }
