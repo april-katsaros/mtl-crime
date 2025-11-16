@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import BarChart from './charts/BarChart.jsx';
 import LineChart from './charts/LineChart.jsx';
 import PolarAreaChart from './charts/PolarAreaChart.jsx';
-import { fetchMax } from './charts/utils/utils.mjs';
+import { fetchMax } from '../utils/utils.mjs';
 
 export default function ChartHandler({operation, groupByField, isVisible}) {
   const [total, setTotal] = useState(null);

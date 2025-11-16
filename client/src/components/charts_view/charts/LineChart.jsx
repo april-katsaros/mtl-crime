@@ -11,7 +11,7 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions, fetchStats } from './utils/utils.mjs';
+import { color, darkerColors, getChartOptions, fetchStats } from '../../utils/utils.mjs';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 

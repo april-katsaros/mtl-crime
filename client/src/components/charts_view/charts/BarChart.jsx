@@ -10,8 +10,8 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions, fetchMax, fetchStats } from './utils/utils.mjs';
-import ChartControls from './utils/ChartControls.jsx';
+import { color, darkerColors, getChartOptions, fetchMax, fetchStats } from '../../utils/utils.mjs';
+import PaginationControls from '../../utils/PaginationControls.jsx';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -53,7 +53,7 @@ export default function BarChart({ operation, groupByField }) {
   return (
     <section>
       <h3>Crime {operation} by {groupByField}</h3>
-      <ChartControls 
+      <PaginationControls 
         showPerBatch={showPerBatch} 
         offset={offset} 
         setOffset={setOffset} 

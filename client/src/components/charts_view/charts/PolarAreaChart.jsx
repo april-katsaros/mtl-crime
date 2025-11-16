@@ -9,8 +9,8 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
-import { colors, darkerColors, fetchMax, fetchStats, getChartOptions } from './utils/utils.mjs';
-import ChartControls from './utils/ChartControls';
+import { colors, darkerColors, fetchMax, fetchStats, getChartOptions } from '../../utils/utils.mjs';
+import PaginationControls from '../../utils/PaginationControls';
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -52,7 +52,7 @@ export default function PolarAreaChart({ operation, groupByField}) {
   return (
     <section>
       <h3>Crime {operation} by {groupByField}</h3>
-      <ChartControls
+      <PaginationControls
         showPerBatch={showPerBatch}
         offset={offset}
         setOffset={setOffset}

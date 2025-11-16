@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
 import CrimeMarkers from './CrimeMarkers';
-import ChartControls from '../charts_view/charts/utils/ChartControls';
+import PaginationControls from '../utils/PaginationControls';
 
 /* eslint-disable-next-line no-unused-vars */
 function Map({display, displayLocation, filters}) {
@@ -40,7 +40,7 @@ function Map({display, displayLocation, filters}) {
   // TODO: filter points using filters prop
   return (
     <>
-      <ChartControls 
+      <PaginationControls 
         showPerBatch={showPerBatch} 
         offset={offset} 
         setOffset={setOffset} 

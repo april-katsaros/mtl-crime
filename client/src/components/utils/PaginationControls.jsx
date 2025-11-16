@@ -1,4 +1,4 @@
-export default function ChartControls({
+export default function PaginationControls({
   showPerBatch,
   offset,
   setOffset,
