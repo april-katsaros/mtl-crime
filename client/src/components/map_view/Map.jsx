@@ -10,6 +10,7 @@ function Map({display, displayLocation, filters}) {
   const showPerBatch = 250;
   const [limit] = useState(showPerBatch);
   const [offset, setOffset] = useState(0);
+  // TODO: unhardcode max
   const max = 10000;
   const [points, setPoints] = useState([]);
   
