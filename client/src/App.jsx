@@ -1,13 +1,6 @@
 /*eslint-disable @stylistic/max-len*/
 import { useState, lazy, Suspense } from 'react';
 import './App.css';
-// import CrimeSelector from './components/CrimeSelector.jsx';
-// import DisplayCrime from './components/DisplayCrime.jsx';
-// import './App.css';
-// import DisplaySelector from './components/map_view/DisplaySelector.jsx';
-// import FilterSelector from './components/map_view/FilterSelector.jsx';
-// import Map from './components/map_view/Map.jsx';
-// import MapView from './components/map_view/MapView.jsx';
 import MapView from './components/map_view/MapView.jsx';
 import { toTitleCase } from '../../server/utils/validator.js';
 
@@ -24,6 +17,35 @@ function App() {
         ids={['map-view', 'charts-view']} 
       />
       <main id="content">
+        <section>
+          <h2>Overview</h2>
+          <p>
+            The Montreal Crime Visualizer is an interactive web application designed to help residents, students, newcomers, and researchers understand which areas of Montreal are safer based on crime data from 2020 to 2021.
+          </p>
+          <p>The data provided contains:</p>
+          <ul>
+            <li>Crime types</li>
+            <li>Postal codes</li>
+            <li>Cities</li>
+            <li>Neighbourhoods</li>
+            <li>Coordinates</li>
+            <li>Dates</li>
+          </ul>
+          <p>Different neighbourhoods experience different levels and types of crime.</p>
+          <p>The purpose of this project is to help users answer practical, safety-related questions such as:</p>
+          <ul>
+            <li>Which neighbourhoods have the lowest crime rates?</li>
+            <li>Which areas see higher incidents of property or violent crime?</li>
+            <li>Are certain neighbourhoods consistently safer across both years?</li>
+            <li>How do crime patterns differ between central, residential, and suburban areas?</li>
+          </ul>
+          <p>This empowers users to make informed decisions about:</p>
+          <ul>
+            <li>Where they might want to live</li>
+            <li>Which areas they feel comfortable visiting</li>
+            <li>How crime is distributed across the city</li>
+          </ul>
+        </section>
         <MapView
           id="map-view"
         />
@@ -64,12 +86,14 @@ function Nav({ ids }) {
 function Footer() {
   return (
     <footer>
-      <p>Brought to you by:
+      <div>
+        <p>Brought to you by:
+        </p>
         <ul>
           <li>April Katsaros</li>
           <li>Nikita Sheptukhin</li>
         </ul>
-      </p>
+      </div>
       <p>
         Link to &nbsp;
         <a 
