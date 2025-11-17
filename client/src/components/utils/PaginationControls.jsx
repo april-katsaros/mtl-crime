@@ -3,7 +3,11 @@ export default function PaginationControls({
   offset,
   setOffset,
   limit,
-  max
+  max,
+  displayComparison = false,
+  comparisonMode = false,
+  setComparisonMode = () => {},
+  id = ''
 }) {
   const offsetAt0 = offset === 0;
   const offsetAtMax = offset + limit >= max;
@@ -25,6 +29,18 @@ export default function PaginationControls({
         >
           Next Batch
         </button>
+        {displayComparison && 
+        <div>
+          <label htmlFor={`${id}ComparisonMode`}>
+            <span>Comparison Mode</span>
+            <input 
+              type="checkbox" 
+              name={`${id}ComparisonMode`} 
+              id={`${id}ComparisonMode`} 
+              checked={comparisonMode}
+              onChange={() => setComparisonMode(!comparisonMode)}/>
+          </label>
+        </div>}
       </div>
     );
   }
