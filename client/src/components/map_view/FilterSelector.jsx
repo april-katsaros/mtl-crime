@@ -76,6 +76,7 @@ function FilterSelector({handleFilterChange}) {
 
 function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
   function formatAttribute(attribute) {
+    if (attribute.toString().toUpperCase() === attribute) return attribute;
     return attribute.toString().toLowerCase().replaceAll(' ', '-');
   }
 
