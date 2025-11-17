@@ -19,12 +19,20 @@ function Map({display, displayLocation, filters}) {
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   useEffect(() => {
-    fetchPoints(setPoints, limit, offset);
-  }, [limit, offset]);
+    fetchPoints(setPoints, filters, limit, offset);
+  }, [filters, limit, offset]);
 
-  async function fetchPoints(setPoints, limit = 250, offset = 0) {
+  async function fetchPoints(setPoints, filters, limit = 250, offset = 0) {
     try {
       const rawQueryParams = { limit, offset };
+      if (filters.length !== 0) {
+        for (const val of filters) {
+          if (!rawQueryParams[Object.keys(val)[0]]) {
+            rawQueryParams[Object.keys(val)[0]] = [];
+          }
+          rawQueryParams[Object.keys(val)[0]].push(Object.values(val)[0]);
+        }
+      }
       const queryParams = new URLSearchParams(rawQueryParams);
 
       const pointsResponse = await fetch(`/api/v1/crimes?${queryParams}`);
