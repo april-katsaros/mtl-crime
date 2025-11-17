@@ -30,17 +30,18 @@ function Map({display, displayLocation, filters}) {
           if (!rawQueryParams[Object.keys(val)[0]]) {
             rawQueryParams[Object.keys(val)[0]] = [];
           }
-          rawQueryParams[Object.keys(val)[0]].push(Object.values(val)[0]);
+          rawQueryParams[Object.keys(val)[0]].push(encodeURI(Object.values(val)[0]));
         }
       }
       const queryParams = new URLSearchParams(rawQueryParams);
-
+      console.log(`/api/v1/crimes?${queryParams}`);
       const pointsResponse = await fetch(`/api/v1/crimes?${queryParams}`);
       if (!pointsResponse.ok) {
         throw new Error('Error: ', pointsResponse.status);
       }
       const pointsJson = await pointsResponse.json();
       setPoints(pointsJson.crimes);
+      console.log(pointsJson.crimes);
     } catch (error) {
       console.error(error.message);
     }
