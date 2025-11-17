@@ -50,6 +50,7 @@ function App() {
           id="map-view"
         />
         <Suspense fallback={<div>Loading...</div>}>
+          <p><em>Disclaimer: Chart Scales change dynamically</em></p>
           <LazyChartsView
             id="charts-view"
           />

@@ -38,7 +38,7 @@ export function getChartOptions(operation, groupByField) {
 
 export function getChartData(operation, groupByField, data) {
   const operationKey = `${operation}${toTitleCase(groupByField)}`;
-  const randColor = color();
+  const randColor = colorArray[Math.floor(colorArray.length / 2)];
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[operationKey]);
 
