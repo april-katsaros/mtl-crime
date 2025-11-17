@@ -1,3 +1,17 @@
+import { toTitleCase } from '../../../../server/utils/validator.js';
+
+const minHue = 120;
+const maxHue = 240;
+const hueRange = maxHue - minHue;
+const step = 25;
+const hueSteps = hueRange / step;
+
+const colorArray = [];
+for (let index = 0; index < hueSteps; index++) {
+  const hue = minHue + (step * index);
+  colorArray.push(`hsl(${hue}, 70%, 60%)`);
+}
+
 export function getChartOptions(operation, groupByField) {
     const isSmallScreen = window.innerWidth < 768;
 
@@ -22,6 +36,59 @@ export function getChartOptions(operation, groupByField) {
     }
 }
 
+export function getChartData(operation, groupByField, data) {
+  const operationKey = `${operation}${toTitleCase(groupByField)}`;
+  const randColor = color();
+  const labels = data.map((entry) => entry._id);
+  const values = data.map((entry) => entry[operationKey]);
+
+  return {
+    labels,
+    datasets: [
+      {
+        label: `Crime ${operation}`,
+        data: values,
+        backgroundColor: [randColor],
+        borderColor: darkerColors([randColor]),
+        borderWidth: 1
+      }
+    ]
+  };
+}
+
+export function getComparisonChartData(operation, groupByField, data) {
+  const operationKey = `${operation}${toTitleCase(groupByField)}`;
+
+  const keys = data.map((entry) => Object.keys(entry)[0]);
+
+  const firstKey = keys[0];
+  const firstGroup = data[0][firstKey];
+
+  if (!Array.isArray(firstGroup)) {
+    return { labels: [], datasets: [] };
+  }
+
+  const labels = firstGroup.map((entry) => entry._id);
+
+  const datasets = keys.map((key, index) => {
+    const randColor = color();
+    const stats = data.find((entry) => Object.keys(entry)[0] === key)[key];
+
+    return {
+      label: key,
+      data: stats.map((entry) => entry[operationKey]),
+      backgroundColor: colorArray[index],
+      borderColor: darkerColors([randColor]),
+      borderWidth: 1
+    };
+  });
+
+  return {
+    labels,
+    datasets
+  };
+}
+
 export async function fetchMax(operation, groupByField, setMax) {
   const rawQueryParams = { operation, groupByField, limit: 1 };
   const queryParams = new URLSearchParams(rawQueryParams);
@@ -38,14 +105,11 @@ export async function fetchStats(
   operation,
   groupByField,
   setData,
-  comparator = null,
   limit = 250,
   offset = 0
 ) {
   const rawQueryParams = { operation, groupByField, limit, offset };
   const queryParams = new URLSearchParams(rawQueryParams);
-
-  if (!comparator) {
     try {
       const res = await fetch(`/api/v1/crimes/stats?${queryParams.toString()}`);
       const json = await res.json();
@@ -56,24 +120,24 @@ export async function fetchStats(
       );
     } catch (err) {
       console.error(err);
-    }
+    }  
+}
 
-    return;
-  }
-
+export async function fetchComparisonStats(operation, groupByField, comparator, setData, limit = 250, offset = 0) {
   try {
-    const values = await fetchAllValuesForField(comparator.trim());
-
+    let values = await fetchAllValuesForField(comparator.trim());
     if (!values || values.length === 0) {
       setData([]);
       return;
     }
-    
+
     const requests = values.map(value => {
       const params = new URLSearchParams({
         operation,
         groupByField,
-        condition: `${comparator}:${value}`
+        condition: `${comparator}:${value}`,
+        limit,
+        offset
       });
 
       return fetch(`/api/v1/crimes/stats?${params.toString()}`)
@@ -94,7 +158,7 @@ export async function fetchStats(
 }
 
 async function fetchAllValuesForField(field) {
-  const rawQueryParams = { groupByField: field, operation: "count" };
+  const rawQueryParams = { groupByField: field, operation: "count"};
   const queryParams = new URLSearchParams(rawQueryParams);
   const values = [];
 
