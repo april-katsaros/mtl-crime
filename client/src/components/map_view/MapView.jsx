@@ -7,13 +7,14 @@ import Map from './Map.jsx';
 function MapView({id}) {
   const [display, setDisplay] = useState('');
   const [displayLocation, setDisplayLocation] = useState(false);
-  const [filters, setFilters] = useState([]);
-
+  let  [filters, setFilters] = useState([]);
+  console.log(filters);
   function handleFilterChange(event) {
-    if (event.target.matches('option') || event.target.checked) {
-      setFilters([...filters, event.target.value]);
+    if (event.target.checked) {
+      setFilters([...filters, { [event.target.name] : event.target.value}]);
     } else {
-      filters.pop(event.target.value);
+      // filters out values that match the event.target value
+      filters = filters.filter(item => item[event.target.name] !== event.target.value);
       setFilters(filters);
     }
   }
