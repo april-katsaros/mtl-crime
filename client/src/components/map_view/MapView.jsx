@@ -7,8 +7,8 @@ import Map from './Map.jsx';
 function MapView({id}) {
   const [display, setDisplay] = useState('');
   const [displayLocation, setDisplayLocation] = useState(false);
-  let  [filters, setFilters] = useState([]);
-  console.log(filters);
+  let [filters, setFilters] = useState([]);
+
   function handleFilterChange(event) {
     if (event.target.checked) {
       setFilters([...filters, { [event.target.name] : event.target.value}]);
