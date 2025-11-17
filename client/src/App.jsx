@@ -61,7 +61,6 @@ function Nav({ ids }) {
   );
 }
 
-/*eslint-disable max-len*/
 function Footer() {
   return (
     <footer>
