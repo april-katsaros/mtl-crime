@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -10,41 +10,36 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions, fetchMax, fetchStats } from '../../utils/utils.mjs';
+/*eslint-disable-next-line @stylistic/max-len*/
+import { getChartData, getChartOptions, fetchMax, fetchStats, fetchComparisonStats, getComparisonChartData } from '../../utils/utils.mjs';
 import PaginationControls from '../../utils/PaginationControls.jsx';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 export default function BarChart({ operation, groupByField }) {
   const showPerBatch = 5;
+  const comparator = 'year';
   const [limit] = useState(showPerBatch + 1);
   const [offset, setOffset] = useState(0);
   const [max, setMax] = useState(0);
   const [data, setData] = useState([]);
+  const [comparisonMode, setComparisonMode] = useState(false);
 
   useEffect(() => {
     fetchMax(operation, groupByField, setMax);
   }, [operation, groupByField]);
 
   useEffect(() => {
-    fetchStats(operation, groupByField, setData, limit, offset);
-  }, [operation, groupByField, limit, offset]);
+    if (!comparisonMode) {
+      fetchStats(operation, groupByField, setData, limit, offset);
+    } else {
+      fetchComparisonStats(operation, groupByField, comparator, setData, limit, offset);
+    }
+  }, [operation, groupByField, limit, offset, comparisonMode]);
 
-  const labels = data.map((entry) => entry._id);
-  const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const randColor = useMemo(() => color(), []);
-  const chartData = {
-    labels: labels,
-    datasets: [
-      {
-        label: 'Crime Count',
-        data: values,
-        backgroundColor: [randColor],
-        borderColor: darkerColors([randColor]),
-        borderWidth: 1
-      }
-    ]
-  };
+  const chartData = comparisonMode ? 
+    getComparisonChartData(operation, groupByField, data) : 
+    getChartData(operation, groupByField, data);
 
   const options = getChartOptions(operation, groupByField);
 
@@ -58,7 +53,12 @@ export default function BarChart({ operation, groupByField }) {
         offset={offset} 
         setOffset={setOffset} 
         limit={limit} 
-        max={max} />
+        max={max}
+        displayComparison = {true}
+        comparisonMode={comparisonMode} 
+        setComparisonMode={setComparisonMode}
+        id = {`${operation}${toTitleCase(groupByField)}`}
+      />
       <Bar data={chartData} options={options} />
     </section>
   );
