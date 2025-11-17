@@ -4,7 +4,7 @@ import FilterSelector from './FilterSelector.jsx';
 import Map from './Map.jsx';
 import './MapView.css';
 
-function MapView() {
+function MapView({id}) {
   const [display, setDisplay] = useState('');
   const [displayLocation, setDisplayLocation] = useState(false);
   const [filters, setFilters] = useState([]);
@@ -18,15 +18,18 @@ function MapView() {
     }
   }
   return (
-    <div className="mapView">
-      <main>
-        <Map display={display} displayLocation={displayLocation} filters={filters} />
-      </main>
-      <aside>
-        <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
-        <FilterSelector handleFilterChange={handleFilterChange} />
-      </aside>
-    </div>
+    <section className="mapView" id={id}>
+      <h2>Crimes in a map</h2>
+      <div className="mapFlex">
+        <main>
+          <Map display={display} displayLocation={displayLocation} filters={filters}/>
+        </main>
+        <aside>
+          <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
+          <FilterSelector handleFilterChange={handleFilterChange} />
+        </aside>
+      </div>
+    </section>
   );
 }
 

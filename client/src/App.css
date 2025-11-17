@@ -1,3 +1,11 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     padding: 0;
     margin: 0;
@@ -13,16 +21,84 @@ body {
     align-items: center;
 }
 
+header {
+    padding: 2.5dvh;
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5dvh;
+
+    position: sticky;
+    top: 0;
+    background-color: white;
+    /* because .leaflet-pane is set to 400
+    and .leaflet-top is a 1000 */
+    z-index: 9999 !important;
+}
+
+header > * {
+    width: 100%;
+}
+
+header * {
+    margin: 0;
+    padding: 0;
+}
+
+header h1 {
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2.5dvh;
+}
+
+header nav ul li {
+    flex: 1;
+    max-width: 15dvw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header nav ul li:hover {
+    background-color: lightgray;
+}
+
+header nav ul li a {
+    flex: 1;
+    padding: 1.125dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 #content {
     height: 100%;
     width: 100%;
 }
 
 footer {
-    position: fixed;
-    text-align: center;
-    bottom: 0;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 5dvh;
+    padding: 5dvh 2.5dvh;
+    padding-bottom: 2.5dvh;
     width: 100%;
-    padding: 2em;
     background-color: white;
+}
+
+footer p ul {
+    list-style: none;
+    padding: 0;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ChartHandler from './ChartHandler.jsx';
 import './ChartsView.css';
-export default function ChartsView() {
+export default function ChartsView({id}) {
   const operation = 'count';
   const fields = ['year', 'city', 'neighbourhood', 'postal_code', 'category'];
 
@@ -61,9 +61,9 @@ export default function ChartsView() {
   }, []);
 
   return (
-    <main>
-      <h2>Charts</h2>
-      <div className="chartContainer">
+    <section className="chartsView" id={id}>
+      <h2>Crime in charts</h2>
+      <main className="chartContainer">
         {charts.map((chart, index) => 
           <div
             key={chart.key}
@@ -76,7 +76,7 @@ export default function ChartsView() {
             />
           </div>
         )}
-      </div>
-    </main>
+      </main>
+    </section>
   );
 }

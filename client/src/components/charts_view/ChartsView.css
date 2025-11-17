@@ -1,16 +1,16 @@
-main div.chartContainer {
+section main.chartContainer {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 5vmin;
 }
 
 @media only screen and (max-width: 768px) {
-    main div.chartContainer {
+    section main.chartContainer {
         grid-template-columns: repeat(1, 1fr);
         row-gap: 30vmin;
     }
 
-    main div.chartContainer > * {
+    section main.chartContainer > * {
     max-width: 100dvw;
     height: 100%;
     aspect-ratio: 1;
