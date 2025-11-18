@@ -4,7 +4,7 @@ import { ObjectId } from 'mongodb';
 import { db } from '../db/db.js';
 import { parseQueryParams } from '../utils/validator.js';
 import { cache, checkCache } from '../utils/server-cache.mjs';
-import { setHeader } from '../utils/client-cache.mjs';
+import setHeader from '../utils/client-cache.mjs';
 
 const crimeInfoRouter = Router();
 
