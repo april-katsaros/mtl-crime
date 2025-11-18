@@ -3,7 +3,8 @@ import { Router } from 'express';
 import { ObjectId } from 'mongodb';
 import { db } from '../db/db.js';
 import { parseQueryParams } from '../utils/validator.js';
-import { cache, checkCache } from '../utils/cache.mjs';
+import { cache, checkCache } from '../utils/server-cache.mjs';
+import { setHeader } from '../utils/client-cache.mjs';
 
 const crimeInfoRouter = Router();
 
@@ -157,7 +158,7 @@ crimeInfoRouter.get('/stats', checkCache, async (req, res, next) => {
     }
 
     const stats = await db.aggregate(groupByField, operation, conditionToMatch, limit, offset);
-
+    
     const response = {
       total: stats.total,
       offset: stats.offset,
@@ -166,7 +167,7 @@ crimeInfoRouter.get('/stats', checkCache, async (req, res, next) => {
     };
 
     cache.set(req.cacheKey, response);
-
+    setHeader(res, 31536000, response);
     res.json(response);
   } catch (e) {
     next(e);
@@ -238,6 +239,7 @@ crimeInfoRouter.get('/:id', checkCache, async (req, res, next) => {
     const queryId = new ObjectId(id);
     const crime = await db.findOne('_id', queryId);
 
+
     if (!crime) {
       return res.
         status(404).
@@ -249,7 +251,7 @@ crimeInfoRouter.get('/:id', checkCache, async (req, res, next) => {
     };
 
     cache.set(req.cacheKey, response);
-
+    setHeader(res, 31536000, response);
     res.json(response);
   } catch (e) {
     next(e);
@@ -386,6 +388,7 @@ crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
     };
     
     cache.set(req.cacheKey, response);
+    setHeader(res, 31536000, response);
     res.json(response);
 
   } catch (e) {
