@@ -11,7 +11,7 @@ const customIcon = new Icon({
 function CrimeMarkers({points, displayLocation}) {
   const markers = points.map(point => {
     return <Marker
-      key={point.index}
+      key={point._id}
       position={[point.latitude, point.longitude]}
       icon={customIcon}
     >
