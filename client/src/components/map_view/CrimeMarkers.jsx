@@ -18,7 +18,7 @@ function CrimeMarkers({points, displayLocation}) {
       <Popup>
         <div className="popup">
           <p>Crime: {point.category}</p>
-          <p>Date (yyy-mm-dd): {point.date}</p>
+          <p>Date (yyyy-mm-dd): {point.date}</p>
           {displayLocation ?
             <div className="location-info">
               <p>City: {point.city}</p>
