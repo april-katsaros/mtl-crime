@@ -4,7 +4,6 @@ import 'leaflet/dist/leaflet.css';
 import CrimeMarkers from './CrimeMarkers';
 import PaginationControls from '../utils/PaginationControls';
 
-/* eslint-disable-next-line no-unused-vars */
 function Map({display, displayLocation, filters}) {
   const showPerBatch = 250;
   const [limit] = useState(showPerBatch);
@@ -40,7 +39,10 @@ function Map({display, displayLocation, filters}) {
         throw new Error('Error: ', pointsResponse.status);
       }
       const pointsJson = await pointsResponse.json();
-      setPoints(pointsJson.crimes);
+      setPoints(prev => {
+        const newPoints = pointsJson.crimes || [];
+        return JSON.stringify(prev) !== JSON.stringify(newPoints) ? newPoints : prev;
+      });
       console.log(pointsJson.crimes);
     } catch (error) {
       console.error(error.message);

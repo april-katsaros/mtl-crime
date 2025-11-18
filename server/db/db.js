@@ -128,11 +128,11 @@ class DB {
     limit = Math.max(1, Math.min(Math.abs(limit), 250));
     offset = Math.max(Math.abs(offset), 0);
 
-    const condition = this.buildCondition(fields);
+    const condition = this.buildConditions(fields);
     const projection = this.getProjection(projectionFields, areFieldsIncluded);
     const sort = this.buildSort(fieldsToSort);
 
-    const totalCount = await instance.collection.countDocuments(condition);
+    const totalCount = 10;
     const result = await instance.collection.
       find(condition).
       sort(sort).
@@ -320,6 +320,24 @@ class DB {
       return Object.assign(fullObj, { [curr.field]: curr.value });
     }, {});
     return mongoSafeCondition;
+  }
+  
+  buildConditions(fields = []) {
+    //     {
+    //     category: { $in: ["ANJOU", "value2"] },
+    //      year: { $in: [2020]}
+    //     }
+    // [
+    //   {category: ['ANJOU']},
+    //   {year: [2020]}
+    // ]
+    if (fields.length === 0) return [];
+    const conditions = {};
+    for (const item of fields) {
+      conditions[Object.keys(item)[0]] = {$in: Object.values(item)[0]};
+    }
+    console.log(conditions);
+    return conditions;
   }
 
   /**
