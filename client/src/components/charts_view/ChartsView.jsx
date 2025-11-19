@@ -62,6 +62,7 @@ export default function ChartsView({id}) {
 
   return (
     <section className="chartsView" id={id}>
+      <p><em>Disclaimer: Chart Scales change dynamically</em></p>
       <h2>Crime in charts</h2>
       <main className="chartContainer">
         {charts.map((chart, index) => 
