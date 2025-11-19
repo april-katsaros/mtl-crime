@@ -50,10 +50,10 @@
 }
 
 .pagination button:disabled {
-    background-color: var(--salmon);
-    border-color: var(--salmon);
-    cursor: not-allowed;
-    filter: grayscale(0.35);
+    background-color: var(--salmon) !important;
+    border-color: var(--salmon) !important;
+    cursor: not-allowed !important;
+    filter: grayscale(0.35) !important;
 }
 
 .pagination label {
@@ -82,5 +82,16 @@
     }
     .pagination p {
         font-size: 4.5vmin;
+    }
+}
+
+@media (pointer: coarse) {
+    .pagination button:hover {
+        background-color: var(--light-pink);
+        border-color: var(--pastel-blue);
+    }
+    .pagination button:active {
+        background-color: var(--pastel-blue);
+        border-color: var(--pastel-blue);
     }
 }

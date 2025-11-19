@@ -21,6 +21,7 @@ section main.chartContainer {
     aspect-ratio: 16 / 9;
     width: 100%;
     max-width: 45vmax;
+    min-height: 15vmax;
     max-height: 25vmax;
     display: flex;
     flex-flow: column nowrap;

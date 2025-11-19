@@ -176,3 +176,11 @@ footer ul li {
         gap: 2.5dvh;
     }
 }
+
+@media (pointer: coarse) {
+    header nav ul li a:active {
+        box-shadow: none;
+        background-color: var(--dark-orange);
+    }
+
+}
