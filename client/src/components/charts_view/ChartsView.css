@@ -2,6 +2,7 @@ section main.chartContainer {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 5vmin;
+    align-items: baseline;
 }
 
 @media only screen and (max-width: 768px) {

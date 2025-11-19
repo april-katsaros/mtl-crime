@@ -135,7 +135,7 @@ footer {
 }
 
 footer * {
-    color: var(--light-pink);
+    color: var(--light-pink) !important;
 }
 
 footer ul {

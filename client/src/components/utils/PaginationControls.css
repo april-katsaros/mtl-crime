@@ -1,0 +1,69 @@
+@import url("../../assets/defaults.css");
+
+.pagination {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1.25vmin;
+}
+
+.pagination > * {
+    flex: 1;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 1.25vmin;
+}
+
+.pagination button, 
+.pagination label {
+    margin: 0.625vmin;
+    padding: 1.25vmin;
+    font-size: 1.75vmin;
+}
+
+.pagination p {
+    margin: 0 0.625vmin;
+    padding: 0 1.25vmin;
+    font-size: 1.75vmin;
+}
+
+.pagination button {
+    background-color: var(--light-pink);
+    border-color: var(--pastel-blue);
+
+    width: 100%;
+    max-width: 15dvw;
+    border-radius: 1.25vmin;
+
+    transition-duration: 250ms;
+    transition-timing-function: ease-in-out;
+}
+
+.pagination button:hover {
+    background-color: var(--pastel-blue);
+    cursor: pointer;
+}
+
+.pagination button:active {
+    background-color: var(--light-pink);
+    border-color: var(--salmon);
+}
+
+.pagination button:disabled {
+    background-color: var(--salmon);
+    border-color: var(--salmon);
+    cursor: not-allowed;
+    filter: grayscale(0.35);
+}
+
+.pagination label {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+}
+
+.pagination input {
+    accent-color: var(--pastel-blue);
+    height: 2.5vmin;
+    aspect-ratio: 1;
+}
