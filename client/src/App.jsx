@@ -1,6 +1,5 @@
 /*eslint-disable @stylistic/max-len*/
 import { useState, lazy, Suspense } from 'react';
-import './App.css';
 import MapView from './components/map_view/MapView.jsx';
 import { toTitleCase } from '../../server/utils/validator.js';
 

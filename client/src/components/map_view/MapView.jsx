@@ -1,8 +1,8 @@
+/* eslint-disable @stylistic/max-len */
 import { useState } from 'react';
 import DisplaySelector from './DisplaySelector.jsx';
 import FilterSelector from './FilterSelector.jsx';
 import Map from './Map.jsx';
-import './MapView.css';
 
 function MapView({id}) {
   const [display, setDisplay] = useState('');
@@ -20,6 +20,7 @@ function MapView({id}) {
   return (
     <section className="mapView" id={id}>
       <h2>Crimes in a map</h2>
+      <MapViewDescription />
       <div className="mapFlex">
         <main>
           <Map display={display} displayLocation={displayLocation} filters={filters}/>
@@ -30,6 +31,28 @@ function MapView({id}) {
         </aside>
       </div>
     </section>
+  );
+}
+
+function MapViewDescription() {
+  return (
+    <div id="map-view">
+      <p>
+        The Map View provides an interactive visualization of Montreal&apos;s crime data from 2020 to 2021. Users can explore different neighbourhoods, postal codes, and cities to see where crimes occurred and the types of incidents reported.
+      </p>
+      <p>
+        By using the map, you can:
+      </p>
+      <ul>
+        <li>Identify areas with higher or lower crime rates</li>
+        <li>Filter by crime type, year, or location</li>
+        <li>Compare patterns across different neighbourhoods</li>
+        <li>Gain a spatial understanding of safety across the city</li>
+      </ul>
+      <p>
+        The Map View complements the charts and overview sections by giving a visual, location-based perspective on crime distribution, helping residents and visitors make informed decisions about safety.
+      </p>
+    </div>
   );
 }
 

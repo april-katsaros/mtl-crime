@@ -1,5 +1,5 @@
+/* eslint-disable @stylistic/max-len */
 import { useEffect, useRef, useState, lazy } from 'react';
-import './ChartsView.css';
 
 const LazyChartHandler = lazy(() => import('./ChartHandler.jsx'));
 export default function ChartsView({id}) {
@@ -43,8 +43,9 @@ export default function ChartsView({id}) {
 
   return (
     <section className="chartsView" id={id}>
+      <h2>Crimes in charts</h2>
+      <ChartsViewDescription />
       <p><em>Disclaimer: Chart Scales change dynamically</em></p>
-      <h2>Crime in charts</h2>
       <main className="chartContainer">
         {charts.map((chart, index) => 
           <div
@@ -60,5 +61,27 @@ export default function ChartsView({id}) {
         )}
       </main>
     </section>
+  );
+}
+
+function ChartsViewDescription() {
+  return (
+    <div>
+      <p>
+        The Charts View provides an interactive way to analyze Montreal&apos;s crime data from 2020 to 2021. Users can explore trends across years, neighbourhoods, postal codes, cities, and crime categories using dynamic charts that adjust based on the data.
+      </p>
+      <p>
+        By using the charts, you can:
+      </p>
+      <ul>
+        <li>Compare crime trends over time</li>
+        <li>Identify which areas have higher or lower crime rates</li>
+        <li>Analyze different types of crime, from property to violent incidents</li>
+        <li>Spot patterns and anomalies across neighbourhoods and postal codes</li>
+      </ul>
+      <p>
+        The Charts View complements the Map and Overview sections by providing a data-driven, visual perspective on crime patterns, helping residents, students, and visitors understand safety trends across the city.
+      </p>
+    </div>
   );
 }

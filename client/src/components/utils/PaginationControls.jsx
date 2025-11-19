@@ -1,5 +1,3 @@
-import './PaginationControls.css';
-
 export default function PaginationControls({
   showPerBatch,
   offset,

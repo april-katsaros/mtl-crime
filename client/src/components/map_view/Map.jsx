@@ -1,7 +1,6 @@
 import { MapContainer, TileLayer } from 'react-leaflet';
 import { useState, useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
-import './Map.css';
 import CrimeMarkers from './CrimeMarkers';
 import PaginationControls from '../utils/PaginationControls';
 
@@ -11,6 +10,7 @@ function Map({display, displayLocation, filters}) {
   const [limit] = useState(showPerBatch);
   const [offset, setOffset] = useState(0);
   // TODO: unhardcode max
+  // FIXME: Get total from db instead
   const max = 10000;
   const [points, setPoints] = useState([]);
   
