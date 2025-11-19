@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
-// import ChartHandler from './ChartHandler.jsx';
+import { useEffect, useRef, useState, lazy } from 'react';
 import './ChartsView.css';
 
 const LazyChartHandler = lazy(() => import('./ChartHandler.jsx'));
@@ -31,29 +30,15 @@ export default function ChartsView({id}) {
           }
         }
       });
-    }, { root: null, rootMargin: '250px 0px', threshold: 0.25 });
+    }, { root: null, rootMargin: '200px 0px', threshold: 0.2 });
 
-    // Resize Observer launches IntersectionObserver
-    // once body finishes resizing e.g.
-    // all components are rendered
-    // then IntersectionObserver can fire with more accuracy
-    // although sometimes some fetches may happen without
-    // being explicitly triggered
-    // it often depends on scroll position on reload
-    const resizeObserver = new ResizeObserver(() => {
-      requestAnimationFrame(() => {
-        chartRefs.current.forEach(ref => ref && observer.observe(ref));
-        resizeObserver.disconnect();
+    requestAnimationFrame(() => {
+      chartRefs.current.forEach(el => {
+        if (el) observer.observe(el);
       });
     });
 
-    resizeObserver.observe(document.body);
-
-
-    return () => {
-      resizeObserver.disconnect();
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -61,20 +46,18 @@ export default function ChartsView({id}) {
       <p><em>Disclaimer: Chart Scales change dynamically</em></p>
       <h2>Crime in charts</h2>
       <main className="chartContainer">
-        <Suspense fallback={<div>Loading Chart Handler...</div>}>
-          {charts.map((chart, index) => 
-            <div
-              key={chart.key}
-              ref={el => chartRefs.current[index] = el}
-            >
-              <LazyChartHandler
-                operation={chart.operation}
-                groupByField={chart.groupByField}
-                isVisible={chartStatuses[index]}
-              />
-            </div>
-          )}
-        </Suspense>
+        {charts.map((chart, index) => 
+          <div
+            ref={el => chartRefs.current[index] = el}
+            key={chart.key}
+          >
+            <LazyChartHandler
+              operation={chart.operation}
+              groupByField={chart.groupByField}
+              isVisible={chartStatuses[index]}
+            />
+          </div>
+        )}
       </main>
     </section>
   );

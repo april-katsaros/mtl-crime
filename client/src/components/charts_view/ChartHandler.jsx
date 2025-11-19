@@ -23,7 +23,7 @@ export default function   ChartHandler({operation, groupByField, isVisible}) {
       lazyComponent = lazy(() => import('./charts/PolarAreaChart.jsx'));
     }
 
-    setChartComponent(() => lazyComponent);
+    setChartComponent(lazyComponent);
   }, [groupByField, total, isVisible]);
 
   if (!isVisible) return <p>Chart for {groupByField} is loading soon...</p>;
