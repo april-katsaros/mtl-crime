@@ -16,7 +16,7 @@ export default function PaginationControls({
 
   if (offsetAt0 && offsetAtMax) {
     return (
-      <div>
+      <div className="pagination">
         <p>Showing all results</p>
         {displayComparison &&
           <ComparisonControls

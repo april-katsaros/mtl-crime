@@ -13,12 +13,10 @@ for (let index = 0; index < hueSteps; index++) {
 }
 
 export function getChartOptions(operation, groupByField) {
-  const isSmallScreen = window.innerWidth < 768;
 
   return {
     responsive: true,
-    maintainAspectRatio: !isSmallScreen,
-    aspectRatio: isSmallScreen ? 1 : 2,
+    maintainAspectRatio: false,
     plugins: {
       title: {
         display: true,
@@ -32,7 +30,7 @@ export function getChartOptions(operation, groupByField) {
     scales: {
       y: {
         beginAtZero: true,
-        tick: {
+        ticks: {
           color: '#120501'
         }
       },

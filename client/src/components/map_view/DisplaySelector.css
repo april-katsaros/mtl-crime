@@ -19,3 +19,22 @@
 .displaySelector label {
     font-size: 1.85vmin;
 }
+
+@media screen and (max-width: 768px) {
+    .displaySelector legend {
+        font-size: 5vmin;
+    }
+    .displaySelector label {
+        font-size: 4.5vmin;
+    }
+    .displaySelector .label-align {
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+    }
+    .displaySelector input {
+        height: 5vmin;
+        aspect-ratio: 1;
+    }
+    
+}

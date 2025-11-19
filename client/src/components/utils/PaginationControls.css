@@ -67,3 +67,20 @@
     height: 2.5vmin;
     aspect-ratio: 1;
 }
+
+@media screen and (max-width: 768px) {
+    .pagination button, 
+    .pagination label {
+        font-size: 5vmin;
+    }
+    .pagination button {
+        max-width: 50dvw;
+    }
+
+    .pagination input {
+        height: 5vmin;
+    }
+    .pagination p {
+        font-size: 4.5vmin;
+    }
+}

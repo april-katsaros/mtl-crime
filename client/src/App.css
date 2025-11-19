@@ -65,7 +65,7 @@ header nav ul {
 
 header nav ul li {
     flex: 1;
-    max-width: 15dvw;
+    max-width: 30dvw;
 
     display: flex;
     justify-content: center;
@@ -127,6 +127,7 @@ footer {
     display: flex;
     flex-flow: row nowrap;
     align-items: flex-start;
+    justify-content: space-between;
     gap: 5dvh;
     padding: 5dvh 2.5dvh;
     padding-bottom: 2.5dvh;
@@ -145,4 +146,33 @@ footer ul {
 
 footer ul li {
     font-family: "Gowun Dodum", "Nunito", sans-serif;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 768px) {
+
+    header nav ul {
+        flex-flow: row wrap;
+        justify-content: space-between;
+    }
+    header nav ul li {
+        max-width: none;
+    }
+
+    header nav ul li a {
+        white-space: nowrap;
+        font-size: 5vmin;
+    }
+    #overview .overview-content {
+        grid-template-columns: 1fr;
+    }
+
+    p, li {
+        font-size: 4.5vmin;
+    }
+
+    footer {
+        flex-flow: column nowrap;
+        gap: 2.5dvh;
+    }
 }

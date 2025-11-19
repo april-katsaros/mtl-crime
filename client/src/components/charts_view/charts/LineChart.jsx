@@ -41,7 +41,7 @@ export default function LineChart({ operation, groupByField}) {
   const options = getChartOptions(operation, groupByField);
 
   return(
-    <section>
+    <section className="chart">
       <h3>Crime {operation} by {groupByField}</h3>
       <Line data={chartData} options={options} />;
     </section>

@@ -11,7 +11,7 @@ function DisplaySelector({setDisplay, setDisplayLocation}) {
     <div className="displaySelector">
       <fieldset>
         <legend>Display</legend>
-        <div>
+        <div className="label-align">
           <input
             onChange={e => handleDisplayChange(e)}
             type="radio"
@@ -21,7 +21,7 @@ function DisplaySelector({setDisplay, setDisplayLocation}) {
           />
           <label htmlFor="markers">Markers</label>
         </div>
-        <div>
+        <div className="label-align">
           <input
             onChange={e => handleDisplayChange(e)}
             type="radio"
@@ -32,7 +32,7 @@ function DisplaySelector({setDisplay, setDisplayLocation}) {
           <label htmlFor="heat-map">Heat Map</label>
         </div>
         <br />
-        <div>
+        <div className="label-align">
           <input
             onChange={e => setDisplayLocation(e.target.checked)}
             type="checkbox"

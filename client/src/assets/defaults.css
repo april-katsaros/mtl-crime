@@ -20,10 +20,12 @@ h5, h6 {
     font-family: "Lexend Exa", sans-serif;
     font-weight: bolder;
     color: var(--dark-brown);
+    margin: 0.625vmin 0;
 }
 
 p {
     max-width: 75ch;
+    margin: 0.625vmin 0;
 }
 
 p, ul, ol, li {

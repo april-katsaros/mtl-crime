@@ -50,7 +50,7 @@ export default function PolarAreaChart({ operation, groupByField}) {
   if (!data.length) return <p>Loading chart...</p>;
 
   return (
-    <section>
+    <section className="chart">
       <h3>Crime {operation} by {groupByField}</h3>
       <PaginationControls
         showPerBatch={showPerBatch}

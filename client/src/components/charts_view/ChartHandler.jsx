@@ -4,7 +4,7 @@ import LineChart from './charts/LineChart.jsx';
 import PolarAreaChart from './charts/PolarAreaChart.jsx';
 import { fetchMax } from '../utils/utils.mjs';
 
-export default function ChartHandler({operation, groupByField, isVisible}) {
+export default function   ChartHandler({operation, groupByField, isVisible}) {
   const [total, setTotal] = useState(null);
   useEffect(() => {
     if (!isVisible) return;

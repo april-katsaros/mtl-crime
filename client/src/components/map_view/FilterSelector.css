@@ -51,3 +51,22 @@
 .filterSelector label {
     font-size: 1.85vmin;
 }
+
+@media screen and (max-width: 768px) {
+    .filterSelector fieldset > div {
+        grid-template-columns: 1fr;
+        gap: 5vmin;
+    }
+
+    .filterSelector legend {
+        font-size: 5vmin;
+    }
+    .filterSelector label {
+        font-size: 4.5vmin;
+    }
+    .filterSelector input {
+        height: 5vmin;
+        aspect-ratio: 1;
+    }
+    
+}

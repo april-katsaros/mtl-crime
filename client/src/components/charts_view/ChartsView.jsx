@@ -35,15 +35,9 @@ export default function ChartsView({id}) {
     // once body finishes resizing e.g.
     // all components are rendered
     // then IntersectionObserver can fire with more accuracy
-    // although sometimes all fetches may happen without
+    // although sometimes some fetches may happen without
     // being explicitly triggered
     // it often depends on scroll position on reload
-
-    // I tested this on a Brave browser
-    // it works most of the time
-    // Edge works a bit worse than Brave
-    // Chrome works the worst, it fetches all data at once
-    // TODO: test for firefox
     const resizeObserver = new ResizeObserver(() => {
       requestAnimationFrame(() => {
         chartRefs.current.forEach(ref => ref && observer.observe(ref));
