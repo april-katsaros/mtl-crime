@@ -1,3 +1,5 @@
+@import url("./assets/defaults.css");
+
 * {
     box-sizing: border-box;
 }
@@ -22,6 +24,8 @@ body {
 }
 
 header {
+    background-color: var(--dark-orange);
+
     padding: 2.5dvh;
     width: 100%;
     display: flex;
@@ -32,7 +36,6 @@ header {
 
     position: sticky;
     top: 0;
-    background-color: white;
     /* because .leaflet-pane is set to 400
     and .leaflet-top is a 1000 */
     z-index: 9999 !important;
@@ -55,7 +58,7 @@ header nav ul {
     list-style: none;
     display: flex;
     flex-flow: row nowrap;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     gap: 2.5dvh;
 }
@@ -69,22 +72,55 @@ header nav ul li {
     align-items: center;
 }
 
-header nav ul li:hover {
-    background-color: lightgray;
-}
-
 header nav ul li a {
     flex: 1;
     padding: 1.125dvh;
+    text-decoration: none;
+    background-color: var(--dark-orange);
+    box-shadow: 3px 3px 4px 2px var(--dark-brown);
+    border: 2px solid var(--dark-brown);
+    color: var(--dark-brown);
+    border-radius: 1.25vmin;
+    font-size: 2.25vmin;
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    transition-duration: 150ms;
+    transition-timing-function: ease-in-out;
+}
+
+header nav ul li a:hover {
+    box-shadow: 1px 1px 4px 2px var(--dark-brown);
+}
+
+header nav ul li a:active {
+    background-color: var(--salmon);
+    box-shadow: 0px 0px 4px 2px var(--dark-brown);
 }
 
 #content {
     height: 100%;
     width: 100%;
+}
+
+#overview .overview-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 5vmin;
+    row-gap: 2.5vmin;
+    align-items: baseline;
+
+}
+
+section {
+    scroll-margin-top: 25dvh;
+    padding: 2.5vmin 5vmin;
+}
+
+p, li {
+    font-size: 2.15vmin;
 }
 
 footer {
@@ -95,10 +131,18 @@ footer {
     padding: 5dvh 2.5dvh;
     padding-bottom: 2.5dvh;
     width: 100%;
-    background-color: white;
+    background-color: var(--dark-brown);
+}
+
+footer * {
+    color: var(--light-pink);
 }
 
 footer ul {
     list-style: none;
     padding: 0;
+}
+
+footer ul li {
+    font-family: "Gowun Dodum", "Nunito", sans-serif;
 }

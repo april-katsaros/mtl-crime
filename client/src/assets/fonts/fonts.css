@@ -1,0 +1,20 @@
+@font-face {
+    font-family: "Gowun Dodum";
+    src: url("./GowunDodum-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./Nunito-Regular.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Lexend Exa";
+    src: url("./LexendExa-Regular.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
