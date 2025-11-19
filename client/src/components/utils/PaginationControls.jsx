@@ -1,3 +1,5 @@
+import './PaginationControls.css';
+
 export default function PaginationControls({
   showPerBatch,
   offset,
@@ -13,35 +15,57 @@ export default function PaginationControls({
   const offsetAtMax = offset + limit >= max;
 
   if (offsetAt0 && offsetAtMax) {
-    return <p>Showing all results</p>;
-  } else {
     return (
       <div>
-        <button
-          onClick={() => setOffset(Math.max(0, offset - showPerBatch))}
-          disabled={offsetAt0}
-        >
-          Previous Batch
-        </button>
-        <button
-          onClick={() => setOffset(Math.min(max - limit, offset + showPerBatch))}
-          disabled={offsetAtMax}
-        >
-          Next Batch
-        </button>
-        {displayComparison && 
+        <p>Showing all results</p>
+        {displayComparison &&
+          <ComparisonControls
+            id={id}
+            setComparisonMode={setComparisonMode}
+            comparisonMode={comparisonMode}
+          />
+        }
+      </div>);
+  } else {
+    return (
+      <div className="pagination">
         <div>
-          <label htmlFor={`${id}ComparisonMode`}>
-            <span>Comparison Mode</span>
-            <input 
-              type="checkbox" 
-              name={`${id}ComparisonMode`} 
-              id={`${id}ComparisonMode`} 
-              checked={comparisonMode}
-              onChange={() => setComparisonMode(!comparisonMode)}/>
-          </label>
-        </div>}
+          <button
+            onClick={() => setOffset(Math.max(0, offset - showPerBatch))}
+            disabled={offsetAt0}
+          >
+            Previous Batch
+          </button>
+          <button
+            onClick={() => setOffset(Math.min(max - limit, offset + showPerBatch))}
+            disabled={offsetAtMax}
+          >
+            Next Batch
+          </button>
+        </div>
+        {displayComparison && 
+        <ComparisonControls
+          id={id}
+          setComparisonMode={setComparisonMode}
+          comparisonMode={comparisonMode}
+        />}
       </div>
     );
   }
+}
+
+function ComparisonControls({id, setComparisonMode, comparisonMode}) {
+  return (
+    <div>
+      <label htmlFor={`${id}ComparisonMode`}>
+        <span>Comparison Mode</span>
+        <input 
+          type="checkbox" 
+          name={`${id}ComparisonMode`} 
+          id={`${id}ComparisonMode`} 
+          checked={comparisonMode}
+          onChange={() => setComparisonMode(!comparisonMode)}/>
+      </label>
+    </div>
+  );
 }
