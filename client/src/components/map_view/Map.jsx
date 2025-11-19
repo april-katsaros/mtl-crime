@@ -4,34 +4,25 @@ import 'leaflet/dist/leaflet.css';
 import CrimeMarkers from './CrimeMarkers';
 import PaginationControls from '../utils/PaginationControls';
 
-function Map({display, displayLocation, filters}) {
+function Map({displayLocation, filter, points, setPoints}) {
   const showPerBatch = 250;
   const [limit] = useState(showPerBatch);
   const [offset, setOffset] = useState(0);
   // TODO: unhardcode max
   // FIXME: Get total from db instead
   const max = 10000;
-  const [points, setPoints] = useState([]);
   
   const attribution = '&copy; ' +
   '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   useEffect(() => {
-    fetchPoints(setPoints, filters, limit, offset);
-  }, [filters, limit, offset]);
+    fetchPoints(setPoints, limit, offset);
+  }, [limit, offset]);
 
-  async function fetchPoints(setPoints, filters, limit = 250, offset = 0) {
+  async function fetchPoints(setPoints, limit = 250, offset = 0) {
     try {
       const rawQueryParams = { limit, offset };
-      if (filters.length !== 0) {
-        for (const val of filters) {
-          if (!rawQueryParams[Object.keys(val)[0]]) {
-            rawQueryParams[Object.keys(val)[0]] = [];
-          }
-          rawQueryParams[Object.keys(val)[0]].push(encodeURI(Object.values(val)[0]));
-        }
-      }
       const queryParams = new URLSearchParams(rawQueryParams);
       console.log(`/api/v1/crimes?${queryParams}`);
       const pointsResponse = await fetch(`/api/v1/crimes?${queryParams}`);
@@ -43,7 +34,6 @@ function Map({display, displayLocation, filters}) {
         const newPoints = pointsJson.crimes || [];
         return JSON.stringify(prev) !== JSON.stringify(newPoints) ? newPoints : prev;
       });
-      console.log(pointsJson.crimes);
     } catch (error) {
       console.error(error.message);
     }
@@ -52,25 +42,26 @@ function Map({display, displayLocation, filters}) {
   // TODO: filter points using filters prop
   return (
     <>
-      <PaginationControls 
-        showPerBatch={showPerBatch} 
-        offset={offset} 
-        setOffset={setOffset} 
-        limit={limit} 
-        max={max}
-      />
+      {filter ?
+        <PaginationControls 
+          showPerBatch={showPerBatch} 
+          offset={offset} 
+          setOffset={setOffset} 
+          limit={limit} 
+          max={max}
+        />
+        : <p>Showing all results</p>}
       <RenderMap
         attribution={attribution}
         tileUrl={tileUrl}
         points={points}
-        display={display}
         displayLocation={displayLocation}
       />
     </>
   );
 }
 
-function RenderMap({attribution, tileUrl, points, display, displayLocation}) {
+function RenderMap({attribution, tileUrl, points, displayLocation}) {
   return <div className="map-container">
     {points.length > 0 ?
       <MapContainer
@@ -90,12 +81,10 @@ function RenderMap({attribution, tileUrl, points, display, displayLocation}) {
           attribution={attribution}
           url={tileUrl}
         />
-        {display === 'markers' ?
-          <CrimeMarkers 
-            points={points}
-            displayLocation={displayLocation}
-          />
-          : null}
+        <CrimeMarkers 
+          points={points}
+          displayLocation={displayLocation}
+        />
       </MapContainer>
       : null}
   </div>;

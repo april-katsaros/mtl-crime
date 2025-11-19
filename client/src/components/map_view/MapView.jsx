@@ -5,28 +5,44 @@ import FilterSelector from './FilterSelector.jsx';
 import Map from './Map.jsx';
 
 function MapView({id}) {
-  const [display, setDisplay] = useState('');
   const [displayLocation, setDisplayLocation] = useState(false);
-  const [filters, setFilters] = useState([]);
-  console.log(filters);
-  function handleFilterChange(event) {
-    if (event.target.checked) {
-      setFilters([...filters, { [event.target.name] : event.target.value}]);
-    } else {
-      // filters out values that match the event.target value
-      setFilters(filters.filter(item => item[event.target.name] !== event.target.value));
+  const [filter, setFilter] = useState('');
+  const [points, setPoints] = useState([]);
+
+  function handleFilterChange(e) {
+    if (e) {
+      setFilter(e.value);
+      fetchPoints(setPoints, e.value);
+    }
+    setFilter(e.value);
+  }
+
+  async function fetchPoints(setPoints, filter) {
+    try {
+      const pointsResponse = await fetch(`/api/v1/crimes/neighbourhood/${encodeURI(filter)}`);
+      if (!pointsResponse.ok) {
+        throw new Error('Error: ', pointsResponse.status);
+      }
+      const pointsJson = await pointsResponse.json();
+      setPoints(prev => {
+        const newPoints = pointsJson.crimes || [];
+        return JSON.stringify(prev) !== JSON.stringify(newPoints) ? newPoints : prev;
+      });
+    } catch (error) {
+      console.error(error.message);
     }
   }
+
   return (
     <section className="mapView" id={id}>
       <h2>Crimes in a map</h2>
       <MapViewDescription />
       <div className="mapFlex">
         <main>
-          <Map display={display} displayLocation={displayLocation} filters={filters}/>
+          <Map displayLocation={displayLocation} filter={filter} points={points} setPoints={setPoints}/>
         </main>
         <aside>
-          <DisplaySelector setDisplay={setDisplay} setDisplayLocation={setDisplayLocation} />
+          <DisplaySelector setDisplayLocation={setDisplayLocation} />
           <FilterSelector handleFilterChange={handleFilterChange} />
         </aside>
       </div>

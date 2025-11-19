@@ -359,7 +359,6 @@ crimeInfoRouter.get('/:id', checkCache, async (req, res, next) => {
 crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
   const SEPARATOR = ';';
   const ALLOWED_FIELDS = ['_id', 'city', 'neighbourhood', 'latitude', 'longitude'];
-  // const ALLOWED_MATCH_FIELDS = ['category', 'year', 'city', 'neighbourhood'];
   try {
     const sortParams = parseQueryParams(req.query.sort);
     let fieldsToSort = [];
@@ -373,34 +372,14 @@ crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
 
     fieldsToSort = fieldsToSort.filter(param => ALLOWED_FIELDS.includes(param.field));
 
-    const { category, year, city, neighbourhood } = req.query;
-
-    const fieldsToMatch = [];
-    if (category) fieldsToMatch.push({category: [decodeURI(category)]});
-    if (year) fieldsToMatch.push({year: [parseInt(decodeURI(year))]});
-    if (city) fieldsToMatch.push({city: [decodeURI(city)]});
-    if (neighbourhood) fieldsToMatch.push({neighbourhood: [decodeURI(neighbourhood)]});
-
-
-    console.log(fieldsToMatch);
-
     const limit = req.query.limit ? parseInt(req.query.limit, 10) : 250;
     const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
 
-    // if (fieldsToMatch.length > 0) {
-    //   crimes = await db.findMany(
-    //     fieldsToMatch,
-    //     ['_id', 'category', 'date', 'year', 'city', 'neighbourhood', 'postal_code', 'latitude', 'longitude'], true, 
-    //     fieldsToSort, 
-    //     limit, offset
-    //   );
-    // } 
     const crimes = await db.selectMany(
       ['_id', 'category', 'date', 'year', 'city', 'neighbourhood', 'postal_code', 'latitude', 'longitude'], true, 
       fieldsToSort, 
       limit, offset
     );
-
 
     const response = {
       total: crimes.total,
