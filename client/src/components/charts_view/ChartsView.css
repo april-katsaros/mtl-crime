@@ -22,9 +22,10 @@ section main.chartContainer {
     width: 100%;
     max-width: 45vmax;
     min-height: 15vmax;
-    max-height: 25vmax;
+    max-height: 35vmax;
     display: flex;
     flex-flow: column nowrap;
+    justify-content: space-between;
 }
 
 .chartContainer canvas {

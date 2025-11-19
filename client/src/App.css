@@ -114,7 +114,8 @@ header nav ul li a:active {
 
 }
 
-section {
+#content > section {
+    margin-bottom: 2.5vmin;
     scroll-margin-top: 25dvh;
     padding: 2.5vmin 5vmin;
 }
