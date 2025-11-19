@@ -5,7 +5,7 @@ import markerImage from '../../assets/marker-icon.svg';
 const customIcon = new Icon({
   iconUrl: markerImage,
   iconSize: [20, 20],
-  iconAnchor: [22, 30]
+  iconAnchor: [15, 15]
 });
 
 function CrimeMarkers({points, displayLocation}) {
