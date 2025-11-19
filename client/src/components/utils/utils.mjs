@@ -1,7 +1,7 @@
 import { toTitleCase } from '../../../../server/utils/validator.js';
 
-const minHue = 120;
-const maxHue = 240;
+const minHue = 155;
+const maxHue = 255;
 const hueRange = maxHue - minHue;
 const step = 25;
 const hueSteps = hueRange / step;
@@ -202,7 +202,8 @@ async function fetchAllValuesForField(field) {
   }
 }
 
-export const color = () => `hsl(${Math.floor(Math.random() * (240 - 120) + 120)}, 70%, 60%)`;
+/* eslint-disable-next-line @stylistic/max-len */
+export const color = () => `hsl(${Math.floor(Math.random() * (maxHue - minHue) + minHue)}, 70%, 60%)`;
 export const colors = (arr) => arr.map(
-  () => `hsl(${Math.floor(Math.random() * (300 - 90) + 90)}, 70%, 60%)`);
+  () => `hsl(${Math.floor(Math.random() * (maxHue - minHue) + minHue)}, 70%, 60%)`);
 export const darkerColors = (arr) => arr.map((color) => color.replace('60%', '40%'));
