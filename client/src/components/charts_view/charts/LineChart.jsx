@@ -42,7 +42,7 @@ export default function LineChart({ operation, groupByField}) {
 
   return(
     <section className="chart">
-      <h3>Crime {operation} by {groupByField}</h3>
+      <h3>Crime {operation} by {groupByField.replace('_', ' ')}</h3>
       <Line data={chartData} options={options} />;
     </section>
   ); 
