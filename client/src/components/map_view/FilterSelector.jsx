@@ -1,4 +1,5 @@
 import { useEffect, useState} from 'react';
+import './FilterSelector.css';
 
 function FilterSelector({handleFilterChange}) {
   const [categories, setCategories] = useState([]);
@@ -42,10 +43,10 @@ function FilterSelector({handleFilterChange}) {
 
 
   return (
-    <div>
+    <div className="filterSelector">
       <fieldset>
         <legend>Filter</legend>
-        <div style={{float: 'left'}}>
+        <div>
           <FilterOptions
             type="checkbox"
             optionsType="Crime"
@@ -57,7 +58,7 @@ function FilterSelector({handleFilterChange}) {
             optionsList={cities}
             handleFilterChange={handleFilterChange}/>
         </div>
-        <div style={{float: 'right'}}>
+        <div>
           <FilterOptions
             type="checkbox"
             optionsType="Year"
@@ -91,7 +92,7 @@ function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
   });
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column'}}>
+    <div className="filterOptions">
       <h4>{optionsType}</h4>
       {type === 'option' ?
         <>
@@ -103,7 +104,7 @@ function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
             {options}
           </datalist>
         </>
-        : <div style={{overflow: 'scroll', height: '75px', padding: '0.5rem', margin: '0.5rem'}}>
+        : <div>
           {options}
         </div>
       }
@@ -113,7 +114,7 @@ function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
 
 function FilterOption({type, id, value, label, handleFilterChange}) {
   return (
-    <>
+    <div className="options">
       {type === 'option' ?
         <option
           id={id}
@@ -121,7 +122,7 @@ function FilterOption({type, id, value, label, handleFilterChange}) {
         >
           {label}
         </option>
-        : <div style={{display: 'flex', flexDirection: 'row'}}>
+        : <div>
           <input
             type={type}
             id={id}
@@ -131,7 +132,7 @@ function FilterOption({type, id, value, label, handleFilterChange}) {
           <label htmlFor={id}>{label}</label>
         </div>
       }
-    </>
+    </div>
       
   );
 }

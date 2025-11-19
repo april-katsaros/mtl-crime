@@ -1,3 +1,5 @@
+import './DisplaySelector.css';
+
 function DisplaySelector({setDisplay, setDisplayLocation}) {
   function handleDisplayChange(e) {
     if (e.target.checked) {
@@ -6,7 +8,7 @@ function DisplaySelector({setDisplay, setDisplayLocation}) {
   }
 
   return (
-    <div>
+    <div className="displaySelector">
       <fieldset>
         <legend>Display</legend>
         <div>

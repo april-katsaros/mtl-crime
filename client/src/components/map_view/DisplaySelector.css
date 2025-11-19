@@ -1,0 +1,21 @@
+@import url("../../assets/defaults.css");
+
+.displaySelector legend {
+    font-size: 2vmin;
+    font-weight: bold;
+    letter-spacing: 0.25ch;
+}
+
+.displaySelector fieldset {
+    border-color: var(--dark-brown);
+    border-radius: 1.25vmin;
+    border-width: 1px;
+}
+
+.displaySelector input {
+    accent-color: var(--pastel-blue);
+}
+
+.displaySelector label {
+    font-size: 1.85vmin;
+}

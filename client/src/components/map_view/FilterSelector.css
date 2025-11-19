@@ -1,0 +1,53 @@
+@import url("../../assets/defaults.css");
+
+.filterSelector {
+    overflow-y: auto;
+}
+
+
+.filterSelector legend {
+    font-size: 2vmin;
+    font-weight: bold;
+    letter-spacing: 0.25ch;
+}
+
+.filterSelector fieldset {
+    border-color: var(--dark-brown);
+    border-radius: 1.25vmin;
+    border-width: 1px;
+    padding: 1.25vmin;
+}
+
+.filterSelector fieldset > div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5vmin;
+    place-items: stretch;
+}
+
+.filterSelector h4 {
+    padding: 0.3125vmin 0 0.625vmin 0;
+    /* padding-top: 0.3215vmin; */
+    margin: 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: var(--light-pink);
+}
+
+.filterOptions {
+    max-height: 22.5dvh;
+    overflow-y: auto;
+}
+
+.options {
+    display: flex;
+}
+
+.filterSelector input {
+    accent-color: var(--pastel-blue);
+}
+
+.filterSelector label {
+    font-size: 1.85vmin;
+}
