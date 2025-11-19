@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import ChartHandler from './ChartHandler.jsx';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+// import ChartHandler from './ChartHandler.jsx';
 import './ChartsView.css';
+
+const LazyChartHandler = lazy(() => import('./ChartHandler.jsx'));
 export default function ChartsView({id}) {
   const operation = 'count';
   const fields = ['year', 'city', 'neighbourhood', 'postal_code', 'category'];
@@ -59,18 +61,20 @@ export default function ChartsView({id}) {
       <p><em>Disclaimer: Chart Scales change dynamically</em></p>
       <h2>Crime in charts</h2>
       <main className="chartContainer">
-        {charts.map((chart, index) => 
-          <div
-            key={chart.key}
-            ref={el => chartRefs.current[index] = el}
-          >
-            <ChartHandler
-              operation={chart.operation}
-              groupByField={chart.groupByField}
-              isVisible={chartStatuses[index]}
-            />
-          </div>
-        )}
+        <Suspense fallback={<div>Loading Chart Handler...</div>}>
+          {charts.map((chart, index) => 
+            <div
+              key={chart.key}
+              ref={el => chartRefs.current[index] = el}
+            >
+              <LazyChartHandler
+                operation={chart.operation}
+                groupByField={chart.groupByField}
+                isVisible={chartStatuses[index]}
+              />
+            </div>
+          )}
+        </Suspense>
       </main>
     </section>
   );

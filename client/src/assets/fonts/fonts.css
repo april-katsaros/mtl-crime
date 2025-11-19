@@ -3,6 +3,7 @@
     src: url("./GowunDodum-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -10,6 +11,7 @@
     src: url("./Nunito-Regular.ttf");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -17,4 +19,5 @@
     src: url("./LexendExa-Regular.ttf");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
