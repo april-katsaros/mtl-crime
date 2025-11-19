@@ -8,32 +8,41 @@ const hueSteps = hueRange / step;
 
 const colorArray = [];
 for (let index = 0; index < hueSteps; index++) {
-  const hue = minHue + (step * index);
+  const hue = minHue + step * index;
   colorArray.push(`hsl(${hue}, 70%, 60%)`);
 }
 
 export function getChartOptions(operation, groupByField) {
-    const isSmallScreen = window.innerWidth < 768;
+  const isSmallScreen = window.innerWidth < 768;
 
-    return {
-        responsive: true,
-        maintainAspectRatio: !isSmallScreen,
-        aspectRatio: isSmallScreen ? 1 : 2,
-        plugins: {
-            title: {
-                display: true,
-                text: `Crime ${operation} by ${groupByField}`
-            },
-            font: {
-                size: 16
-            }
-        },
-         scales: {
-            y: {
-                beginAtZero: true
+  return {
+    responsive: true,
+    maintainAspectRatio: !isSmallScreen,
+    aspectRatio: isSmallScreen ? 1 : 2,
+    plugins: {
+      title: {
+        display: true,
+        text: `Crime ${operation} by ${groupByField}`,
+        color: '#120501'
+      },
+      font: {
+        size: 16
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        tick: {
+          color: '#120501'
+        }
+      },
+      x: {
+        ticks: {
+          color: '#120501'
+        }
       }
     }
-    }
+  };
 }
 
 export function getChartData(operation, groupByField, data) {
@@ -96,7 +105,7 @@ export async function fetchMax(operation, groupByField, setMax) {
   fetch(`/api/v1/crimes/stats?${queryParams}`)
     .then(res => res.json())
     .then(json => {
-      setMax(prev => (prev !== json.total ? json.total : prev));
+      setMax(prev => prev !== json.total ? json.total : prev);
     })
     .catch(console.error);
 }
@@ -110,22 +119,28 @@ export async function fetchStats(
 ) {
   const rawQueryParams = { operation, groupByField, limit, offset };
   const queryParams = new URLSearchParams(rawQueryParams);
-    try {
-      const res = await fetch(`/api/v1/crimes/stats?${queryParams.toString()}`);
-      const json = await res.json();
-      const stats = json.stats || [];
+  try {
+    const res = await fetch(`/api/v1/crimes/stats?${queryParams.toString()}`);
+    const json = await res.json();
+    const stats = json.stats || [];
 
-      setData(prev =>
-        JSON.stringify(prev) !== JSON.stringify(stats) ? stats : prev
-      );
-    } catch (err) {
-      console.error(err);
-    }  
+    setData(prev =>
+      JSON.stringify(prev) !== JSON.stringify(stats) ? stats : prev
+    );
+  } catch (err) {
+    console.error(err);
+  }  
 }
 
-export async function fetchComparisonStats(operation, groupByField, comparator, setData, limit = 250, offset = 0) {
+export async function fetchComparisonStats(
+  operation, 
+  groupByField, 
+  comparator, 
+  setData, 
+  limit = 250, 
+  offset = 0) {
   try {
-    let values = await fetchAllValuesForField(comparator.trim());
+    const values = await fetchAllValuesForField(comparator.trim());
     if (!values || values.length === 0) {
       setData([]);
       return;
@@ -158,7 +173,7 @@ export async function fetchComparisonStats(operation, groupByField, comparator, 
 }
 
 async function fetchAllValuesForField(field) {
-  const rawQueryParams = { groupByField: field, operation: "count"};
+  const rawQueryParams = { groupByField: field, operation: 'count'};
   const queryParams = new URLSearchParams(rawQueryParams);
   const values = [];
 
@@ -171,8 +186,10 @@ async function fetchAllValuesForField(field) {
     let offset = json.limit;
 
     while (offset < json.total) {
-      queryParams.set("offset", offset);
+      queryParams.set('offset', offset);
+      /* eslint-disable-next-line no-await-in-loop */
       res = await fetch(`/api/v1/crimes/stats?${queryParams.toString()}`);
+      /* eslint-disable-next-line no-await-in-loop */
       json = await res.json();
 
       json.stats.forEach(s => values.push(s._id));
@@ -188,5 +205,6 @@ async function fetchAllValuesForField(field) {
 }
 
 export const color = () => `hsl(${Math.floor(Math.random() * (240 - 120) + 120)}, 70%, 60%)`;
-export const colors = (arr) => arr.map(() => `hsl(${Math.floor(Math.random() * (300 - 90) + 90)}, 70%, 60%)`);
+export const colors = (arr) => arr.map(
+  () => `hsl(${Math.floor(Math.random() * (300 - 90) + 90)}, 70%, 60%)`);
 export const darkerColors = (arr) => arr.map((color) => color.replace('60%', '40%'));
