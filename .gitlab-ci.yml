@@ -54,7 +54,7 @@ build-frontend:
   script:
     - cd client && npm run build
     - cd ../ && npx bundlesize2
-  only:
+  rules:
     refs:
       - main
       - master
