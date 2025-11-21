@@ -81,14 +81,7 @@ build-app-archive:
   before_script:
     - cd server && npm ci --omit dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE \
-        server/bin/ \
-        server/db/ \
-        server/node_modules/ \
-        server/routers/ \
-        server/utils/ \
-        server/server.mjs \
-        client/dist/
+    - tar -zcvf $RELEASE_FILE server/bin/ server/db/ server/node_modules/ server/routers/ server/utils/ server/server.mjs client/dist/
   artifacts:
     expire_in: 1 day
     when: on_success
