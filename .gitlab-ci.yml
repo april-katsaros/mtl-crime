@@ -55,10 +55,9 @@ build-frontend:
     - cd client && npm run build
     - cd ../ && npx bundlesize2
   rules:
-    refs:
-      - main
-      - master
-      - staging
+  - if: '$CI_COMMIT_BRANCH == "main"'
+  - if: '$CI_COMMIT_BRANCH == "master"'
+  - if: '$CI_COMMIT_BRANCH == "staging"'
   artifacts:
     expire_in: 1 days
     when: on_success
