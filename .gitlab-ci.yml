@@ -18,6 +18,7 @@ stages:
   - build
   - test
   - deploy
+  - release
 
 # default section is like putting a copy of these lines in every job  
 default:
@@ -54,7 +55,7 @@ build-frontend:
   script:
     - cd client && npm run build
     - cd ../ && npx bundlesize2
-  rules:
+  rules:  
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_BRANCH == 'staging'
   artifacts:
@@ -67,3 +68,29 @@ test:
   stage: test
   script:
     - npm run test
+
+build-app-archive:
+  stage: release
+  variables:
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+  dependencies:
+    - build-frontend
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  before_script:
+    - cd server && npm ci --omit dev && cd ..
+  script:
+    - tar -zcvf $RELEASE_FILE \
+        server/bin/ \
+        server/db/ \
+        server/node_modules/ \
+        server/routers/ \
+        server/utils/ \
+        server/server.mjs \
+        client/dist/
+  artifacts:
+    expire_in: 1 day
+    when: on_success
+    paths:
+      - $RELEASE_FILE
