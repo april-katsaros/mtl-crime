@@ -21,6 +21,7 @@ class DB {
       this.mongoClient = null;
       this.db = null;
       this.collection = null;
+      this.dbName = '';
     }
     return instance;
   }
@@ -38,6 +39,8 @@ class DB {
         deprecationErrors: true,
       },
     });
+
+    instance.dbName = dbName.trim();
 
     // connect mongoClient to database
     await instance.mongoClient.connect();
@@ -58,7 +61,8 @@ class DB {
     this.collection = null;
     /* eslint-disable-next-line no-console */
     console.log(
-      `Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`
+      /* eslint-disable-next-line max-len */
+      `Successfully disconnected client ${instance.mongoClient} from MongoDB database ${instance.dbName}!`
     );
   }
 
