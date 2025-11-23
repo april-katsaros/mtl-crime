@@ -40,6 +40,7 @@ function FilterSelector({handleFilterChange}) {
     <div>
       <Select
         options={neighbourhoods}
+        isClearable={true}
         onChange={e => handleFilterChange(e)}
       />
     </div>
