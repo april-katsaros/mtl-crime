@@ -140,7 +140,7 @@ class DB {
     const projection = this.getProjection(projectionFields, areFieldsIncluded);
     const sort = this.buildSort(fieldsToSort);
 
-    const totalCount = 10;
+    const totalCount = await instance.collection.countDocuments(condition);
     const result = await instance.collection.
       find(condition).
       sort(sort).
