@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 /* eslint-disable @stylistic/max-len */
 import { useState } from 'react';
+=======
+import { use, useState } from 'react';
+>>>>>>> e5d2b6d (remove buttons when filtering)
 import DisplaySelector from './DisplaySelector.jsx';
 import FilterSelector from './FilterSelector.jsx';
 import Map from './Map.jsx';
@@ -14,7 +18,11 @@ function MapView({id}) {
       setFilter(e.value);
       fetchPoints(setPoints, e.value);
     }
+<<<<<<< HEAD
     setFilter(e.value);
+=======
+    setFilter(e);
+>>>>>>> e5d2b6d (remove buttons when filtering)
   }
 
   async function fetchPoints(setPoints, filter) {

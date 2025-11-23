@@ -24,7 +24,6 @@ function Map({displayLocation, filter, points, setPoints}) {
     try {
       const rawQueryParams = { limit, offset };
       const queryParams = new URLSearchParams(rawQueryParams);
-      console.log(`/api/v1/crimes?${queryParams}`);
       const pointsResponse = await fetch(`/api/v1/crimes?${queryParams}`);
       if (!pointsResponse.ok) {
         throw new Error('Error: ', pointsResponse.status);
@@ -42,7 +41,7 @@ function Map({displayLocation, filter, points, setPoints}) {
   // TODO: filter points using filters prop
   return (
     <>
-      {filter ?
+      {!filter ?
         <PaginationControls 
           showPerBatch={showPerBatch} 
           offset={offset} 
