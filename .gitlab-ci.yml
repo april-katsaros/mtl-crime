@@ -54,7 +54,7 @@ build-frontend:
   stage: build
   script:
     - cd client && npm run build
-    - cd ../ && npx bundlesize2
+    - npx bundlesize2
   rules:  
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_BRANCH == 'staging'
