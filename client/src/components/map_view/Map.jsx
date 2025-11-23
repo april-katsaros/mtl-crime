@@ -64,16 +64,15 @@ function RenderMap({attribution, tileUrl, points, displayLocation}) {
   return <div className="map-container">
     {points.length > 0 ?
       <MapContainer
-        center={[45.5, -73.5]}
-        zoom={12}
+        center={[45.55, -73.7]}
+        zoom={11}
         zoomControl={true}
         updateWhenZooming={false}
         updateWhenIdle={true}
         preferCanvas={true}
         minZoom={10}
         maxZoom={16}
-        // TODO: fix map bounds
-        maxBounds={[[45.2, -74.2], [45.9, -73.0]]}
+        maxBounds={[[45.25, -73.4], [45.85, -74.0]]}
         maxBoundsViscosity={1}
       >
         <TileLayer

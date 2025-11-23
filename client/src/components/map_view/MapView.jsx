@@ -38,7 +38,11 @@ function MapView({id}) {
       <MapViewDescription />
       <div className="mapFlex">
         <main>
-          <Map displayLocation={displayLocation} filter={filter} points={points} setPoints={setPoints}/>
+          <Map
+            displayLocation={displayLocation}
+            filter={filter}
+            points={points}
+            setPoints={setPoints}/>
         </main>
         <aside>
           <DisplaySelector setDisplayLocation={setDisplayLocation} />
@@ -53,19 +57,23 @@ function MapViewDescription() {
   return (
     <div id="map-view">
       <p>
-        The Map View provides an interactive visualization of Montreal&apos;s crime data from 2020 to 2021. Users can explore different neighbourhoods, postal codes, and cities to see where crimes occurred and the types of incidents reported.
+        The Map View provides an interactive visualization of Montreal&apos;s crime data from
+        2020 to 2021. Users can explore different neighbourhoods, postal codes, and cities 
+        to see where crimes occurred and the types of incidents reported.
       </p>
       <p>
         By using the map, you can:
       </p>
       <ul>
         <li>Identify areas with higher or lower crime rates</li>
-        <li>Filter by crime type, year, or location</li>
-        <li>Compare patterns across different neighbourhoods</li>
+        <li>Filter by the neighbourhood you are seeking information for</li>
+        <li>See the number of crimes in a given neighbourhood</li>
         <li>Gain a spatial understanding of safety across the city</li>
       </ul>
       <p>
-        The Map View complements the charts and overview sections by giving a visual, location-based perspective on crime distribution, helping residents and visitors make informed decisions about safety.
+        The Map View complements the charts and overview sections by giving a visual, 
+        location-based perspective on crime distribution, helping residents and visitors make 
+        informed decisions about safety.
       </p>
     </div>
   );
