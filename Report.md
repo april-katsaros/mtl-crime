@@ -7,11 +7,13 @@
 width and height of viewport as reported in the console with `window.screen`) -->
 We gathered data about app performance through lighthouse reports. We generated reports on chrome, brave, edge, and firefox
 
-![Chrome Lighthouse Report](chrome_lighthouse.png)
+![Chrome Lighthouse Report](report_assets/chrome_lighthouse.png)
 
-![Brave Lighthouse Report](brave_lighthouse.png)
+![Brave Lighthouse Report](report_assets/brave_lighthouse.png)
 
-![Edge Lighthouse Report](edge_lighthouse.png)
+![Edge Lighthouse Report](report_assets/edge_lighthouse.png)
+
+![Firefox Lighthouse Report](report_assets/firefox_lighthouse.png)
 
 ## Baseline Performance
 
@@ -43,10 +45,64 @@ Link: [Client-side caching code](https://gitlab.com/dawson-cst-cohort-2026/520/s
 
 This change had a slight visual performance increase. After implementing it any queries that were done for the first time caused a minor pause, but anything following that was super quick, with no loading time.
 
+### Server side caching
+
+Lead: Nikita\
+Link: [Server-side Caching code](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamN-22-AprilNikita/520-project-katsaros-sheptukhin/-/merge_requests/42/diffs?commit_id=176d35ba59330506e3d9f8a5f3b6841a03717fca)
+
+- I implemented server side memory caching with node cache
+- I cache endpoints by parsed endpoint and params as keys
+- I cache the endpoint data for 12 hours to avoid excessive memory usage (in case of scaling)
+- I applied cache in the server, because the data does not change dynamically
+- I dont need to look it up at the database at every request
+- Response time dropped from 3 digit numbers to at most very low 2 digit numbers
+  - Observed in the Network tab in Dev Tools
+  - Observed in Catchpoint in Opportunities
+
+### Lazy loaded charts
+
+Lead: Nikita\
+Link: [Original Lazy Loaded charts with IntersectionObserver](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamN-22-AprilNikita/520-project-katsaros-sheptukhin/-/merge_requests/37/diffs#2689ee157e57ed0b189edad1dd151a34aaa54b28)\
+Link: [Reworked Lazy Loaded charts](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamN-22-AprilNikita/520-project-katsaros-sheptukhin/-/merge_requests/48/diffs#2689ee157e57ed0b189edad1dd151a34aaa54b28)\
+
+- I applied suspense and lazy loading to my ChartsView and ChartHandler, since they appear below the fold
+- I don't need them in the initial load
+- Each chart is rendered independently with IntersectionObserver
+  - Each chart performs two requests, so it would make sense to request only when the chart is about to be seen
+-  The excessive requests were observed in the Network Tab in Dev Tools
+
+
+
 ### <!-- Change n -->
 
 Lead: <!-- name of main contributor to this change -->
 Link: <!-- gitlab url to specific lines of code -->
+
+## Attempted Changes
+
+### Switching from fetch() to SWR
+
+Lead: Nikita
+
+- I attempted to switch to swr in my chart components which are 
+  - below the fold
+  - rendered conditionally
+- SWR imposes a hook architecture, e.g.
+  - Cannot lazy load a hook
+  - Forcing to load swr library even if **charts are not ready**
+- It does not make sense within my usage, because I rely on conditional rendering
+- For my use case, SWR drops the performance by increasing the load time
+
+
+### Fixing Network Dependency Tree Issue with Fetching Filter options
+
+Lead: Nikita
+
+- I attempted to optimize the querying of all available options for filters
+- I wrote a specific endpoint
+- I wrote a specific query
+- The execution time did not reduce
+- I observed this issue in the Lighthouse report under the `Avoid chaining critical requests` dropdown
 
 ## Conclusion
 
