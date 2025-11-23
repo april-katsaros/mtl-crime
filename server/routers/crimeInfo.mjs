@@ -397,4 +397,24 @@ crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
   }
 });
 
+crimeInfoRouter.get('/neighbourhood/:neighbourhood', checkCache, async (req, res, next) => {
+  try {
+    
+    const filterParam = decodeURI(req.params.neighbourhood);
+    const crimes = await db.findMany(
+      'neighbourhood', filterParam
+    );
+
+    const response = {
+      crimes: crimes.data
+    };
+    
+    cache.set(req.cacheKey, response);
+    res.json(response);
+
+  } catch (e) {
+    next(e);
+  }
+});
+
 export default crimeInfoRouter;

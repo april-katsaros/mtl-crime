@@ -1,7 +1,7 @@
 import { useEffect, useState, React} from 'react';
 import Select from 'react-select';
 
-function FilterSelector({setFilter}) {
+function FilterSelector({handleFilterChange}) {
   const [neighbourhoods, setNeighbourhoods] = useState([]);
   const endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
 
@@ -40,50 +40,9 @@ function FilterSelector({setFilter}) {
     <div>
       <Select
         options={neighbourhoods}
-        onChange={e => setFilter({'neighbourhood': e.value})}
+        onChange={e => handleFilterChange(e)}
       />
     </div>
   );
 }
-
-// function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
-//   function formatAttribute(attribute) {
-//     if (attribute.toString().toUpperCase() === attribute) return attribute;
-//     return attribute.toString().toLowerCase().replaceAll(' ', '-');
-//   }
-
-//   const options = optionsList.map(option => {
-//     return <FilterOption
-//       key={option.index}
-//       type={type}
-//       name={formatAttribute(optionsType)}
-//       id={formatAttribute(option)}
-//       value={option}
-//       label={option}
-//       handleFilterChange={handleFilterChange}
-//     />;
-//   });
-
-//   return (
-//     <div style={{overflow: 'scroll', height: '75px', padding: '0.5rem', margin: '0.5rem'}}>
-//       {options}
-//     </div>
-//   );
-// }
-
-// function FilterOption({type, name, id, value, label, handleFilterChange}) {
-//   return (
-//     <div style={{display: 'flex', flexDirection: 'row'}}>
-//       <input
-//         type={type}
-//         name={name}
-//         id={id}
-//         value={value}
-//         onChange={handleFilterChange}
-//       />
-//       <label htmlFor={id}>{label}</label>
-//     </div>
-//   );
-// }
-
 export default FilterSelector;
