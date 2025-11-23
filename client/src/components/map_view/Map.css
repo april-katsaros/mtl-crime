@@ -6,11 +6,12 @@
 }
 
 .map-container {
-  height: 100%;
-  width: 100%;
+  width: 80%;
   aspect-ratio: 1;
   display: flex;
   gap: 2.5vmin;
+  z-index: 1;
+  position: relative;
 }
 
 .ui-controls {

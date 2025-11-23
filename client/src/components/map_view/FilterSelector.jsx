@@ -1,4 +1,4 @@
-import { useEffect, useState, React} from 'react';
+import { useEffect, useState } from 'react';
 import Select from 'react-select';
 
 function FilterSelector({handleFilterChange}) {
@@ -38,11 +38,14 @@ function FilterSelector({handleFilterChange}) {
 
   return (
     <div>
-      <Select
-        options={neighbourhoods}
-        isClearable={true}
-        onChange={e => handleFilterChange(e)}
-      />
+      <h5>Filter</h5>
+      <div className="select">
+        <Select
+          options={neighbourhoods}
+          isClearable={true}
+          onChange={e => handleFilterChange(e)}
+        />
+      </div>
     </div>
   );
 }
