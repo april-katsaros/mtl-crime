@@ -18,7 +18,7 @@ function Map({displayLocation, filter, points, setPoints}) {
 
   useEffect(() => {
     fetchPoints(setPoints, limit, offset);
-  }, [limit, offset]);
+  }, [setPoints, limit, offset]);
 
   async function fetchPoints(setPoints, limit = 250, offset = 0) {
     try {

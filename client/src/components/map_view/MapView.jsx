@@ -11,12 +11,12 @@ function MapView({id}) {
   function handleFilterChange(e) {
     if (e) {
       setFilter(e.value);
-      fetchPoints(setPoints, e.value);
+      fetchFilteredPoints(setPoints, e.value);
     }
     setFilter(e);
   }
 
-  async function fetchPoints(setPoints, filter) {
+  async function fetchFilteredPoints(setPoints, filter) {
     try {
       const pointsResponse = await fetch(`/api/v1/crimes/neighbourhood/${encodeURI(filter)}`);
       if (!pointsResponse.ok) {
