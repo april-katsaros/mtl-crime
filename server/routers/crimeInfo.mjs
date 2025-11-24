@@ -450,7 +450,7 @@ crimeInfoRouter.get('/neighbourhood/:neighbourhood', checkCache, async (req, res
       crimes: crimes.data
     };
     
-    if (!response) {
+    if (response.crimes.length === 0) {
       return res.
         status(404).
         json({ code: 404, message: `Crime in neighbourhood ${neighbourhood} not found` });
