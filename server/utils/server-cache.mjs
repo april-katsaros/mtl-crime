@@ -12,12 +12,8 @@ export const checkCache = (req, res, next) => {
 
   const cachedData = cache.get(key);
   if (cachedData) {
-    /*eslint-disable-next-line no-console */
-    console.log(`Cache hit for key: ${key}`);
     return res.status(200).json(cachedData);
   }
-  /*eslint-disable-next-line no-console */
-  console.log(`Cache miss for key: ${key}`);
   req.cacheKey = key;
 
   next();
