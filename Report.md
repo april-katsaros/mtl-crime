@@ -20,13 +20,13 @@
 *NOTE: All of these reports were generated while the site was in development mode so some issues were resolved by running the production site instead*
 
 #### Chrome Report
-![Chrome Lighthouse Report](report_assets/chrome_lighthouse.png)
+![Chrome Lighthouse Report](.report_assets/chrome_lighthouse.png)
 
 #### Brave Report
-![Brave Lighthouse Report](report_assets/brave_lighthouse.png)
+![Brave Lighthouse Report](.report_assets/brave_lighthouse.png)
 
 #### Edge Report
-![Edge Lighthouse Report](report_assets/edge_lighthouse.png)
+![Edge Lighthouse Report](.report_assets/edge_lighthouse.png)
 
 Despite the fluctuating resulting numbers, all the lighthouse reports generally mentioned the following:
 - There was slight layout shift in our filter aside
