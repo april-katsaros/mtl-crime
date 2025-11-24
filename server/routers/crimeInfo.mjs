@@ -397,18 +397,65 @@ crimeInfoRouter.get('/', checkCache, async (req, res, next) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/v1/crimes/neighbourhood/{neighbourhood}:
+ *   get:
+ *     summary: Retrieve a list of crimes by neighbourhood
+ *     description: Returns the crime documents within the specified MongoDB neighbourhood.
+ *     tags:
+ *       - Crimes
+ *     parameters:
+ *       - in: path
+ *         name: neighbourhood
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The MongoDB neighbourhood.
+ *         example: Anjou
+ *     responses:
+ *       '200':
+ *         description: Crime documents found successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 crimes:
+ *                   type: object
+ *                   description: The crime document.
+ *       '404':
+ *         description: Crime not found.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 code:
+ *                   type: integer
+ *                   example: 404
+ *                 message:
+ *                   type: string
+ *                   example: Crime in neighbourhood Anjou not found
+ */
 crimeInfoRouter.get('/neighbourhood/:neighbourhood', checkCache, async (req, res, next) => {
   try {
     
-    const filterParam = decodeURI(req.params.neighbourhood);
+    const neighbourhood = decodeURI(req.params.neighbourhood);
     const crimes = await db.findMany(
-      'neighbourhood', filterParam
+      'neighbourhood', neighbourhood
     );
 
     const response = {
       crimes: crimes.data
     };
     
+    if (!response) {
+      return res.
+        status(404).
+        json({ code: 404, message: `Crime in neighbourhood ${neighbourhood} not found` });
+    }
+
     cache.set(req.cacheKey, response);
     res.json(response);
 
