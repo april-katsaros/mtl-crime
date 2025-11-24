@@ -2,39 +2,50 @@
 
 ## Introduction and Methodology
 
-<!-- Briefly state how you gathered data about app performance, and in what environment 
-(which browsers, what browser versions, what kind of device, OS,
-width and height of viewport as reported in the console with `window.screen`) -->
-We gathered data about app performance through lighthouse reports. We generated reports on chrome, brave, and edge
+- We gathered data about app performance through lighthouse reports
+- We generated reports on Chrome, Brave, and Edge
+  - These were all generated for desktop
+- We gathered general data in those three browsers, as well as Firefox
+- We also used the dev tools performance tab and network tab to further investigate issues highlighted in the reports
 
-![Chrome Lighthouse Report](report_assets/chrome_lighthouse.png)
-
-![Brave Lighthouse Report](report_assets/brave_lighthouse.png)
-
-![Edge Lighthouse Report](report_assets/edge_lighthouse.png)
+#### Browser Versions
+- Chrome: 142.0.7444.176 (Official Build) (64-bit)
+- Brave: 1.84.141 (Official Build) (64-bit), Chromium 142.0.7444.176
+- Edge: 142.0.3595.94 (Official build) (64-bit)
+- Firefox: 145.0.1 (64-bit)
 
 ## Baseline Performance
 
 ### Lighthouse Reports
+*NOTE: All of these reports were generated while the site was in development mode so some issues were resolved by running the production site instead*
+
+#### Chrome Report
+![Chrome Lighthouse Report](report_assets/chrome_lighthouse.png)
+
+#### Brave Report
+![Brave Lighthouse Report](report_assets/brave_lighthouse.png)
+
+#### Edge Report
+![Edge Lighthouse Report](report_assets/edge_lighthouse.png)
+
 Despite the fluctuating resulting numbers, all the lighthouse reports generally mentioned the following:
 - There was slight layout shift in our filter aside
 - The map tiles weren't all being cached, so there was a lot of unnecessary fetching for images that will never change
   - This is slightly noticable since as you're moving around the map the you don't immediately see the new tiles
 - The tiles are all PNGs and it suggests using WebP or AVIF instead. (This is not something we have control over since the images are supplied by the library)
 - The JSX files are quite large
+  - This ended up only being an issue for our deployment site since for production the JS is all bundled
+- There was an issue with chaining network requests
 
 
 ## Summary of Changes 
-
-<!-- Briefly describe each change and the impact it had on performance (be specific). If there
-was no performance improvement, explain why that might be the case -->
 
 ### Map View Pagination
 
 Lead: April\
 Link: [Map view pagination code](https://gitlab.com/dawson-cst-cohort-2026/520/section2/teams/TeamN-22-AprilNikita/520-project-katsaros-sheptukhin/-/merge_requests/40/diffs?commit_id=0cd57abfdca6d5e7437a8b6e1b85a9dda1e9dffa)
 
-When taking the reports, I had hardcoded a couple of coordinates to display on the map. Previously, however, ALL 10,000 coordinates were being display on the map at a time. Although I didn't take generate a proper report while the view was in this state, it was CLEARLY visible just from interacting with the map. The map was very laggy and took several seconds to simply move it a little. After implementing this performance improvement there was little to no lag when moving the map.
+When taking the reports, I had hardcoded a couple of coordinates to display on the map. Previously, however, ALL 10,000 coordinates were being\ display on the map at a time. Although this wasn't reflected in any lighthouse report, it was CLEARLY visible just from interacting with the map.\ The map was very laggy and took several seconds to simply move it a little. Additionally, when investigating this using the performance tab and\ recording the performance on Firefox, it showed great lag spikes whenever the frame showed movement. After implementing this performance improvement there was little to no lag when moving the map.
 
 ### Client-Side Caching
 
@@ -110,3 +121,12 @@ Lead: Nikita
 
 <!-- Summarize which changes had the greatest impact, note any surprising results and list 2-3 main 
 things you learned from this experience. -->
+### Greatest Changes
+- The greatest impact within the map view came from the pagination changes
+  - Although not reflected in the lighthouse report, measuring the performance showed great lag spikes upon moving the map
+  - It was also clearly visible when interacting with the map
+ 
+### What We Learnt
+- There are some issues listed in reports that unfortunately cannot be fixed any further
+  - e.g. Map tiles not being the browser preferred file format, there must be SOME CSS in order for the page to display properly
+- The intersection observer interacts different in different browsrs. Some requests are fetched sooner on certain browsers, and for some it doesn't work as well.
