@@ -119,14 +119,17 @@ Lead: Nikita
 
 ## Conclusion
 
-<!-- Summarize which changes had the greatest impact, note any surprising results and list 2-3 main 
-things you learned from this experience. -->
 ### Greatest Changes
 - The greatest impact within the map view came from the pagination changes
   - Although not reflected in the lighthouse report, measuring the performance showed great lag spikes upon moving the map
   - It was also clearly visible when interacting with the map
+- The greatest impact within the chart view came from the intersection observer
+  - It reduced page load time by replacing render expensive charts by placeholder HTML until they are ready to be seen
  
 ### What We Learnt
 - There are some issues listed in reports that unfortunately cannot be fixed any further
   - e.g. Map tiles not being the browser preferred file format, there must be SOME CSS in order for the page to display properly
-- The intersection observer interacts different in different browsrs. Some requests are fetched sooner on certain browsers, and for some it doesn't work as well.
+- The intersection observer interacts different in different browsers. Some requests are fetched sooner on certain browsers, and for some it doesn't work as well.
+- Intersection Observer is not the only observer available, there is a Resize Observer that fires when elements resize or complete resizing
+- Code can be requested to be executed in the next browser's repaint with requestAnimationFrame
+- React hooks cannot be lazy loaded
