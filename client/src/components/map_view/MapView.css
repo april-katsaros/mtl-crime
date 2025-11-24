@@ -1,9 +1,21 @@
-.mapView {
+@import url("../../assets/defaults.css");
+
+.mapView  .mapFlex {
     display: flex;
+    flex-flow: row wrap;
+}
+
+.mapFlex > * {
+    flex: 1;
+}
+
+.mapFlex aside {
+    min-width: 25dvw;
 }
 
 @media only screen and (max-width: 768px) {
-    .mapView {
-        flex-direction: column-reverse;
+    .mapView, .mapFlex {
+        flex-flow: column-reverse nowrap !important;
+        gap: 5vmin;
     }
 }

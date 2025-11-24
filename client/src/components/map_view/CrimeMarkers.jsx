@@ -1,25 +1,24 @@
 import { Icon } from 'leaflet';
 import { Marker, Popup } from 'react-leaflet';
-import markerImage from '../../assets/marker-icon.png';
-
+import markerImage from '../../assets/marker-icon.svg';
 
 const customIcon = new Icon({
   iconUrl: markerImage,
   iconSize: [20, 20],
-  iconAnchor: [22, 30]
+  iconAnchor: [15, 15]
 });
 
 function CrimeMarkers({points, displayLocation}) {
   const markers = points.map(point => {
     return <Marker
-      key={point.index}
+      key={point._id}
       position={[point.latitude, point.longitude]}
       icon={customIcon}
     >
       <Popup>
         <div className="popup">
           <p>Crime: {point.category}</p>
-          <p>Date (yyy-mm-dd): {point.date}</p>
+          <p>Date (yyyy-mm-dd): {point.date}</p>
           {displayLocation ?
             <div className="location-info">
               <p>City: {point.city}</p>

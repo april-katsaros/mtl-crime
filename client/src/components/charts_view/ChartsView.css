@@ -1,18 +1,55 @@
-main div.chartContainer {
+section main.chartContainer {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 5vmin;
+    gap: 12.5vmin;
+    align-items: baseline;
+    max-width: 100dvw;
+    margin-bottom: 15vmin;
+}
+
+.chartContainer > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.chart  {
+    position: relative;
+    margin: 2.5vmin;
+    padding: 1.25vmin;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 45vmax;
+    min-height: 15vmax;
+    max-height: 35vmax;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+}
+
+.chartContainer canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
 }
 
 @media only screen and (max-width: 768px) {
-    main div.chartContainer {
+    section main.chartContainer {
         grid-template-columns: repeat(1, 1fr);
         row-gap: 30vmin;
     }
 
-    main div.chartContainer > * {
+    section main.chartContainer .chart {
+    aspect-ratio: 9 / 16;
     max-width: 100dvw;
-    height: 100%;
-    aspect-ratio: 1;
-}
+    max-height: 50dvh;
+    }
+
+    section main.chartContainer {
+        margin-bottom: 30vmin;
+    }
+
 }

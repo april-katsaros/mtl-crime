@@ -197,3 +197,71 @@ describe('GET /stats', () => {
     expect(res.body.stats).to.be.an('array').that.is.empty;
   });
 });
+
+describe('GET /neighbourhood/:neighbourhood', () => {
+  let findManyStub;
+
+  beforeEach(() => {
+    findManyStub = sinon.stub(db, 'findMany').resolves({
+      data: [
+        {
+          '_id': '691796325bc2857245ae14c8',
+          'category': 'Motor vehicle theft',
+          'date': '2020-10-08',
+          'postal_code': 'H1Z 2S1',
+          'city': 'MONTREAL',
+          'neighbourhood': 'Saint-Michel',
+          'year': '2020',
+          'longitude': '-73.612',
+          'latitude': '45.56',
+          'incidents': '1'
+        },
+        {
+          '_id': '691796325bc2857245ae14ec',
+          'category': 'Mischief',
+          'date': '2020-10-09',
+          'postal_code': 'H1Z 3E3',
+          'city': 'MONTREAL',
+          'neighbourhood': 'Saint-Michel',
+          'year': '2020',
+          'longitude': '-73.609',
+          'latitude': '45.564',
+          'incidents': '1'
+        }
+      ]
+    });
+  });
+  afterEach(() => {
+    findManyStub.restore();
+  });
+
+  it('should return objects in neighbourhood Saint-Michel', async () => {
+    const URI = '/api/v1/crimes/neighbourhood/Saint-Michel';
+    const res = await request(app).get(URI);
+    expect(res.status).to.equal(200);
+    expect(res.body).to.have.property('crimes');
+    expect(res.body.crimes[0]).to.include.keys(
+      '_id',
+      'category',
+      'date',
+      'postal_code',
+      'city',
+      'neighbourhood',
+      'year',
+      'longitude',
+      'latitude',
+      'incidents'
+    );
+    sinon.assert.calledOnce(findManyStub);
+  });
+
+  it('should not be found', async () => {
+    findManyStub.returns({data: []});
+
+    const res = await request(app).get('/api/v1/crimes/neighbourhood/blah');
+    expect(res.status).to.equal(404);
+    expect(res.body).to.have.property('code', 404);
+    expect(res.body).to.have.property('message',
+      'Crime in neighbourhood blah not found');
+  });
+});

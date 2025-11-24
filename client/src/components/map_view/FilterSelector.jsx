@@ -1,10 +1,7 @@
-import { useEffect, useState} from 'react';
-import './FilterSelector.css';
+import { useEffect, useState } from 'react';
+import Select from 'react-select';
 
 function FilterSelector({handleFilterChange}) {
-  const [categories, setCategories] = useState([]);
-  const [years, setYears] = useState([]);
-  const [cities, setCities] = useState([]);
   const [neighbourhoods, setNeighbourhoods] = useState([]);
   const endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
 
@@ -14,9 +11,6 @@ function FilterSelector({handleFilterChange}) {
   }, []);
 
   async function setOptions() {
-    setCategories(await fetchOptions(endpoint + 'category'));
-    setYears(await fetchOptions(endpoint + 'year'));
-    setCities(await fetchOptions(endpoint + 'city'));
     setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhood'));
   }
 
@@ -36,73 +30,94 @@ function FilterSelector({handleFilterChange}) {
   async function getFormattedOptions(json) {
     const optionsList = [];
     for (const option of json.stats) {
-      optionsList.push(option._id);
+      // https://codesandbox.io/p/sandbox/y6g32k?file=%2Fdocs%2Fdata.ts
+      optionsList.push({value: option._id, label: option._id});
     }
     return optionsList;
   }
 
   return (
-    <div>
-      <fieldset>
-        <legend>Filter</legend>
-        <FilterOptions
-          optionsType="Crime"
-          optionsList={categories}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="Year"
-          optionsList={years}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="City"
-          optionsList={cities}
-          handleFilterChange={handleFilterChange}/>
-        <FilterOptions
-          optionsType="Neighbourhood"
-          optionsList={neighbourhoods}
-          handleFilterChange={handleFilterChange}/>
-      </fieldset>
+    <div className="filterSelector">
+      <label htmlFor="neighbourhood-select">Filter</label>
+      <div className="select">
+        <Select
+          id="neighbourhood-select"
+          placeholder="View a neighbourhood"
+          options={neighbourhoods}
+          isClearable={true}
+          onChange={e => handleFilterChange(e)}
+          styles={{
+            control: (base) => ({
+              ...base,
+              backgroundColor: 'var(--light-pink)',
+              borderColor: 'var(--dark-brown)',
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+              boxShadow: 'none',
+              transition: 'all 175ms ease-in-out',
+              ':hover': {
+                borderColor: 'var(--dark-brown)'
+              }
+            }),
+
+            singleValue: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            placeholder: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            input: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            option: (base, state) => ({
+              ...base,
+              backgroundColor:
+      state.isSelected
+        ? 'var(--pastel-blue)'
+        : state.isFocused
+          ? 'var(--salmon)'
+          : 'var(--light-pink)',
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+              cursor: 'pointer',
+              transition: 'all 175ms ease-in-out'
+            }),
+
+            dropdownIndicator: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)'
+            }),
+
+            indicatorSeparator: (base) => ({
+              ...base,
+              backgroundColor: 'var(--dark-brown)'
+            }),
+
+            menu: (base) => ({
+              ...base,
+              backgroundColor: 'var(--light-pink)',
+              border: '1px solid var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+            })
+          }}
+        />
+      </div>
     </div>
   );
 }
-
-function FilterOptions({optionsType, optionsList, handleFilterChange}) {
-  function formatAttribute(attribute) {
-    return toString(attribute).toLowerCase().replace(' ', '-');
-  }
-
-  const options = optionsList.map(option => {
-    return <FilterOption
-      key={option.index}
-      name={formatAttribute(optionsType)}
-      id={formatAttribute(option)}
-      value={option}
-      label={option}
-      handleFilterChange={handleFilterChange}
-    />;
-  });
-
-  return (
-    <div style={{display: 'flex', flexDirection: 'column'}}>
-      <h4>{optionsType}</h4>
-      {options}
-    </div>
-  );
-}
-
-function FilterOption({name, id, value, label, handleFilterChange}) {
-  return (
-    <div style={{display: 'flex', flexDirection: 'row'}}>
-      <input
-        type="checkbox"
-        name={name}
-        id={id}
-        value={value}
-        onChange={handleFilterChange}
-      />
-      <label htmlFor={id}>{label}</label>
-    </div>
-  );
-}
-
 export default FilterSelector;
