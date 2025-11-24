@@ -1,7 +1,7 @@
 # Web Project
 
 Description:\
-Explore Montreal's crime data from 2020 to 2021 in an engaging and interactive way! Visualize incidents on a map or dive into the data with charts. Our web app is accessible from your phone, tablet and laptop.\
+Explore Montreal's crime data from 2020 to 2021 in an engaging and interactive way! Visualize incidents on a map or dive into the data with charts. Our web app is accessible from your phone, tablet and laptop.
 
 ![Desktop View](.readme_assets/full_site_display.mp4)
 
