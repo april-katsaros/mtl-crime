@@ -1,9 +1,7 @@
-import { useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
+import Select from 'react-select';
 
 function FilterSelector({handleFilterChange}) {
-  const [categories, setCategories] = useState([]);
-  const [years, setYears] = useState([]);
-  const [cities, setCities] = useState([]);
   const [neighbourhoods, setNeighbourhoods] = useState([]);
   const endpoint = '/api/v1/crimes/stats?operation=count&groupByField=';
 
@@ -13,9 +11,6 @@ function FilterSelector({handleFilterChange}) {
   }, []);
 
   async function setOptions() {
-    setCategories(await fetchOptions(endpoint + 'category'));
-    setYears(await fetchOptions(endpoint + 'year'));
-    setCities(await fetchOptions(endpoint + 'city'));
     setNeighbourhoods(await fetchOptions(endpoint + 'neighbourhood'));
   }
 
@@ -35,105 +30,23 @@ function FilterSelector({handleFilterChange}) {
   async function getFormattedOptions(json) {
     const optionsList = [];
     for (const option of json.stats) {
-      optionsList.push(option._id);
+      // https://codesandbox.io/p/sandbox/y6g32k?file=%2Fdocs%2Fdata.ts
+      optionsList.push({value: option._id, label: option._id});
     }
     return optionsList;
   }
 
-
   return (
-    <div className="filterSelector">
-      <fieldset>
-        <legend>Filter</legend>
-        <div>
-          <FilterOptions
-            type="checkbox"
-            optionsType="Crime"
-            optionsList={categories}
-            handleFilterChange={handleFilterChange}/>
-          <FilterOptions
-            type="checkbox"
-            optionsType="City"
-            optionsList={cities}
-            handleFilterChange={handleFilterChange}/>
-        </div>
-        <div>
-          <FilterOptions
-            type="checkbox"
-            optionsType="Year"
-            optionsList={years}
-            handleFilterChange={handleFilterChange}/>
-          <FilterOptions
-            type="checkbox"
-            optionsType="Neighbourhood"
-            optionsList={neighbourhoods}
-            handleFilterChange={handleFilterChange}/>
-        </div>
-      </fieldset>
+    <div>
+      <h5>Filter</h5>
+      <div className="select">
+        <Select
+          options={neighbourhoods}
+          isClearable={true}
+          onChange={e => handleFilterChange(e)}
+        />
+      </div>
     </div>
   );
 }
-
-function FilterOptions({type, optionsType, optionsList, handleFilterChange}) {
-  function formatAttribute(attribute) {
-    return attribute.toString().toLowerCase().replace(' ', '-');
-  }
-
-  const options = optionsList.map(option => {
-    return <FilterOption
-      key={option.index}
-      type={type}
-      id={formatAttribute(option)}
-      value={option}
-      label={option}
-      handleFilterChange={handleFilterChange}
-    />;
-  });
-
-  return (
-    <div className="filterOptions">
-      <h4>{optionsType}</h4>
-      {type === 'option' ?
-        <>
-          <input
-            list={formatAttribute(optionsType)}
-            placeholder={`Select a ${formatAttribute(optionsType)}`}
-          />
-          <datalist id={formatAttribute(optionsType)}>
-            {options}
-          </datalist>
-        </>
-        : <div>
-          {options}
-        </div>
-      }
-    </div>
-  );
-}
-
-function FilterOption({type, id, value, label, handleFilterChange}) {
-  return (
-    <div className="options">
-      {type === 'option' ?
-        <option
-          id={id}
-          value={value}
-        >
-          {label}
-        </option>
-        : <div>
-          <input
-            type={type}
-            id={id}
-            value={value}
-            onChange={handleFilterChange}
-          />
-          <label htmlFor={id}>{label}</label>
-        </div>
-      }
-    </div>
-      
-  );
-}
-
 export default FilterSelector;

@@ -21,6 +21,7 @@ class DB {
       this.mongoClient = null;
       this.db = null;
       this.collection = null;
+      this.dbName = '';
     }
     return instance;
   }
@@ -38,6 +39,8 @@ class DB {
         deprecationErrors: true,
       },
     });
+
+    instance.dbName = dbName.trim();
 
     // connect mongoClient to database
     await instance.mongoClient.connect();
@@ -58,7 +61,8 @@ class DB {
     this.collection = null;
     /* eslint-disable-next-line no-console */
     console.log(
-      `Successfully disconnected client ${instance.mongoClient} from MongoDB database ${dbName}!`
+      /* eslint-disable-next-line max-len */
+      `Successfully disconnected client ${instance.mongoClient} from MongoDB database ${instance.dbName}!`
     );
   }
 
@@ -105,6 +109,14 @@ class DB {
     return await instance.collection.findOne(condition);
   }
 
+  // returns all records that match the condition
+  async findMany(field, value) {
+    const condition = {};
+    condition[field] = value;
+    const results = await instance.collection.find(condition).toArray();
+    return {data: results};
+  }
+
   /**
    * returns array of all records that match the condition
    * @param {Array[Object]} fields - array of objects with field name and value to match
@@ -120,7 +132,7 @@ class DB {
    * sorted by specified fields
    */
   // https://www.mongodb.com/docs/manual/reference/collation/
-  async findMany(
+  async findAndSelectMany(
     fields, 
     projectionFields, areFieldsIncluded, 
     fieldsToSort = [], 
