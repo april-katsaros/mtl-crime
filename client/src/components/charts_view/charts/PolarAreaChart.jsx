@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { PolarArea } from 'react-chartjs-2';
 import { toTitleCase } from '../../../../../server/utils/validator';
 
@@ -9,8 +9,8 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
-import { colors, darkerColors, getChartOptions } from './utils/utils.mjs';
-import ChartControls from './utils/ChartControls';
+import { colors, darkerColors, fetchMax, fetchStats, getChartOptions } from '../../utils/utils.mjs';
+import PaginationControls from '../../utils/PaginationControls';
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
@@ -22,37 +22,16 @@ export default function PolarAreaChart({ operation, groupByField}) {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: 1
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setMax(json.total))
-      .catch(console.error);
+    fetchMax(operation, groupByField, setMax);
   }, [operation, groupByField]);
 
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: limit,
-      offset: offset
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setData(json.stats))
-      .catch(console.error);
+    fetchStats(operation, groupByField, setData, limit, offset);
   }, [operation, groupByField, limit, offset]);
 
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const coloredLabels = colors(labels);
+  const coloredLabels = useMemo(() => colors(labels), [labels]);
   const chartData = {
     labels: labels,
     datasets: [
@@ -71,9 +50,9 @@ export default function PolarAreaChart({ operation, groupByField}) {
   if (!data.length) return <p>Loading chart...</p>;
 
   return (
-    <section>
-      <h3>Crime {operation} by {groupByField}</h3>
-      <ChartControls
+    <section className="chart">
+      <h3>Crime {operation} by {groupByField.replace('_', ' ')}</h3>
+      <PaginationControls
         showPerBatch={showPerBatch}
         offset={offset}
         setOffset={setOffset}

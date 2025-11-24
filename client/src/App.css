@@ -1,3 +1,13 @@
+@import url("./assets/defaults.css");
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     padding: 0;
     margin: 0;
@@ -13,16 +23,165 @@ body {
     align-items: center;
 }
 
+header {
+    background-color: var(--dark-orange);
+
+    padding: 2.5dvh;
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5dvh;
+
+    position: sticky;
+    top: 0;
+    /* because .leaflet-pane is set to 400
+    and .leaflet-top is a 1000 */
+    z-index: 9999 !important;
+}
+
+header > * {
+    width: 100%;
+}
+
+header * {
+    margin: 0;
+    padding: 0;
+}
+
+header h1 {
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5dvh;
+}
+
+header nav ul li {
+    flex: 1;
+    max-width: 30dvw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header nav ul li a {
+    flex: 1;
+    padding: 1.125dvh;
+    text-decoration: none;
+    background-color: var(--dark-orange);
+    box-shadow: 3px 3px 4px 2px var(--dark-brown);
+    border: 2px solid var(--dark-brown);
+    color: var(--dark-brown);
+    border-radius: 1.25vmin;
+    font-size: 2.25vmin;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition-duration: 150ms;
+    transition-timing-function: ease-in-out;
+}
+
+header nav ul li a:hover {
+    box-shadow: 1px 1px 4px 2px var(--dark-brown);
+}
+
+header nav ul li a:active {
+    background-color: var(--salmon);
+    box-shadow: 0px 0px 4px 2px var(--dark-brown);
+}
+
 #content {
     height: 100%;
     width: 100%;
 }
 
+#overview .overview-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 5vmin;
+    row-gap: 2.5vmin;
+    align-items: baseline;
+
+}
+
+#content > section {
+    margin-bottom: 2.5vmin;
+    scroll-margin-top: 25dvh;
+    padding: 2.5vmin 5vmin;
+}
+
+p, li {
+    font-size: 2.15vmin;
+}
+
 footer {
-    position: fixed;
-    text-align: center;
-    bottom: 0;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 5dvh;
+    padding: 5dvh 2.5dvh;
+    padding-bottom: 2.5dvh;
     width: 100%;
-    padding: 2em;
-    background-color: white;
+    background-color: var(--dark-brown);
+}
+
+footer * {
+    color: var(--light-pink) !important;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer ul li {
+    font-family: "Gowun Dodum", "Nunito", sans-serif;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 768px) {
+
+    header nav ul {
+        flex-flow: row wrap;
+        justify-content: space-between;
+    }
+    header nav ul li {
+        max-width: none;
+    }
+
+    header nav ul li a {
+        white-space: nowrap;
+        font-size: 5vmin;
+    }
+    #overview .overview-content {
+        grid-template-columns: 1fr;
+    }
+
+    p, li {
+        font-size: 4.5vmin;
+    }
+
+    footer {
+        flex-flow: column nowrap;
+        gap: 2.5dvh;
+    }
+}
+
+@media (pointer: coarse) {
+    header nav ul li a:active {
+        box-shadow: none;
+        background-color: var(--dark-orange);
+    }
+
 }

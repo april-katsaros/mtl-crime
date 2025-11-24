@@ -1,0 +1,97 @@
+@import url("../../assets/defaults.css");
+
+.pagination {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1.25vmin;
+}
+
+.pagination > * {
+    flex: 1;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 1.25vmin;
+}
+
+.pagination button/*, 
+.pagination label*/ {
+    margin: 0.625vmin;
+    padding: 1.25vmin;
+    font-size: 1.75vmin;
+}
+
+.pagination p {
+    margin: 0 0.625vmin;
+    padding: 0 1.25vmin;
+    font-size: 1.75vmin;
+}
+
+.pagination button {
+    background-color: var(--light-pink);
+    border-color: var(--pastel-blue);
+
+    width: 100%;
+    max-width: 15dvw;
+    border-radius: 1.25vmin;
+
+    transition-duration: 250ms;
+    transition-timing-function: ease-in-out;
+}
+
+.pagination button:hover {
+    background-color: var(--pastel-blue);
+    cursor: pointer;
+}
+
+.pagination button:active {
+    background-color: var(--light-pink);
+    border-color: var(--salmon);
+}
+
+.pagination button:disabled {
+    background-color: var(--salmon) !important;
+    border-color: var(--salmon) !important;
+    cursor: not-allowed !important;
+    filter: grayscale(0.35) !important;
+}
+
+.pagination label {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+}
+
+.pagination input {
+    accent-color: var(--pastel-blue);
+    height: 2.5vmin;
+    aspect-ratio: 1;
+}
+
+@media screen and (max-width: 768px) {
+    .pagination button, 
+    .pagination label {
+        font-size: 5vmin;
+    }
+    .pagination button {
+        max-width: 50dvw;
+    }
+
+    .pagination input {
+        height: 5vmin;
+    }
+    .pagination p {
+        font-size: 4.5vmin;
+    }
+}
+
+@media (pointer: coarse) {
+    .pagination button:hover {
+        background-color: var(--light-pink);
+        border-color: var(--pastel-blue);
+    }
+    .pagination button:active {
+        background-color: var(--pastel-blue);
+        border-color: var(--pastel-blue);
+    }
+}

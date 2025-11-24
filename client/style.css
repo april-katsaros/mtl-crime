@@ -1,0 +1,9 @@
+@import url("./src/assets/fonts/fonts.css");
+@import url("./src/assets/defaults.css");
+@import url("./src/App.css");
+@import url("./src/components/map_view/DisplaySelector.css");
+@import url("./src/components/map_view/FilterSelector.css");
+@import url("./src/components/map_view/Map.css");
+@import url("./src/components/map_view/MapView.css");
+@import url("./src/components/charts_view/ChartsView.css");
+@import url("./src/components/utils/PaginationControls.css");

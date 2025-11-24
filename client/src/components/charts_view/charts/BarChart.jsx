@@ -10,76 +10,55 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions } from './utils/utils.mjs';
-import ChartControls from './utils/ChartControls.jsx';
+/*eslint-disable-next-line @stylistic/max-len*/
+import { getChartData, getChartOptions, fetchMax, fetchStats, fetchComparisonStats, getComparisonChartData } from '../../utils/utils.mjs';
+import PaginationControls from '../../utils/PaginationControls.jsx';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 export default function BarChart({ operation, groupByField }) {
   const showPerBatch = 5;
+  const comparator = 'year';
   const [limit] = useState(showPerBatch + 1);
   const [offset, setOffset] = useState(0);
   const [max, setMax] = useState(0);
   const [data, setData] = useState([]);
+  const [comparisonMode, setComparisonMode] = useState(false);
 
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: 1
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setMax(json.total))
-      .catch(console.error);
+    fetchMax(operation, groupByField, setMax);
   }, [operation, groupByField]);
 
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField,
-      limit: limit,
-      offset: offset
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setData(json.stats))
-      .catch(console.error);
-  }, [operation, groupByField, limit, offset]);
+    if (!comparisonMode) {
+      fetchStats(operation, groupByField, setData, limit, offset);
+    } else {
+      fetchComparisonStats(operation, groupByField, comparator, setData, limit, offset);
+    }
+  }, [operation, groupByField, limit, offset, comparisonMode]);
 
-  const labels = data.map((entry) => entry._id);
-  const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const randColor = color();
-  const chartData = {
-    labels: labels,
-    datasets: [
-      {
-        label: 'Crime Count',
-        data: values,
-        backgroundColor: [randColor],
-        borderColor: darkerColors([randColor]),
-        borderWidth: 1
-      }
-    ]
-  };
+  const chartData = comparisonMode ? 
+    getComparisonChartData(operation, groupByField, data) : 
+    getChartData(operation, groupByField, data);
 
   const options = getChartOptions(operation, groupByField);
 
   if (!data.length) return <p>Loading chart...</p>;
 
   return (
-    <section>
-      <h3>Crime {operation} by {groupByField}</h3>
-      <ChartControls 
+    <section className="chart">
+      <h3>Crime {operation} by {groupByField.replace('_', ' ')}</h3>
+      <PaginationControls 
         showPerBatch={showPerBatch} 
         offset={offset} 
         setOffset={setOffset} 
         limit={limit} 
-        max={max} />
+        max={max}
+        displayComparison = {true}
+        comparisonMode={comparisonMode} 
+        setComparisonMode={setComparisonMode}
+        id = {`${operation}${toTitleCase(groupByField)}`}
+      />
       <Bar data={chartData} options={options} />
     </section>
   );

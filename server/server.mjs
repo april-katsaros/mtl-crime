@@ -3,6 +3,13 @@ import compression from 'compression';
 import crimeInfoRouter from './routers/crimeInfo.mjs';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const clientDistPath = path.resolve(__dirname, '../client/dist');
 
 const swaggerDefinition = {
   openapi: '3.0.0',
@@ -31,7 +38,7 @@ const app = express();
 
 app.use(compression());
 
-app.use(express.static('../client/dist'));
+app.use(express.static(clientDistPath));
 
 app.use(`${API_VERSION}/crimes`, crimeInfoRouter);
 

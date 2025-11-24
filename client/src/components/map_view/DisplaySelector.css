@@ -1,0 +1,56 @@
+@import url("../../assets/defaults.css");
+
+.displaySelector legend {
+    font-size: 2.75vmin;
+    font-weight: bold;
+    letter-spacing: 0.25ch;
+}
+
+.displaySelector fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 3vmin;
+}
+
+.displaySelector input {
+    accent-color: var(--pastel-blue);
+    height: 2.5vmin;
+    aspect-ratio: 1;
+}
+
+.displaySelector label {
+    font-size: 2.25vmin;
+}
+
+.displaySelector .label-align {
+    border: 1px solid var(--dark-brown);
+    border-radius: 4px;
+    padding: 2px 8px;
+    min-height: 38px;
+}
+
+ .label-align {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 0.625vmin !important;
+}
+
+@media screen and (max-width: 768px) {
+    .displaySelector legend {
+        font-size: 5vmin;
+    }
+    .displaySelector label {
+        font-size: 4.5vmin;
+    }
+    .displaySelector .label-align {
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+    }
+    .displaySelector input {
+        height: 5vmin;
+        aspect-ratio: 1;
+    }
+    
+}

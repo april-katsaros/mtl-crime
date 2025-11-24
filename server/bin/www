@@ -8,3 +8,24 @@ const server = app.listen(port, async () => {
   await db.connect('crimesdb');
   await db.setCollection('crimes');
 });
+
+async function gracefulShutdown(signal) {
+  console.log(`\nReceived ${signal}. Shutting down gracefully...`);
+
+  try {
+    await new Promise(resolve => server.close(resolve));
+    console.log('HTTP server closed.');
+
+    await db.close();
+    console.log('Database connection closed.');
+
+    console.log('Shutdown complete. Exiting.');
+    process.exit(0);
+  } catch (err) {
+    console.error('Error during shutdown:', err);
+    process.exit(1);
+  }
+}
+
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));

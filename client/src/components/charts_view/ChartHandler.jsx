@@ -1,45 +1,38 @@
-import { useState, useEffect } from 'react';
-import BarChart from './charts/BarChart.jsx';
-import LineChart from './charts/LineChart.jsx';
-import PolarAreaChart from './charts/PolarAreaChart.jsx';
+import { useState, useEffect, Suspense, lazy } from 'react';
+import { fetchMax } from '../utils/utils.mjs';
 
-export default function ChartHandler({operation, groupByField}) {
-  const [data, setData] = useState([]);
+export default function   ChartHandler({operation, groupByField, isVisible}) {
+  const [total, setTotal] = useState(null);
+  const [ChartComponent, setChartComponent] = useState(null);
+
   useEffect(() => {
-    const rawQueryParams = {
-      operation: operation,
-      groupByField: groupByField
-    };
-    const queryParams = new URLSearchParams(rawQueryParams);
-    
-    fetch(`/api/v1/crimes/stats?${queryParams.toString()}`)
-      .then(res => res.json())
-      .then(json => setData(json));
-        
-  }, [operation, groupByField]);
+    if (!isVisible) return;
+    fetchMax(operation, groupByField, setTotal);
+  }, [operation, groupByField, isVisible]);
 
-  if (!data || !data.stats) return null;
+  useEffect(() => {
+    if (!isVisible || total === null) return;
 
-  if (groupByField === 'year') {
-    return <LineChart 
-      operation={operation} 
-      groupByField={groupByField} 
-      data={data.stats} 
-    />;
-  }
+    let lazyComponent;
 
-  if (data.total === 0) {
-    return <h3>There are no crimes in the database to display</h3>;
-  } else if (data.total <= 100) {
-    return <BarChart 
-      operation={operation} 
-      groupByField={groupByField} 
-      data={data.stats}
-    />;
-  } else {
-    return <PolarAreaChart 
-      operation={operation} 
-      groupByField={groupByField} 
-    />;
-  }
+    if (groupByField === 'year') {
+      lazyComponent = lazy(() => import('./charts/LineChart.jsx'));
+    } else if (total <= 100) {
+      lazyComponent = lazy(() => import('./charts/BarChart.jsx'));
+    } else {
+      lazyComponent = lazy(() => import('./charts/PolarAreaChart.jsx'));
+    }
+
+    setChartComponent(lazyComponent);
+  }, [groupByField, total, isVisible]);
+
+  if (!isVisible) return <p>Chart for {groupByField} is loading soon...</p>;
+  if (!total) return <p>Loading chart data...</p>;
+  if (!ChartComponent) return <p>Loading chart...</p>;
+
+  return <Suspense fallback={<p>Loading chart...</p>}>
+    <ChartComponent operation={operation} groupByField={groupByField} />
+  </Suspense>;
+
+  
 }

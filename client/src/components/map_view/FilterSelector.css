@@ -1,0 +1,17 @@
+@import url("../../assets/defaults.css");
+
+.filterSelector label {
+    font-size: 2.75vmin;
+    font-weight: bold;
+    letter-spacing: 0.25ch;
+}
+
+@media screen and (max-width: 768px) {
+    :root {
+        --select-font-size: 4.5vmin;
+    }
+
+    .filterSelector label {
+        font-size: 4.5vmin;
+    }
+}

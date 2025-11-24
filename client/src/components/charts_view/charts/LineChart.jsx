@@ -1,3 +1,4 @@
+import { useState, useEffect, useMemo } from 'react';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -10,14 +11,20 @@ import {
   Legend,
 } from 'chart.js';
 import { toTitleCase } from '../../../../../server/utils/validator.js';
-import { color, darkerColors, getChartOptions } from './utils/utils.mjs';
+import { color, darkerColors, getChartOptions, fetchStats } from '../../utils/utils.mjs';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
-export default function LineChart({ operation, groupByField, data }) {
+export default function LineChart({ operation, groupByField}) {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetchStats(operation, groupByField, setData);
+  }, [operation, groupByField]);
+
   const labels = data.map((entry) => entry._id);
   const values = data.map((entry) => entry[`${operation}${toTitleCase(groupByField)}`]);
-  const randColor = color();
+  const randColor = useMemo(() => color(), []);
   const chartData = {
     labels: labels,
     datasets: [
@@ -34,8 +41,8 @@ export default function LineChart({ operation, groupByField, data }) {
   const options = getChartOptions(operation, groupByField);
 
   return(
-    <section>
-      <h3>Crime {operation} by {groupByField}</h3>
+    <section className="chart">
+      <h3>Crime {operation} by {groupByField.replace('_', ' ')}</h3>
       <Line data={chartData} options={options} />;
     </section>
   ); 

@@ -1,0 +1,39 @@
+@import url("./fonts/fonts.css");
+
+:root {
+    --dark-brown: #120501;
+    --dark-orange: #f4511e;
+    --salmon: #f2b099;
+    --light-pink: #ffe6d6;
+    --pink-white: #fff2ea;
+    --pastel-blue: #81afe1;
+    --select-font-size: 2.25vmin;
+}
+
+body {
+    background-color: var(--light-pink);
+}
+
+h1, h2,
+h3, h4,
+h5, h6 {
+    font-family: "Lexend Exa", sans-serif;
+    font-weight: bolder;
+    color: var(--dark-brown);
+    margin: 0.625vmin 0;
+}
+
+p {
+    max-width: 75ch;
+    margin: 0.625vmin 0;
+}
+
+p, ul, ol, li {
+    font-family: "Nunito", sans-serif;
+    color: var(--dark-brown);
+}
+
+fieldset, form, input, button, label {
+    font-family: "Gowun Dodum", sans-serif;
+    color: var(--dark-brown);
+}
