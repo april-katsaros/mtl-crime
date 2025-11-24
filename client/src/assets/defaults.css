@@ -7,10 +7,10 @@
     --light-pink: #ffe6d6;
     --pink-white: #fff2ea;
     --pastel-blue: #81afe1;
+    --select-font-size: 2.25vmin;
 }
 
 body {
-    background-color: var(--pink-white);
     background-color: var(--light-pink);
 }
 

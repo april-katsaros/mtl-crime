@@ -37,13 +37,84 @@ function FilterSelector({handleFilterChange}) {
   }
 
   return (
-    <div>
-      <h5>Filter</h5>
+    <div className="filterSelector">
+      <label htmlFor="neighbourhood-select">Filter</label>
       <div className="select">
         <Select
+          id="neighbourhood-select"
+          placeholder="View a neighbourhood"
           options={neighbourhoods}
           isClearable={true}
           onChange={e => handleFilterChange(e)}
+          styles={{
+            control: (base) => ({
+              ...base,
+              backgroundColor: 'var(--light-pink)',
+              borderColor: 'var(--dark-brown)',
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+              boxShadow: 'none',
+              transition: 'all 175ms ease-in-out',
+              ':hover': {
+                borderColor: 'var(--dark-brown)'
+              }
+            }),
+
+            singleValue: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            placeholder: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            input: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)'
+            }),
+
+            option: (base, state) => ({
+              ...base,
+              backgroundColor:
+      state.isSelected
+        ? 'var(--pastel-blue)'
+        : state.isFocused
+          ? 'var(--salmon)'
+          : 'var(--light-pink)',
+              color: 'var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+              cursor: 'pointer',
+              transition: 'all 175ms ease-in-out'
+            }),
+
+            dropdownIndicator: (base) => ({
+              ...base,
+              color: 'var(--dark-brown)'
+            }),
+
+            indicatorSeparator: (base) => ({
+              ...base,
+              backgroundColor: 'var(--dark-brown)'
+            }),
+
+            menu: (base) => ({
+              ...base,
+              backgroundColor: 'var(--light-pink)',
+              border: '1px solid var(--dark-brown)',
+              fontFamily: '"Gowun Dodum", sans-serif',
+              fontSize: 'var(--select-font-size)',
+            })
+          }}
         />
       </div>
     </div>

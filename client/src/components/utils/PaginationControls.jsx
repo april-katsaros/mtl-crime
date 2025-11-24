@@ -54,15 +54,15 @@ export default function PaginationControls({
 
 function ComparisonControls({id, setComparisonMode, comparisonMode}) {
   return (
-    <div>
+    <div className="label-align">
+      <input 
+        type="checkbox" 
+        name={`${id}ComparisonMode`} 
+        id={`${id}ComparisonMode`} 
+        checked={comparisonMode}
+        onChange={() => setComparisonMode(!comparisonMode)}/>
       <label htmlFor={`${id}ComparisonMode`}>
-        <span>Comparison Mode</span>
-        <input 
-          type="checkbox" 
-          name={`${id}ComparisonMode`} 
-          id={`${id}ComparisonMode`} 
-          checked={comparisonMode}
-          onChange={() => setComparisonMode(!comparisonMode)}/>
+        Comparison Mode
       </label>
     </div>
   );
